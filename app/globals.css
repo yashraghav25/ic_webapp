@@ -1,26 +1,28 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@font-face {
+  font-family: 'BM Parabolica';
+  src: url('/fonts/BMParabolica-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer components {
+  .landing-heading {
+    @apply font-sans text-[#DEDEDE] text-[8.75rem] font-normal leading-none tracking-[0.175rem] uppercase;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  .landing-subheading{
+    @apply font-sans text-[#DEDEDE] text-[2rem] font-normal leading-none tracking-[0.175rem] uppercase;
+  }
+  .landing-aboutus-text{
+    @apply
+      font-sans
+      text-[#DEDEDE]
+      text-[2rem]
+      font-semibold
+      leading-12
+      tracking-[-0.08rem]
+      uppercase
+      text-center; 
+  }
 }
