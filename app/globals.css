@@ -42,4 +42,44 @@
       uppercase
       whitespace-pre-wrap;
   }
+  .landing-why-heading {
+    @apply font-sans
+      text-[#DEDEDE]
+      text-[2rem]
+      font-normal
+      leading-[2.5rem]
+      tracking-[-0.04rem]
+      uppercase;
+  }
+  .landing-why-grid {
+    @apply grid
+      grid-cols-3
+      gap-6
+      w-full;
+  }
+  .landing-why-card {
+    @apply bg-[#1D1D21]
+      p-6
+      /* h-[440px]; */;
+  }
+  .card-a {
+    height: 440px;
+  }
+
+  .card-b {
+    height: 492px;
+    margin-top: 120px; /* THIS is the offset */
+  }
+
+  .card-c {
+    height: 440px;
+  }
+
+  .card-d {
+    height: 311px;
+  }
+
+  .card-e {
+    height: 311px;
+  }
 }
