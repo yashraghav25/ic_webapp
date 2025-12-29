@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: 'BM Parabolica';
-  src: url('/fonts/BMParabolica-Regular.woff2') format('woff2');
+  font-family: "BM Parabolica";
+  src: url("/fonts/BMParabolica-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -11,18 +11,35 @@
   .landing-heading {
     @apply font-sans text-[#DEDEDE] text-[8.75rem] font-normal leading-none tracking-[0.175rem] uppercase;
   }
-  .landing-subheading{
+  .landing-subheading {
     @apply font-sans text-[#DEDEDE] text-[2rem] font-normal leading-none tracking-[0.175rem] uppercase;
   }
-  .landing-aboutus-text{
-    @apply
-      font-sans
+  .landing-aboutus-text {
+    @apply font-sans
       text-[#DEDEDE]
       text-[2rem]
       font-semibold
       leading-12
       tracking-[-0.08rem]
       uppercase
-      text-center; 
+      text-center;
+  }
+  .landing-stats-number {
+    @apply font-sans
+      text-[#DEDEDE]
+      text-[6rem]
+      font-normal
+      leading-none
+      tracking-[-0.12rem]
+      uppercase;
+  }
+  .landing-stats-label {
+    @apply font-sans
+      text-[#F33F3F]
+      text-[0.875rem]
+      font-semibold
+      leading-[1.25rem]
+      uppercase
+      whitespace-pre-wrap;
   }
 }
