@@ -1,4 +1,4 @@
-import Landing from "./components/Landing";
+import Landing from "./components/landing/Landing";
 function Page() {
   return (
     <div className="bg-[#0F0F0F] text-white min-h-screen w-full">

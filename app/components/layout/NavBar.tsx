@@ -2,17 +2,8 @@
 // Figma node: 1085:5307
 // External-link icon is inlined as SVG for edge compatibility
 
-import React from "react";
 
-const NAV_LINKS = [
-  { label: "HOME", href: "/" },
-  { label: "EXAMINATION", href: "/examination" },
-  { label: "TRACKS", href: "/tracks" },
-  { label: "REGISTER", href: "/register", active: true },
-  { label: "ABOUT US", href: "/about" },
-  { label: "SPONSORS", href: "/sponsors" },
-  { label: "LAST EDITION", href: "/last-edition" },
-];
+import { NAV_LINKS } from "@/constants/nav";
 
 export default function NavBar() {
   return (

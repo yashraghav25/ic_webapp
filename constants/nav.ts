@@ -1,0 +1,9 @@
+export const NAV_LINKS = [
+  { label: "HOME", href: "/" },
+  { label: "EXAMINATION", href: "/examination" },
+  { label: "TRACKS", href: "/tracks" },
+  { label: "REGISTER", href: "/register", active: true },
+  { label: "ABOUT US", href: "/about" },
+  { label: "SPONSORS", href: "/sponsors" },
+  { label: "LAST EDITION", href: "/last-edition" },
+];
