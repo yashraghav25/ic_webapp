@@ -3,40 +3,20 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const STEPS = [
-  {
-    id: "registration",
-    label: "REGISTRATION",
-    title: "December 20, 2025 - February 28, 2026",
-    description:
-      "Register on the website to participate in Season 1 and secure your place.",
-  },
-  {
-    id: "round1",
-    label: "ROUND 1",
-    title: "Round 1",
-    description: "Initial qualification round.",
-  },
-  {
-    id: "round2",
-    label: "ROUND 2",
-    title: "Round 2",
-    description: "Advanced problem solving round.",
-  },
-  {
-    id: "round3",
-    label: "ROUND 3",
-    title: "Round 3",
-    description: "Final championship round.",
-  },
-];
-
+import {SEASONS} from "@/constants/season-details";
 const PEAK_OFFSET = -64; // how high the peak is
 const CURVE_PEAK_X = 0.2; // peak is at 20% of image width
 const COLUMN_CENTERS = [0.125, 0.375, 0.625, 0.875];
 
 export default function CompetitionTimeline() {
+  const [season, setSeason] = useState<1 | 2>(1);
   const [active, setActive] = useState(0);
+  const steps = SEASONS[season].steps;
+  // IMPORTANT: reset active node on season change
+  const switchSeason = (s: 1 | 2) => {
+    setSeason(s);
+    setActive(0);
+  };
   const curveShift = (COLUMN_CENTERS[active] - CURVE_PEAK_X) * 100;
   return (
     <section className="relative bg-[#151618] px-16 py-24">
@@ -45,6 +25,22 @@ export default function CompetitionTimeline() {
         HOW THE COMPETITION BE{" "}
         <span className="text-[#F33F3F]">STRUCTURED</span>
       </h2>
+      <div className="flex items-center gap-24 mb-20 justify-around">
+        {[1, 2].map((s) => (
+          <button
+            key={s}
+            onClick={() => switchSeason(s as 1 | 2)}
+            className={`text-[6rem] font-semibold uppercase transition-all ${
+              season === s
+                ? "text-[#6E2628]"
+                : "text-[#2A2A2E] hover:text-[#3A3A3E]"
+            }`}
+          >
+            Season {s}
+          </button>
+        ))}
+      </div>
+
       {/* TIMELINE STAGE */}
       <div className="relative w-full h-[260px] mt-16 overflow-hidden">
         {/* Curve (IMAGE, BUT MOVES) */}
@@ -81,7 +77,7 @@ export default function CompetitionTimeline() {
 
         {/* Nodes */}
         <div className="absolute bottom-[32px] left-0 w-full grid grid-cols-4 z-30">
-          {STEPS.map((step, i) => {
+          {steps.map((step, i) => {
             const isActive = active === i;
 
             return (
