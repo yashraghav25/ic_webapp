@@ -8,6 +8,24 @@
   font-display: swap;
 }
 @layer components {
+  .ic-navbar {
+    @apply w-full bg-[#0F0F0F] px-6 flex items-center justify-center h-[48px] border-b border-[#111] relative select-none;
+    min-width: 100vw;
+    z-index: 40;
+  }
+  .ic-nv-left {
+    @apply absolute left-0 h-full flex items-center pl-4;
+  }
+  .ic-nv-right {
+    @apply absolute right-0 h-full flex items-center pr-4;
+  }
+  .ic-nv-center {
+    @apply flex flex-row items-center justify-center gap-8;
+  }
+  .ic-nv-coords {
+    @apply font-sans text-[10px] text-[#c4c4c4] font-normal tracking-[-0.03em] leading-[1.35];
+  }
+
   .updates-section {
     @apply w-full bg-[#0F0F0F] flex flex-col items-center justify-center px-8 py-20 relative;
     min-height: 100vh;
