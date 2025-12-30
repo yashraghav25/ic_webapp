@@ -7,7 +7,7 @@ const STEPS = [
   {
     id: "registration",
     label: "REGISTRATION",
-    title: "Registration",
+    title: "December 20, 2025 - February 28, 2026",
     description:
       "Register on the website to participate in Season 1 and secure your place.",
   },
