@@ -1,57 +1,49 @@
-// Desktop-only NavBar, drop this into app/layout.tsx as <NavBar />
-// Figma node: 1085:5307
-// External-link icon is inlined as SVG for edge compatibility
+"use client";
 
 import { NAV_LINKS } from "@/constants/nav";
 
-export default function NavBar() {
+type NavBarProps = {
+  visible: boolean;
+};
+
+export default function NavBar({ visible }: NavBarProps) {
   return (
     <nav
-      className="
-    fixed bottom-0 left-0 right-0
-    z-50
-    ic-navbar
-    w-full
-    bg-[#0F0F0F]
-    px-6
-    flex items-center justify-center
-    h-[48px]
-    border-t border-[#111]
-    select-none
-  "
+      className={`
+        fixed bottom-0 left-0 right-0 z-50
+        h-[48px]
+        bg-[#0F0F0F]
+        border-t border-[#111]
+        flex items-center justify-center
+        transition-transform duration-300 ease-out
+        ${visible ? "translate-y-0" : "translate-y-full"}
+      `}
       role="navigation"
       aria-label="Main navigation"
     >
-      {/* LEFT SECTION */}
-      <div className="ic-nv-left absolute left-0 h-full flex items-center pl-4">
-        <span className="ic-nv-coords font-sans text-[10px] text-[#c4c4c4] font-normal tracking-[-0.03em] leading-[1.35]">
-          <span className="font-bold">X</span> 0012,{" "}
-          <span className="font-bold">Y</span> 0014
-        </span>
+      {/* LEFT */}
+      <div className="absolute left-4 text-[10px] text-[#c4c4c4] tracking-tight">
+        <span className="font-bold">X</span> 0012,{" "}
+        <span className="font-bold">Y</span> 0014
       </div>
 
-      {/* CENTER SECTION */}
-      <ul className="ic-nv-center flex flex-row items-center justify-center gap-8">
-        {NAV_LINKS.map((item, i) =>
+      {/* CENTER */}
+      <ul className="flex gap-8">
+        {NAV_LINKS.map((item) =>
           item.active ? (
             <li key={item.label}>
-              <div className="bg-[#DEDEDE] px-8 py-2 flex items-center justify-center">
-                <a
-                  href={item.href}
-                  className="font-sans uppercase text-[#151618] text-[14px] font-semibold tracking-[0.02em] leading-5 focus:outline-none"
-                  aria-current="page"
-                  tabIndex={0}
-                >
-                  {item.label}
-                </a>
-              </div>
+              <a
+                href={item.href}
+                className="bg-[#DEDEDE] px-8 py-2 text-[#151618] text-[14px] font-semibold uppercase"
+              >
+                {item.label}
+              </a>
             </li>
           ) : (
             <li key={item.label}>
               <a
                 href={item.href}
-                className="font-sans uppercase text-[#dedede] text-[14px] font-semibold tracking-[0.02em] leading-5 hover:opacity-80 focus:underline focus:outline-none px-0 py-2 transition-opacity duration-150"
-                tabIndex={0}
+                className="text-[#DEDEDE] text-[14px] font-semibold uppercase hover:opacity-80"
               >
                 {item.label}
               </a>
@@ -60,32 +52,23 @@ export default function NavBar() {
         )}
       </ul>
 
-      {/* RIGHT SECTION */}
-      <div className="ic-nv-right absolute right-0 h-full flex items-center pr-4">
-        <a
-          href="#"
-          className="inline-flex items-center justify-center text-[#7d7d7d] hover:opacity-80 transition-opacity duration-150"
-          aria-label="External link"
-          tabIndex={0}
+      {/* RIGHT */}
+      <div className="absolute right-4 text-[#7d7d7d]">
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 20 20"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
         >
-          {/* Inline SVG for arrow-up-right */}
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 20 20"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="w-[18px] h-[18px]"
-          >
-            <path
-              d="M6.25 13.75L13.75 6.25M13.75 6.25H6.25M13.75 6.25V13.75"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </a>
+          <path
+            d="M6.25 13.75L13.75 6.25M13.75 6.25H6.25M13.75 6.25V13.75"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
       </div>
     </nav>
   );

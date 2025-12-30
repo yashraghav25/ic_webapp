@@ -1,21 +1,37 @@
-import type { Metadata } from "next";
-import "./globals.css";
+"use client";
+
+import { useEffect, useState } from "react";
 import NavBar from "./components/layout/NavBar";
-export const metadata: Metadata = {
-  title: "The Integal Cup",
-  description: "A tournamnet for maths topics. Based in India.",
-};
+import "./globals.css";
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
+  const [showNav, setShowNav] = useState(false);
+
+  useEffect(() => {
+    let heroHeight = 0;
+
+    const hero = document.getElementById("hero");
+    if (hero) {
+      heroHeight = hero.offsetHeight;
+    }
+
+    const onScroll = () => {
+      setShowNav(window.scrollY >= heroHeight - 20);
+    };
+
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <html lang="en">
       <body className="pb-[48px]">
         {children}
-        <NavBar/>
+        <NavBar visible={showNav} />
       </body>
     </html>
   );
