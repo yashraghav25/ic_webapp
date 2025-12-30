@@ -8,6 +8,99 @@
   font-display: swap;
 }
 @layer components {
+  .updates-section {
+    @apply w-full bg-[#0F0F0F] flex flex-col items-center justify-center px-8 py-20 relative;
+    min-height: 100vh;
+  }
+  .updates-heading {
+    @apply font-sans text-[#DEDEDE] text-[2rem] leading-none tracking-[0.16rem] uppercase font-normal;
+    font-family: "BM Parabolica", "switzer", sans-serif;
+    letter-spacing: 0.14rem;
+  }
+  .updates-grid-container {
+    @apply w-full grid grid-cols-3 gap-6 mb-10;
+    min-height: 510px; /* Matches Figma height visually */
+  }
+  .updates-category-label {
+    @apply font-sans text-[#DEDEDE] text-[14px] font-semibold uppercase flex flex-col items-start relative mb-4;
+    gap: 3px;
+  }
+  .updates-category-label--blogs {
+    margin-left: 12px;
+  }
+  .updates-category-underline {
+    @apply bg-[#F33F3F] mt-0.5;
+    height: 3px;
+    width: 100%;
+    max-width: 170px;
+  }
+  .updates-blog-grid {
+    @apply grid grid-cols-2 gap-6;
+  }
+  .updates-card {
+    @apply bg-[#1D1D21] flex flex-col gap-3 rounded-none p-4 overflow-hidden relative;
+    min-height: 230px;
+    border: 1px solid #222226;
+    margin-bottom: 16px;
+    box-sizing: border-box;
+  }
+  .updates-meta-row {
+    @apply flex items-center gap-2 mb-2;
+  }
+  .updates-dot {
+    @apply rounded-full;
+    background: #f33f3f;
+    width: 8px;
+    height: 8px;
+    display: inline-block;
+  }
+  .updates-date {
+    @apply font-sans text-[#c4c4c4] text-[14px] font-semibold uppercase tracking-[0.02rem];
+  }
+  .updates-thumb {
+    background: #0f0f0f;
+    width: 100%;
+    aspect-ratio: 16/9;
+    margin-bottom: 14px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0;
+  }
+  .updates-thumb-placeholder {
+    display: block;
+    background: #181818;
+    min-height: 140px;
+  }
+  .updates-card-content {
+    @apply flex flex-col;
+    gap: 4px;
+  }
+  .updates-title {
+    @apply font-sans text-[#dedede] text-[20px] font-semibold leading-[26px] uppercase tracking-[-0.04em] mb-1;
+    font-family: "Switzer Variable", "switzer", sans-serif;
+  }
+  .updates-description {
+    @apply font-sans text-[#c4c4c4] text-[14px] leading-[22px] tracking-[0.014em];
+    font-family: "Switzer Variable", "switzer", sans-serif;
+  }
+  .updates-card-footer {
+    @apply flex flex-col items-end mt-2 gap-1;
+  }
+  .updates-divider {
+    @apply bg-[#404040] w-full h-[1px];
+    margin-bottom: 7px;
+  }
+  .updates-read-more {
+    @apply font-sans text-[#f33f3f] text-[14px] font-semibold uppercase leading-[20px] tracking-[0.01em] hover:underline;
+    font-family: "Switzer Variable", "switzer", sans-serif;
+  }
+  .updates-view-all {
+    @apply border border-[#404040] px-6 py-4 font-sans text-[#dedede] text-[14px] font-semibold uppercase mt-2 transition-opacity duration-200 hover:opacity-70 text-center w-full max-w-[450px];
+    align-self: center;
+    border-radius: 0;
+    display: block;
+  }
+
   .landing-heading {
     @apply font-sans text-[#DEDEDE] text-[8.75rem] font-normal leading-none tracking-[0.175rem] uppercase;
   }

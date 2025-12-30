@@ -4,6 +4,7 @@ import Stats from "./landing/Stats";
 import Why from "./landing/Why";
 import CompetitionTimeline from "./landing/CompetitionTimeline";
 import Testimonial from "./landing/Testimonial";
+import Updates from "./landing/Updates";
 function Landing() {
   return (
     <div>
@@ -13,6 +14,7 @@ function Landing() {
       <Why />
       <CompetitionTimeline />
       <Testimonial />
+      <Updates />
     </div>
   );
 }
