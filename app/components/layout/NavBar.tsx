@@ -2,13 +2,23 @@
 // Figma node: 1085:5307
 // External-link icon is inlined as SVG for edge compatibility
 
-
 import { NAV_LINKS } from "@/constants/nav";
 
 export default function NavBar() {
   return (
     <nav
-      className="ic-navbar w-full bg-[#0F0F0F] px-6 flex items-center justify-center h-[48px] border-b border-[#111] relative select-none"
+      className="
+    fixed bottom-0 left-0 right-0
+    z-50
+    ic-navbar
+    w-full
+    bg-[#0F0F0F]
+    px-6
+    flex items-center justify-center
+    h-[48px]
+    border-t border-[#111]
+    select-none
+  "
       role="navigation"
       aria-label="Main navigation"
     >
