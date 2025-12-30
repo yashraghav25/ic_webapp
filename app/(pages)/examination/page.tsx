@@ -1,5 +1,5 @@
 import ExamHero from "./components/ExamHero";
-// import ExamIntro from "./components/ExamIntro";
+import ExamIntro from "./components/ExamIntro";
 // import ExamStructure from "./components/ExamStructure";
 // import ExamTimeline from "./components/ExamTimeline";
 // import ExamCentres from "./components/ExamCentres";
@@ -11,8 +11,8 @@ export default function ExaminationPage() {
   return (
     <>
       <ExamHero />
-      {/* <ExamIntro />
-      <ExamStructure />
+      <ExamIntro />
+      {/* <ExamStructure /> 
       <ExamTimeline />
       <ExamCentres />
       <ExamEligibility />
