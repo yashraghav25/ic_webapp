@@ -45,97 +45,82 @@ export default function CompetitionTimeline() {
         HOW THE COMPETITION BE{" "}
         <span className="text-[#F33F3F]">STRUCTURED</span>
       </h2>
+      {/* TIMELINE STAGE */}
+      <div className="relative w-full h-[260px] mt-16">
+        {/* Curve (IMAGE, BUT MOVES) */}
+          <motion.img
+            src="/curve.png"
+            alt=""
+            aria-hidden
+            className="absolute bottom-[32px] left-0 w-[120%] pointer-events-none select-none z-10"
+            animate={{ x: `${curveShift}%` }}
+            transition={{ type: "spring", stiffness: 120, damping: 20 }}
+          />
+        {/* Baseline */}
+        <div className="absolute bottom-[32px] left-0 w-full h-px bg-[#7D7D7D] opacity-60 z-20" />
+        {/* Nodes */}
+        <div className="absolute bottom-[32px] left-0 w-full grid grid-cols-4 z-30">
+          {STEPS.map((step, i) => {
+            const isActive = active === i;
 
-      {/* Curve (IMAGE, BUT MOVES) */}
-      <div className="relative w-full h-[220px] overflow-hidden">
-        <motion.img
-          src="/curve.png"
-          alt=""
-          aria-hidden
-          className="absolute bottom-0 w-[120%] select-none pointer-events-none"
-          animate={{
-            x: `${curveShift}%`,
-          }}
-          transition={{
-            type: "spring",
-            stiffness: 120,
-            damping: 20,
-          }}
-        />
-      </div>
-      {/* Baseline */}
-      <div className="relative w-full h-px mt-16 overflow-hidden">
-        <div className="absolute inset-0 bg-[#7D7D7D] opacity-60" />
-        <motion.div
-          className="absolute inset-y-0 bg-transparent"
-          animate={{
-            left: `${COLUMN_CENTERS[active] * 100 - 6}%`,
-            width: "12%",
-          }}
-          transition={{ duration: 0.4 }}
-        />
-      </div>
-
-      {/* Nodes */}
-      <div className="relative grid grid-cols-4 mt-[-8px]">
-        {STEPS.map((step, i) => {
-          const isActive = active === i;
-
-          return (
-            <div
-              key={step.id}
-              className="relative flex flex-col items-center cursor-pointer"
-              onMouseEnter={() => setActive(i)}
-            >
-              {/* Node */}
-              <motion.div
-                animate={{
-                  y: isActive ? PEAK_OFFSET : 0,
-                  scale: isActive ? 1.4 : 1,
-                }}
-                transition={{
-                  type: "spring",
-                  stiffness: 300,
-                  damping: 25,
-                }}
-                className={`w-4 h-4 ${
-                  isActive ? "bg-[#F33F3F]" : "bg-[#7D7D7D]"
-                }`}
-              />
-
-              {/* Label */}
-              <motion.p
-                animate={{ y: isActive ? PEAK_OFFSET : 0 }}
-                transition={{
-                  type: "spring",
-                  stiffness: 300,
-                  damping: 25,
-                }}
-                className="mt-4 text-sm tracking-wide text-[#DEDEDE] uppercase"
+            return (
+              <div
+                key={step.id}
+                className="relative flex flex-col items-center cursor-pointer"
+                onMouseEnter={() => setActive(i)}
               >
-                {step.label}
-              </motion.p>
+                {/* Node */}
+                <motion.div
+                  animate={{
+                    y: isActive ? PEAK_OFFSET : 0,
+                    scale: isActive ? 1.4 : 1,
+                  }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 300,
+                    damping: 25,
+                  }}
+                  className={`w-4 h-4 ${
+                    isActive ? "bg-[#F33F3F]" : "bg-[#7D7D7D]"
+                  }`}
+                />
 
-              {/* Tooltip */}
-              <AnimatePresence>
-                {isActive && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -8 }}
-                    animate={{ opacity: 1, y: -16 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.25 }}
-                    className="absolute -top-28 bg-[#1D1D21] px-6 py-4 w-[280px]"
-                  >
-                    <p className="text-[#F33F3F] text-xs uppercase mb-1">
-                      {step.title}
-                    </p>
-                    <p className="text-sm text-[#C4C4C4]">{step.description}</p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          );
-        })}
+                {/* Label */}
+                <motion.p
+                  animate={{ y: isActive ? PEAK_OFFSET : 0 }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 300,
+                    damping: 25,
+                  }}
+                  className="mt-4 text-sm tracking-wide text-[#DEDEDE] uppercase"
+                >
+                  {step.label}
+                </motion.p>
+
+                {/* Tooltip */}
+                <AnimatePresence>
+                  {isActive && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -8 }}
+                      animate={{ opacity: 1, y: -16 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.25 }}
+                      className="absolute -top-28 bg-[#1D1D21] px-6 py-4 w-[280px] z-40"
+                    >
+                      <p className="text-[#F33F3F] text-xs uppercase mb-1">
+                        {step.title}
+                      </p>
+                      <p className="text-sm text-[#C4C4C4]">
+                        {step.description}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
