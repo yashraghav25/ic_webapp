@@ -4,10 +4,10 @@ import examIntroRedRect from "@/public/exam-intro-red-rectangle.svg";
 function ExamIntro() {
   return (
     <section className="relative bg-[#0F0F0F] px-16 py-24">
-      <div className="max-w-[1400px] mx-auto grid grid-cols-12 gap-12 items-start">
+      <div className="max-w-[1400px] mx-auto grid grid-cols-12 gap-12 items-stretch">
         {/* LEFT — HEADING + CTA */}
         <div className="col-span-4">
-          <h2 className="font-sans text-[#DEDEDE] text-[32px] leading-tight uppercase mb-6">
+          <h2 className="landing-subheading mb-6">
             What is the <span className="text-[#F33F3F]">Integral</span>
             <br />
             <span className="text-[#F33F3F]">Cup Examination?</span>
@@ -55,7 +55,7 @@ function ExamIntro() {
         </div>
 
         {/* RIGHT — DESCRIPTION */}
-        <div className="col-span-4 flex flex-col justify-end pt-32">
+        <div className="col-span-4  flex flex-col justify-end h-full">
           <h3 className="text-[#DEDEDE] uppercase text-[18px] font-semibold mb-4">
             A grand prix for the mathematical mind
           </h3>
