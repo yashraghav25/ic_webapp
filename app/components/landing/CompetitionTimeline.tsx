@@ -39,9 +39,9 @@ export default function CompetitionTimeline() {
   const [active, setActive] = useState(0);
   const curveShift = (COLUMN_CENTERS[active] - CURVE_PEAK_X) * 100;
   return (
-    <section className="relative bg-[#0F0F0F] px-16 py-24">
+    <section className="relative bg-[#151618] px-16 py-24">
       {/* Heading */}
-      <h2 className="landing-why-heading mb-24">
+      <h2 className="landing-subheading mb-24">
         HOW THE COMPETITION BE{" "}
         <span className="text-[#F33F3F]">STRUCTURED</span>
       </h2>
@@ -59,7 +59,6 @@ export default function CompetitionTimeline() {
         {/* Baseline (with seamless peak mask) */}
         <div className="absolute bottom-[32px] left-0 w-full h-[2px] z-20 overflow-hidden">
           <div className="absolute inset-0 bg-[#7D7D7D] stroke-2" />
-
           {/* Gradient mask that hides baseline under peak */}
           <motion.div
             className="absolute inset-y-0 pointer-events-none"
@@ -75,7 +74,7 @@ export default function CompetitionTimeline() {
             }}
             style={{
               background:
-                "linear-gradient(to right, transparent, #0F0F0F 10%, #0F0F0F 75%, transparent)",
+                "linear-gradient(to right, transparent, #151618 10%, #151618 75%, transparent)",
             }}
           />
         </div>
