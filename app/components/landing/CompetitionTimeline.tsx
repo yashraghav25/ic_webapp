@@ -46,18 +46,40 @@ export default function CompetitionTimeline() {
         <span className="text-[#F33F3F]">STRUCTURED</span>
       </h2>
       {/* TIMELINE STAGE */}
-      <div className="relative w-full h-[260px] mt-16">
+      <div className="relative w-full h-[260px] mt-16 overflow-hidden">
         {/* Curve (IMAGE, BUT MOVES) */}
-          <motion.img
-            src="/curve.png"
-            alt=""
-            aria-hidden
-            className="absolute bottom-[32px] left-0 w-[120%] pointer-events-none select-none z-10"
-            animate={{ x: `${curveShift}%` }}
-            transition={{ type: "spring", stiffness: 120, damping: 20 }}
+        <motion.img
+          src="/curve.png"
+          alt=""
+          aria-hidden
+          className="absolute bottom-[32px] left-0 w-[120%] pointer-events-none select-none z-10 stroke-2"
+          animate={{ x: `${curveShift}%` }}
+          transition={{ type: "spring", stiffness: 120, damping: 20 }}
+        />
+        {/* Baseline (with seamless peak mask) */}
+        <div className="absolute bottom-[32px] left-0 w-full h-[2px] z-20 overflow-hidden">
+          <div className="absolute inset-0 bg-[#7D7D7D] stroke-2" />
+
+          {/* Gradient mask that hides baseline under peak */}
+          <motion.div
+            className="absolute inset-y-0 pointer-events-none"
+            animate={{
+              left: `${COLUMN_CENTERS[active] * 100 - 15}%`,
+              // left: `${Math.max(0, COLUMN_CENTERS[active] * 100 - 15)}%`,
+              width: "60%",
+            }}
+            transition={{
+              type: "spring",
+              stiffness: 120,
+              damping: 20,
+            }}
+            style={{
+              background:
+                "linear-gradient(to right, transparent, #0F0F0F 10%, #0F0F0F 75%, transparent)",
+            }}
           />
-        {/* Baseline */}
-        <div className="absolute bottom-[32px] left-0 w-full h-px bg-[#7D7D7D] opacity-60 z-20" />
+        </div>
+
         {/* Nodes */}
         <div className="absolute bottom-[32px] left-0 w-full grid grid-cols-4 z-30">
           {STEPS.map((step, i) => {
