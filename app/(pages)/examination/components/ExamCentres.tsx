@@ -89,17 +89,17 @@ export default function ExamCentres() {
 
             <div className="grid grid-cols-3 gap-6 text-[#C4C4C4] text-[0.875rem]">
               <ul className="space-y-2">
-                <li>| Air-Conditioned Examination Halls</li>
-                <li>| 24/7 Technical Support Teams</li>
-                <li>| Clear Signage & Navigation Support</li>
+                <li><span className="text-[#F33F3F]">|</span> Air-Conditioned Examination Halls</li>
+                <li><span className="text-[#F33F3F]">|</span> 24/7 Technical Support Teams</li>
+                <li><span className="text-[#F33F3F]">|</span> Clear Signage & Navigation Support</li>
               </ul>
               <ul className="space-y-2">
-                <li>| Seating capacity for 100–500</li>
-                <li>| Refreshments (select centres)</li>
+                <li><span className="text-[#F33F3F]">|</span> Seating capacity for 100–500</li>
+                <li><span className="text-[#F33F3F]">|</span> Refreshments (select centres)</li>
               </ul>
               <ul className="space-y-2">
-                <li>| Secure Storage for Belongings</li>
-                <li>| Trained Registration Volunteers</li>
+                <li><span className="text-[#F33F3F]">|</span> Secure Storage for Belongings</li>
+                <li><span className="text-[#F33F3F]">|</span> Trained Registration Volunteers</li>
               </ul>
             </div>
           </div>
