@@ -6,7 +6,7 @@ import ExamStructure from "./components/ExamStructure";
 import ExamTimeline from "./components/ExamTimeline";
 import ExamCentres from "./components/ExamCentres";
 import ExamEligibility from "./components/ExamEligibility";
-// import ExamJury from "./components/ExamJury";
+import ExamJury from "./components/ExamJury";
 // import ExamFAQ from "./components/ExamFAQ";
 import { Season } from "./components/ExamHeader";
 export default function ExaminationPage() {
@@ -19,8 +19,8 @@ export default function ExaminationPage() {
       <ExamTimeline season={season} />
       <ExamCentres />
       <ExamEligibility />
-      {/* <ExamJury />
-      <ExamFAQ />  */}
+      <ExamJury />
+      {/* <ExamFAQ />  */}
     </>
   );
 }
