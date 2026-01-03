@@ -1,29 +1,26 @@
-import Image from "next/image";
-import ExamHeader from "./ExamHeader";
+import ExamHeader, { Season } from "./ExamHeader";
 
-function ExamHero() {
+type Props = {
+  season: Season;
+  setSeason: (s: Season) => void;
+};
+
+function ExamHero({ season, setSeason }: Props) {
   return (
     <section className="relative bg-[#0F0F0F] px-16 pt-20 pb-16">
-      {/* HEADER */}
       <div className="mb-20">
-        <ExamHeader />
+        <ExamHeader season={season} setSeason={setSeason} />
       </div>
 
-      {/* HERO CONTENT */}
       <div className="max-w-[1200px]">
-        {/* TITLE */}
         <h1 className="landing-heading leading-none mb-10">EXAMINATION</h1>
 
-        {/* SUBTEXT + LINE */}
         <div className="flex items-center gap-8">
-          {/* Subtext */}
           <p className="text-[#C4C4C4] text-[14px] max-w-[520px]">
             Everything you need to know about the competition including
             timeline, structure, syllabus, etc.
           </p>
 
-          {/* Figma line image (NO extra bar) */}
-          {/* Figma line — inline SVG (pixel-perfect) */}
           <svg
             width="777"
             height="3"

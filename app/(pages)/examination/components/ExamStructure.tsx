@@ -2,7 +2,7 @@ import Image from "next/image";
 
 function ExamStructure() {
   return (
-    <section className="relative bg-[#0F0F0F] px-16 py-32 overflow-hidden">
+    <section className="relative bg-[#151618] px-16 py-32 overflow-hidden">
       <div className="max-w-[1400px] mx-auto relative">
         {/* STRUCTURE LABEL */}
         <h2 className="text-[#DEDEDE] uppercase text-[24px] font-semibold mb-10">
