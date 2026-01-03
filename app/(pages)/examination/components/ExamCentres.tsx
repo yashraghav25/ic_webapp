@@ -5,7 +5,7 @@ import { EXAM_CENTRES } from "../constants/examCentres";
 
 export default function ExamCentres() {
   return (
-    <section className="bg-[#0F0F0F] px-16 py-32">
+    <section className="bg-[#151618] px-16 py-32">
       <div className="max-w-[1400px] mx-auto space-y-24">
         {/* TITLE */}
         <h2 className="landing-subheading">

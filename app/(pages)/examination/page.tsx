@@ -5,7 +5,7 @@ import ExamIntro from "./components/ExamIntro";
 import ExamStructure from "./components/ExamStructure";
 import ExamTimeline from "./components/ExamTimeline";
 import ExamCentres from "./components/ExamCentres";
-// import ExamEligibility from "./components/ExamEligibility";
+import ExamEligibility from "./components/ExamEligibility";
 // import ExamJury from "./components/ExamJury";
 // import ExamFAQ from "./components/ExamFAQ";
 import { Season } from "./components/ExamHeader";
@@ -14,12 +14,12 @@ export default function ExaminationPage() {
   return (
     <>
       <ExamHero season={season} setSeason={setSeason} />
-      <ExamIntro/>
-      <ExamStructure/> 
+      <ExamIntro />
+      <ExamStructure />
       <ExamTimeline season={season} />
       <ExamCentres />
-      {/* <ExamEligibility /> 
-      <ExamJury />
+      <ExamEligibility />
+      {/* <ExamJury />
       <ExamFAQ />  */}
     </>
   );
