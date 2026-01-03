@@ -7,7 +7,7 @@ import ExamTimeline from "./components/ExamTimeline";
 import ExamCentres from "./components/ExamCentres";
 import ExamEligibility from "./components/ExamEligibility";
 import ExamJury from "./components/ExamJury";
-// import ExamFAQ from "./components/ExamFAQ";
+import ExamFAQ from "./components/ExamFAQ";
 import { Season } from "./components/ExamHeader";
 export default function ExaminationPage() {
     const [season, setSeason] = useState<Season>("season1");
@@ -20,7 +20,7 @@ export default function ExaminationPage() {
       <ExamCentres />
       <ExamEligibility />
       <ExamJury />
-      {/* <ExamFAQ />  */}
+      <ExamFAQ /> 
     </>
   );
 }
