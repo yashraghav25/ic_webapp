@@ -83,7 +83,7 @@ export default function ExamCentres() {
           <Image src="/notification-icon.svg" alt="" width={24} height={24} />
 
           <div>
-            <h4 className="uppercase text-[#DEDEDE] font-semibold mb-4">
+            <h4 className="uppercase text-[#DEDEDE] font-semibold text-[1.25rem] mb-4">
               Centre Selection
             </h4>
 
