@@ -1,6 +1,6 @@
 export const EXAM_TIMELINE = {
   season1: {
-    title: "Rounds in Season 1",
+    title: "in Season 1",
     description:
       "Season 1 consists of three rounds, with the first two rounds leading to the final Grand Finale.",
     rounds: [

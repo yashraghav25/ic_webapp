@@ -5,7 +5,7 @@ function ExamStructure() {
     <section className="relative bg-[#151618] px-16 py-32 overflow-hidden">
       <div className="max-w-[1400px] mx-auto relative">
         {/* STRUCTURE LABEL */}
-        <h2 className="text-[#DEDEDE] uppercase text-[24px] font-semibold mb-10">
+        <h2 className="landing-subheading mb-10">
           Structure
         </h2>
 

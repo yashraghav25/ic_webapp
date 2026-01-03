@@ -15,10 +15,11 @@ export default function ExamTimeline({ season }: Props) {
       <div className="max-w-[1400px] mx-auto grid grid-cols-12 gap-16">
         {/* LEFT — TITLE */}
         <div className="col-span-5 pt-32">
-          <h2 className="text-[#DEDEDE] uppercase text-[24px] font-semibold mb-4">
+          <h2 className="landing-subheading mb-4">
+            <span className="text-[#F33F3F]">Rounds </span>
             {data.title}
           </h2>
-          <p className="text-[#C4C4C4] text-[14px] max-w-[360px]">
+          <p className="text-[#C4C4C4] text-[0.875rem] max-w-[360px]">
             {data.description}
           </p>
         </div>
