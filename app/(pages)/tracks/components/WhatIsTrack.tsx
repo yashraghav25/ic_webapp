@@ -1,0 +1,28 @@
+export default function WhatIsTrack() {
+  return (
+    <section className="bg-[#0F0F0F] px-16 py-24">
+      <div className="max-w-[1400px] mx-auto grid grid-cols-12 gap-16 items-start">
+        {/* LEFT */}
+        <div className="col-span-5">
+          <h2 className="landing-subheading">
+            WHAT IS A <span className="text-[#F33F3F]">TRACK?</span>
+          </h2>
+        </div>
+
+        {/* RIGHT */}
+        <div className="col-span-7 space-y-6">
+          <p className="text-[#C4C4C4] text-[15px] leading-relaxed max-w-[640px]">
+            A track is a focused domain within mathematics, designed by expert
+            committees to evaluate conceptual understanding and problem-solving
+            ability.
+          </p>
+
+          <p className="text-[#C4C4C4] text-[15px] leading-relaxed max-w-[640px]">
+            In Round 1 of either season, you’ll select two tracks out of the
+            four available, based on your interests and strengths.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
