@@ -11,11 +11,10 @@ const CONSENT_ITEMS = [
 ];
 
 export default function Step7Consent() {
-  const { formData, updateFormData } = useRegistration();
+  const { formData, updateConsent } = useRegistration();
 
   return (
     <section className="max-w-4xl space-y-10 animate-in fade-in slide-in-from-right-4 duration-500">
-
       {/* Consent checkboxes */}
       <div className="space-y-6">
         {CONSENT_ITEMS.map((text, idx) => (
@@ -26,10 +25,8 @@ export default function Step7Consent() {
             <div className="relative mt-0.5">
               <input
                 type="checkbox"
-                checked={formData.consent}
-                onChange={(e) =>
-                  updateFormData({ consent: e.target.checked })
-                }
+                checked={formData.consents[idx] || false}
+                onChange={(e) => updateConsent(idx, e.target.checked)}
                 className="
                   peer
                   h-5 w-5
@@ -73,8 +70,6 @@ export default function Step7Consent() {
           </label>
         ))}
       </div>
-
-
     </section>
   );
 }

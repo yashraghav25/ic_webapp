@@ -44,8 +44,8 @@ export type FormData = {
   reasonForCompeting: string;
   extraInfo: string; // Keeping for backward compatibility if needed, or remove? User didn't say to remove, but implied "make these 9 paras". I'll keep it as "Anything Else".
 
-  // Step 7: Consent
-  consent: boolean;
+  // Step 7: Consent (array of booleans for each consent checkbox)
+  consents: boolean[];
 };
 
 const INITIAL_DATA: FormData = {
@@ -79,7 +79,7 @@ const INITIAL_DATA: FormData = {
   reasonForCompeting: "",
   extraInfo: "",
   
-  consent: false,
+  consents: [false, false, false, false], // 4 consent checkboxes
 };
 
 type RegistrationState = {
@@ -89,6 +89,7 @@ type RegistrationState = {
   startRegistration: () => void;
   goToStep: (step: number) => void;
   updateFormData: (data: Partial<FormData>) => void;
+  updateConsent: (index: number, value: boolean) => void;
 };
 
 const RegistrationContext = createContext<RegistrationState | undefined>(
@@ -123,6 +124,14 @@ export function RegistrationProvider({ children }: { children: ReactNode }) {
     setFormData((prev) => ({ ...prev, ...data }));
   }
 
+  function updateConsent(index: number, value: boolean) {
+    setFormData((prev) => {
+      const newConsents = [...prev.consents];
+      newConsents[index] = value;
+      return { ...prev, consents: newConsents };
+    });
+  }
+
   const value: RegistrationState = {
     currentStep,
     hasStarted,
@@ -130,6 +139,7 @@ export function RegistrationProvider({ children }: { children: ReactNode }) {
     startRegistration,
     goToStep,
     updateFormData,
+    updateConsent,
   };
 
   return (

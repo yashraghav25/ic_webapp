@@ -1,0 +1,134 @@
+"use client";
+
+import React from "react";
+import { useRouter } from "next/navigation";
+import { Download, Home } from "lucide-react";
+
+export default function SuccessPage() {
+  const router = useRouter();
+  const [email, setEmail] = React.useState<string>("yourmailaddress@email.com");
+
+  React.useEffect(() => {
+    // Get email from URL params
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const emailParam = params.get("email");
+      if (emailParam) {
+        setEmail(emailParam);
+      }
+    }
+  }, []);
+
+  const handleDownloadForm = () => {
+    // TODO: Implement download functionality for registration form
+    // This could be a PDF download or redirect to a form view
+    console.log("Download registration form");
+  };
+
+  const handleBackToHome = () => {
+    router.push("/");
+  };
+
+  return (
+    <div className="min-h-screen bg-[#f5f5f5] flex items-center justify-center p-8">
+      <div className="max-w-2xl w-full space-y-12">
+        {/* Confetti Graphic */}
+        <div className="flex justify-center">
+          <div className="w-32 h-32 bg-black relative">
+            {/* Confetti-like dashes radiating outward */}
+            <div className="absolute inset-0 flex items-center justify-center">
+              {Array.from({ length: 20 }).map((_, i) => {
+                const angle = (i * 360) / 20;
+                const radius = 60;
+                const x = Math.cos((angle * Math.PI) / 180) * radius;
+                const y = Math.sin((angle * Math.PI) / 180) * radius;
+                return (
+                  <div
+                    key={i}
+                    className="absolute w-1 h-4 bg-black"
+                    style={{
+                      transform: `translate(${x}px, ${y}px) rotate(${angle}deg)`,
+                      transformOrigin: "center",
+                    }}
+                  />
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Main Heading */}
+        <div className="text-center space-y-2">
+          <h1 className="text-2xl md:text-3xl font-black uppercase tracking-tight text-black">
+            SUCCESSFULLY REGISTERED FOR
+          </h1>
+          <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-red-600">
+            SEASON 1
+          </h2>
+        </div>
+
+        {/* Next Steps Box */}
+        <div className="bg-white border border-black p-8 space-y-6">
+          {/* Title */}
+          <div className="flex items-center gap-3">
+            <div className="w-6 h-6 bg-red-600 flex items-center justify-center">
+              <span className="text-white font-bold text-sm">+</span>
+            </div>
+            <h3 className="text-lg font-black uppercase tracking-wide text-black">
+              WHAT ARE THE NEXT STEPS?
+            </h3>
+          </div>
+
+          {/* List Items */}
+          <div className="space-y-4 pl-2">
+            <div className="flex gap-4">
+              <div className="w-1 bg-red-600 flex-shrink-0" />
+              <p className="text-sm text-gray-800">
+                All the updates will be shared on your email address:{" "}
+                <span className="text-red-600 font-bold">{email}</span>
+              </p>
+            </div>
+
+            <div className="flex gap-4">
+              <div className="w-1 bg-red-600 flex-shrink-0" />
+              <p className="text-sm text-gray-800">No age restrictions</p>
+            </div>
+
+            <div className="flex gap-4">
+              <div className="w-1 bg-red-600 flex-shrink-0" />
+              <p className="text-sm text-gray-800">
+                All engineering, science, and mathematics majors welcome, no restriction on streams
+              </p>
+            </div>
+
+            <div className="flex gap-4">
+              <div className="w-1 bg-red-600 flex-shrink-0" />
+              <p className="text-sm text-gray-800">
+                Previous edition participants can compete again
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Action Buttons */}
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <button
+            onClick={handleDownloadForm}
+            className="flex items-center justify-center gap-3 px-8 py-4 bg-black text-white text-xs font-bold uppercase tracking-widest hover:bg-gray-800 transition-colors"
+          >
+            <Download className="w-4 h-4" />
+            REGISTRATION FORM
+          </button>
+
+          <button
+            onClick={handleBackToHome}
+            className="flex items-center justify-center gap-3 px-8 py-4 bg-white border border-black text-black text-xs font-bold uppercase tracking-widest hover:bg-gray-50 transition-colors"
+          >
+            <Home className="w-4 h-4" />
+            BACK TO HOMEPAGE
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

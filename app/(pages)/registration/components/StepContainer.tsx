@@ -1,27 +1,79 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
+import { Toaster, toast } from "sonner";
 import Stepper from "./Stepper";
 import { useRegistration } from "../context/RegistrationContext";
 import { TOTAL_STEPS } from "../constants/steps";
+import { isStepValid } from "../utils/validators";
 
 export default function StepContainer({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const { currentStep, goToStep, formData } = useRegistration();
+  const { currentStep, goToStep, formData, startRegistration } =
+    useRegistration();
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
 
   const isLastStep = currentStep === TOTAL_STEPS;
+  const isFirstStep = currentStep === 1;
+
+  // Check if current step is valid
+  const isCurrentStepValid = useMemo(() => {
+    if (currentStep === 7) {
+      return isStepValid(7, formData, formData.consents);
+    }
+    return isStepValid(currentStep, formData);
+  }, [currentStep, formData]);
+
+  // Check if all previous steps are valid (for navigation guards)
+  const arePreviousStepsValid = useMemo(() => {
+    if (currentStep <= 1) return true;
+
+    for (let step = 2; step < currentStep; step++) {
+      if (!isStepValid(step, formData)) {
+        return false;
+      }
+    }
+    return true;
+  }, [currentStep, formData]);
+
+  // Find first invalid step
+  const findFirstInvalidStep = (): number | null => {
+    for (let step = 2; step <= TOTAL_STEPS; step++) {
+      if (step === 7) {
+        if (!isStepValid(7, formData, formData.consents)) {
+          return step;
+        }
+      } else {
+        if (!isStepValid(step, formData)) {
+          return step;
+        }
+      }
+    }
+    return null;
+  };
 
   async function handleNext() {
+    // Step 1 should not reach here (button hidden), but safety check
+    if (isFirstStep) {
+      startRegistration();
+      return;
+    }
+
+    // Validate current step before proceeding
+    if (!isCurrentStepValid) {
+      toast.error("Please fill all required fields before proceeding");
+      return;
+    }
+
     if (isLastStep) {
-      // Submit
-      if (!formData.consent) {
-        alert("Please provide your consent.");
+      // Final submission - validate all consents
+      if (!isStepValid(7, formData, formData.consents)) {
+        toast.error("Please check all consent boxes before proceeding");
         return;
       }
 
@@ -30,62 +82,110 @@ export default function StepContainer({
         const res = await fetch("/api/register", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(formData),
+          body: JSON.stringify({
+            ...formData,
+            consent: formData.consents.every((c) => c === true), // Backward compatibility
+          }),
         });
 
         if (!res.ok) throw new Error("Failed");
 
-        // Success
-        alert("Registration Successful!");
-        router.push("/"); // Redirect home
+        // Success - redirect to success page with email
+        router.push(
+          `/registration/success?email=${encodeURIComponent(formData.email)}`
+        );
       } catch (err) {
-        alert("Something went wrong. Please try again.");
+        toast.error("Something went wrong. Please try again.");
       } finally {
         setSubmitting(false);
       }
     } else {
-      goToStep(Math.min(TOTAL_STEPS, currentStep + 1));
+      // Check if next step is accessible
+      const nextStep = currentStep + 1;
+      if (nextStep > 1) {
+        // Validate all previous steps before allowing navigation
+        for (let step = 2; step < nextStep; step++) {
+          if (!isStepValid(step, formData)) {
+            toast.error("Please complete all previous steps before proceeding");
+            return;
+          }
+        }
+      }
+      goToStep(nextStep);
     }
   }
 
+  function handlePrevious() {
+    if (currentStep > 1) {
+      goToStep(currentStep - 1);
+    }
+  }
+
+  // Guard against direct navigation to invalid steps
+  React.useEffect(() => {
+    if (!arePreviousStepsValid && currentStep > 1) {
+      const firstInvalid = findFirstInvalidStep();
+      if (firstInvalid && currentStep > firstInvalid) {
+        toast.error("Please complete all previous steps first");
+        goToStep(firstInvalid);
+      }
+    }
+  }, [currentStep, arePreviousStepsValid]);
+
   return (
-    <div className="min-h-screen flex bg-[#f5f5f5]">
-      <aside className="w-80 p-12 border-r border-gray-200 hidden md:block">
-        <div className="mb-12">
-          <h2 className="text-3xl font-black uppercase tracking-tighter">REGISTER FOR</h2>
-          <div className="text-4xl font-black text-red-600 uppercase tracking-tighter">SEASON 1</div>
-        </div>
-        <Stepper />
-      </aside>
-
-      <main className="flex-1 p-8 md:p-12 flex flex-col">
-        <div className="max-w-3xl w-full mx-auto flex-1 flex flex-col">
-          <div className="flex-1">
-             {children}
+    <>
+      <Toaster position="top-center" />
+      <div className="min-h-screen flex bg-[#f5f5f5]">
+        <aside className="w-80 p-12 border-r border-gray-200 hidden md:block">
+          <div className="mb-12">
+            <h2 className="text-3xl font-black uppercase tracking-tighter">
+              REGISTER FOR
+            </h2>
+            <div className="text-4xl font-black text-red-600 uppercase tracking-tighter">
+              SEASON 1
+            </div>
           </div>
+          <Stepper />
+        </aside>
 
-          <div className="flex justify-end gap-4 mt-12 pt-8 border-t border-gray-200">
-            {currentStep > 1 && (
+        <main className="flex-1 p-8 md:p-12 flex flex-col">
+          <div className="max-w-3xl w-full mx-auto flex-1 flex flex-col">
+            <div className="flex-1">{children}</div>
+
+            <div className="flex justify-end gap-4 mt-12 pt-8 border-t border-gray-200">
+              {currentStep > 1 && (
                 <button
-                onClick={() => goToStep(Math.max(1, currentStep - 1))}
-                className="px-8 py-3 border border-black text-xs font-bold uppercase tracking-widest hover:bg-gray-100 transition-colors"
-                disabled={submitting}
+                  onClick={handlePrevious}
+                  className="px-8 py-3 border border-black text-xs font-bold uppercase tracking-widest hover:bg-gray-100 transition-colors"
+                  disabled={submitting}
                 >
-                Previous Step
+                  Previous Step
                 </button>
-            )}
-            
-            <button
-              onClick={handleNext}
-              disabled={submitting}
-              className="px-8 py-3 bg-black text-white text-xs font-bold uppercase tracking-widest hover:bg-gray-800 transition-colors flex items-center gap-2"
-            >
-              {submitting ? "Processing..." : isLastStep ? "Register" : "Next"}
-              {!submitting && !isLastStep && <span>&rarr;</span>}
-            </button>
+              )}
+
+              {/* Only show NEXT button if not Step 1 */}
+              {!isFirstStep && (
+                <button
+                  onClick={handleNext}
+                  disabled={submitting || !isCurrentStepValid}
+                  className={`px-8 py-3 text-xs font-bold uppercase tracking-widest transition-colors flex items-center gap-2 ${
+                    submitting || !isCurrentStepValid
+                      ? "bg-gray-400 text-gray-600 cursor-not-allowed"
+                      : "bg-black text-white hover:bg-gray-800"
+                  }`}
+                >
+                  {submitting
+                    ? "Processing..."
+                    : isLastStep
+                    ? "Register"
+                    : "Next"}
+                  {!submitting && !isLastStep && <span>&rarr;</span>}
+                </button>
+              )}
+            </div>
           </div>
-        </div>
-      </main>
-    </div>
+        </main>
+      </div>
+    </>
   );
 }
