@@ -35,6 +35,7 @@ export const EXAM_CENTRES: ExamCentreZone[] = [
       "IIT BHU Varanasi – Uttar Pradesh",
       "IIT Kanpur – Uttar Pradesh",
       "IIT Delhi – New Delhi",
+      "IIIT Delhi - New Delhi"
     ],
   },
   {
