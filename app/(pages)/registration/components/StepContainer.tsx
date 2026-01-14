@@ -88,14 +88,21 @@ export default function StepContainer({
           }),
         });
 
-        if (!res.ok) throw new Error("Failed");
+        if (!res.ok) {
+          const errorData = await res.json();
+          throw new Error(errorData.error || "Failed to register");
+        }
 
-        // Success - redirect to success page with email
-        router.push(
-          `/registration/success?email=${encodeURIComponent(formData.email)}`
-        );
-      } catch (err) {
-        toast.error("Something went wrong. Please try again.");
+        const result = await res.json();
+
+        // Success - redirect to success page with email and photo
+        const params = new URLSearchParams({
+          email: formData.email,
+          ...(formData.photo && { photo: formData.photo }),
+        });
+        router.push(`/registration/success?${params.toString()}`);
+      } catch (err: any) {
+        toast.error(err.message || "Something went wrong. Please try again.");
       } finally {
         setSubmitting(false);
       }

@@ -7,14 +7,19 @@ import { Download, Home } from "lucide-react";
 export default function SuccessPage() {
   const router = useRouter();
   const [email, setEmail] = React.useState<string>("yourmailaddress@email.com");
+  const [photoUrl, setPhotoUrl] = React.useState<string | null>(null);
 
   React.useEffect(() => {
-    // Get email from URL params
+    // Get email and photo from URL params
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
       const emailParam = params.get("email");
+      const photoParam = params.get("photo");
       if (emailParam) {
         setEmail(emailParam);
+      }
+      if (photoParam) {
+        setPhotoUrl(photoParam);
       }
     }
   }, []);
@@ -32,29 +37,39 @@ export default function SuccessPage() {
   return (
     <div className="min-h-screen bg-[#f5f5f5] flex items-center justify-center p-8">
       <div className="max-w-2xl w-full space-y-12">
-        {/* Confetti Graphic */}
+        {/* Confetti Graphic / Profile Photo */}
         <div className="flex justify-center">
-          <div className="w-32 h-32 bg-black relative">
-            {/* Confetti-like dashes radiating outward */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              {Array.from({ length: 20 }).map((_, i) => {
-                const angle = (i * 360) / 20;
-                const radius = 60;
-                const x = Math.cos((angle * Math.PI) / 180) * radius;
-                const y = Math.sin((angle * Math.PI) / 180) * radius;
-                return (
-                  <div
-                    key={i}
-                    className="absolute w-1 h-4 bg-black"
-                    style={{
-                      transform: `translate(${x}px, ${y}px) rotate(${angle}deg)`,
-                      transformOrigin: "center",
-                    }}
-                  />
-                );
-              })}
+          {photoUrl ? (
+            <div className="w-32 h-32 rounded-lg overflow-hidden border-4 border-black shadow-lg">
+              <img
+                src={photoUrl}
+                alt="Profile"
+                className="w-full h-full object-cover"
+              />
             </div>
-          </div>
+          ) : (
+            <div className="w-32 h-32 bg-black relative">
+              {/* Confetti-like dashes radiating outward */}
+              <div className="absolute inset-0 flex items-center justify-center">
+                {Array.from({ length: 20 }).map((_, i) => {
+                  const angle = (i * 360) / 20;
+                  const radius = 60;
+                  const x = Math.cos((angle * Math.PI) / 180) * radius;
+                  const y = Math.sin((angle * Math.PI) / 180) * radius;
+                  return (
+                    <div
+                      key={i}
+                      className="absolute w-1 h-4 bg-black"
+                      style={{
+                        transform: `translate(${x}px, ${y}px) rotate(${angle}deg)`,
+                        transformOrigin: "center",
+                      }}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Main Heading */}
@@ -82,7 +97,7 @@ export default function SuccessPage() {
           {/* List Items */}
           <div className="space-y-4 pl-2">
             <div className="flex gap-4">
-              <div className="w-1 bg-red-600 flex-shrink-0" />
+              <div className="w-1 bg-red-600 shrink-0" />
               <p className="text-sm text-gray-800">
                 All the updates will be shared on your email address:{" "}
                 <span className="text-red-600 font-bold">{email}</span>
@@ -90,19 +105,20 @@ export default function SuccessPage() {
             </div>
 
             <div className="flex gap-4">
-              <div className="w-1 bg-red-600 flex-shrink-0" />
+              <div className="w-1 bg-red-600 shrink-0" />
               <p className="text-sm text-gray-800">No age restrictions</p>
             </div>
 
             <div className="flex gap-4">
-              <div className="w-1 bg-red-600 flex-shrink-0" />
+              <div className="w-1 bg-red-600 shrink-0" />
               <p className="text-sm text-gray-800">
-                All engineering, science, and mathematics majors welcome, no restriction on streams
+                All engineering, science, and mathematics majors welcome, no
+                restriction on streams
               </p>
             </div>
 
             <div className="flex gap-4">
-              <div className="w-1 bg-red-600 flex-shrink-0" />
+              <div className="w-1 bg-red-600 shrink-0" />
               <p className="text-sm text-gray-800">
                 Previous edition participants can compete again
               </p>

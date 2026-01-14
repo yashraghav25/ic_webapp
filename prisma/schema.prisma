@@ -3,8 +3,8 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = "file:./dev.db"
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
 model Registration {
@@ -14,10 +14,10 @@ model Registration {
   // Step 2: Personal
   fullName String
   gender   String
-  email    String
+  email    String @unique
   phone    String
   whatsapp Boolean?
-  photo    String? // Base64 or Path
+  photo    String? // Cloudinary URL
 
   // Step 3: Academic
   institute   String
@@ -30,8 +30,8 @@ model Registration {
 
   // Step 4: Track
   track1 String
-  track2 String?
-  track3 String?
+  track2 String
+  track3 String
 
   // Step 5: Centre
   centre1 String

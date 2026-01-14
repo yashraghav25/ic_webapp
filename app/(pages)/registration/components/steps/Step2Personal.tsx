@@ -37,31 +37,70 @@ export default function Step2Personal() {
     }
   }
 
-  function handlePhoto(e: React.ChangeEvent<HTMLInputElement>) {
+  async function handlePhoto(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    // Validate file type
     if (!file.type.startsWith("image/")) {
       setErrors((e) => ({ ...e, photo: "Only JPG/PNG allowed" }));
       return;
     }
 
+    // Validate file size (max 2MB)
     if (file.size > 2 * 1024 * 1024) {
       setErrors((e) => ({ ...e, photo: "Max size 2MB" }));
       return;
     }
 
-    // Convert to Base64
+    // Validate format (JPG/PNG only)
+    const validTypes = ["image/jpeg", "image/jpg", "image/png"];
+    if (!validTypes.includes(file.type.toLowerCase())) {
+      setErrors((e) => ({ ...e, photo: "Only JPG and PNG images are allowed" }));
+      return;
+    }
+
+    // Convert to Base64 for upload
     const reader = new FileReader();
-    reader.onload = () => {
-      const result = reader.result as string;
-      updateFormData({ photo: result });
-      setErrors((e) => {
+    reader.onload = async () => {
+      const base64Image = reader.result as string;
+
+      try {
+        // Upload to Cloudinary via API
+        const response = await fetch("/api/upload", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ image: base64Image }),
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.error || "Failed to upload image");
+        }
+
+        // Store Cloudinary URL in form data
+        updateFormData({ photo: result.url });
+        setErrors((e) => {
           const newE = { ...e };
           delete newE.photo;
           return newE;
-      });
+        });
+      } catch (error: any) {
+        console.error("Upload error:", error);
+        setErrors((e) => ({
+          ...e,
+          photo: error.message || "Failed to upload image. Please try again.",
+        }));
+      }
     };
+
+    reader.onerror = () => {
+      setErrors((e) => ({ ...e, photo: "Failed to read image file" }));
+    };
+
     reader.readAsDataURL(file);
   }
 

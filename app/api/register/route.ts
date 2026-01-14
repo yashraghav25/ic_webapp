@@ -1,12 +1,30 @@
 import { NextResponse } from "next/server";
 import { PrismaClient } from "@prisma/client";
+import { validateRegistration } from "./utils/validation";
 
 const prisma = new PrismaClient();
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    
+
+    // Server-side validation
+    const validation = validateRegistration(body);
+    if (!validation.valid) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Validation failed",
+          errors: validation.errors,
+        },
+        { status: 400 }
+      );
+    }
+
+    // Convert consents array to single boolean
+    const consent =
+      body.consent ?? (body.consents?.every((c: boolean) => c === true) ?? false);
+
     // Create record in DB
     const registration = await prisma.registration.create({
       data: {
@@ -15,8 +33,8 @@ export async function POST(request: Request) {
         email: body.email,
         phone: body.phone,
         whatsapp: body.whatsapp,
-        photo: body.photo, // Base64 string
-        
+        photo: body.photo, // Cloudinary URL
+
         institute: body.institute,
         degree: body.degree,
         branch: body.branch,
@@ -24,24 +42,53 @@ export async function POST(request: Request) {
         gradYear: body.gradYear,
         cpi: body.cpi,
         rollNumber: body.rollNumber,
-        
+
         track1: body.track1,
         track2: body.track2,
         track3: body.track3,
-        
+
         centre1: body.centre1,
-        centre2: body.centre2,
-        
-        extraInfo: body.extraInfo,
-        consent: body.consent,
+        centre2: body.centre2 || null,
+
+        mathCompetitions: body.mathCompetitions || null,
+        mathResearch: body.mathResearch || null,
+        mathPublications: body.mathPublications || null,
+        academicHonors: body.academicHonors || null,
+        competitionRankings: body.competitionRankings || null,
+        otherAchievements: body.otherAchievements || null,
+        careerInterest: body.careerInterest || null,
+        dreamRole: body.dreamRole || null,
+        reasonForCompeting: body.reasonForCompeting || null,
+        extraInfo: body.extraInfo || null,
+
+        consent: consent,
       },
     });
 
-    return NextResponse.json({ success: true, id: registration.id });
-  } catch (error) {
+    return NextResponse.json({
+      success: true,
+      id: registration.id,
+      email: registration.email,
+    });
+  } catch (error: any) {
     console.error("Registration Error:", error);
+
+    // Handle unique constraint violation (duplicate email)
+    if (error.code === "P2002") {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "This email is already registered",
+        },
+        { status: 409 }
+      );
+    }
+
     return NextResponse.json(
-      { success: false, error: "Failed to register" },
+      {
+        success: false,
+        error: error.message || "Failed to register",
+      },
       { status: 500 }
     );
   }
