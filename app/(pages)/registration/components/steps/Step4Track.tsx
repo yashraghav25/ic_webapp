@@ -4,7 +4,8 @@ import { useRegistration } from "../../context/RegistrationContext";
 import { TRACKS } from "../../constants/tracks";
 
 export default function Step4Track() {
-  const { formData, updateFormData } = useRegistration();
+    const { formData, updateFormData } = useRegistration();
+    const isActive = (value?: string) => Boolean(value);
 
   const handleChange = (name: string, value: string) => {
     updateFormData({ [name]: value as any });
@@ -40,7 +41,11 @@ export default function Step4Track() {
                   <option key={t} value={t} disabled={formData.track2 === t || formData.track3 === t}>{t}</option>
               ))}
           </select>
-          <div className="h-px bg-black w-full" />
+          <div
+            className={`h-px w-full transition-colors ${
+              isActive(formData.track1) ? "bg-black" : "bg-gray-300"
+            }`}
+          />
       </div>
 
        {/* Track 2 */}
@@ -59,6 +64,11 @@ export default function Step4Track() {
                   <option key={t} value={t} disabled={formData.track1 === t || formData.track3 === t}>{t}</option>
               ))}
           </select>
+          <div
+            className={`h-px w-full transition-colors ${
+              isActive(formData.track2) ? "bg-black" : "bg-gray-300"
+            }`}
+          />
       </div>
 
       {/* Track 3 */}
@@ -77,7 +87,11 @@ export default function Step4Track() {
                   <option key={t} value={t} disabled={formData.track1 === t || formData.track2 === t}>{t}</option>
               ))}
           </select>
-           <div className="h-px bg-gray-300 w-full" />
+          <div
+            className={`h-px w-full transition-colors ${
+              isActive(formData.track3) ? "bg-black" : "bg-gray-300"
+            }`}
+          />
       </div>
 
     </section>
