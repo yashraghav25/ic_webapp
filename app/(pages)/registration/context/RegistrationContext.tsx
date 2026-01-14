@@ -31,7 +31,18 @@ export type FormData = {
   centre2: string; // Optional/Secondary
   
   // Step 6: Extra
-  extraInfo: string;
+  mathCompetitions: string;
+  mathResearch: string;
+  mathPublications: string;
+  
+  academicHonors: string;
+  competitionRankings: string;
+  otherAchievements: string;
+  
+  careerInterest: string;
+  dreamRole: string;
+  reasonForCompeting: string;
+  extraInfo: string; // Keeping for backward compatibility if needed, or remove? User didn't say to remove, but implied "make these 9 paras". I'll keep it as "Anything Else".
 
   // Step 7: Consent
   consent: boolean;
@@ -56,7 +67,18 @@ const INITIAL_DATA: FormData = {
   track3: "",
   centre1: "",
   centre2: "",
+  
+  mathCompetitions: "",
+  mathResearch: "",
+  mathPublications: "",
+  academicHonors: "",
+  competitionRankings: "",
+  otherAchievements: "",
+  careerInterest: "",
+  dreamRole: "",
+  reasonForCompeting: "",
   extraInfo: "",
+  
   consent: false,
 };
 

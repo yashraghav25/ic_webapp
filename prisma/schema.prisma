@@ -38,6 +38,19 @@ model Registration {
   centre2 String?
 
   // Step 6: Extra
+  // Step 6: Extra
+  mathCompetitions   String?
+  mathResearch       String?
+  mathPublications   String?
+  
+  academicHonors     String?
+  competitionRankings String?
+  otherAchievements  String?
+  
+  careerInterest     String?
+  dreamRole         String?
+  reasonForCompeting String?
+  
   extraInfo String?
 
   // Step 7: Consent
