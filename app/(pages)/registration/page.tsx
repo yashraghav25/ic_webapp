@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import StepContainer from "./components/StepContainer";
 import { useRegistration } from "./context/RegistrationContext";
 import Step1Instructions from "./components/steps/Step1Instructions";

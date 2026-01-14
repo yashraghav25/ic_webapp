@@ -1,6 +1,4 @@
 "use client";
-
-import React from "react";
 import { useRegistration } from "../../context/RegistrationContext";
 
 export default function Step1Instructions() {
@@ -18,17 +16,17 @@ export default function Step1Instructions() {
           <div className="border-t border-gray-300 mb-4" />
 
           <ul className="space-y-2 text-sm text-gray-800">
-            <li className="flex gap-3">
+            <li className="flex gap-3 font-bold">
               <span className="w-1 bg-red-600 mt-1" />
               <span>2 days of intensive mathematical challenges</span>
             </li>
 
-            <li className="flex gap-3">
+            <li className="flex gap-3 font-bold">
               <span className="w-1 bg-red-600 mt-1" />
               <span>Top 40 finalists</span>
             </li>
 
-            <li className="flex gap-3">
+            <li className="flex gap-3 font-bold">
               <span className="w-1 bg-red-600 mt-1" />
               <span>Multiple components</span>
             </li>
@@ -49,7 +47,7 @@ export default function Step1Instructions() {
           </h3>
           <div className="border-t border-gray-300 mb-4" />
 
-          <ul className="space-y-2 text-sm text-gray-800">
+          <ul className="space-y-2 text-sm text-gray-800 font-bold">
             <li className="flex gap-3">
               <span className="w-1 bg-red-600 mt-1" />
               <span>Your college ID card</span>

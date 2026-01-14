@@ -1,13 +1,72 @@
 "use client";
 
-import React, { createContext, useContext, useState, ReactNode } from "react";
+import React, { createContext, useContext, useState, ReactNode, useEffect } from "react";
 import { TOTAL_STEPS } from "../constants/steps";
+
+export type FormData = {
+  // Step 2: Personal
+  fullName: string;
+  gender: string;
+  email: string;
+  phone: string;
+  whatsapp: boolean | null;
+  photo: string | null; // Base64 string for preview/storage
+  
+  // Step 3: Academic
+  institute: string;
+  degree: string;
+  branch: string;
+  yearOfStudy: string;
+  gradYear: string;
+  cpi: string;
+  rollNumber: string;
+
+  // Step 4: Track
+  track1: string;
+  track2: string;
+  track3: string;
+
+  // Step 5: Centre
+  centre1: string;
+  centre2: string; // Optional/Secondary
+  
+  // Step 6: Extra
+  extraInfo: string;
+
+  // Step 7: Consent
+  consent: boolean;
+};
+
+const INITIAL_DATA: FormData = {
+  fullName: "",
+  gender: "",
+  email: "",
+  phone: "",
+  whatsapp: null,
+  photo: null,
+  institute: "",
+  degree: "",
+  branch: "",
+  yearOfStudy: "",
+  gradYear: "",
+  cpi: "",
+  rollNumber: "",
+  track1: "",
+  track2: "",
+  track3: "",
+  centre1: "",
+  centre2: "",
+  extraInfo: "",
+  consent: false,
+};
 
 type RegistrationState = {
   currentStep: number;
   hasStarted: boolean;
+  formData: FormData;
   startRegistration: () => void;
   goToStep: (step: number) => void;
+  updateFormData: (data: Partial<FormData>) => void;
 };
 
 const RegistrationContext = createContext<RegistrationState | undefined>(
@@ -24,7 +83,10 @@ export function useRegistration() {
 export function RegistrationProvider({ children }: { children: ReactNode }) {
   const [currentStep, setCurrentStep] = useState<number>(1);
   const [hasStarted, setHasStarted] = useState<boolean>(false);
+  const [formData, setFormData] = useState<FormData>(INITIAL_DATA);
 
+  // Optional: functionality to load from localStorage can be added here
+  
   function startRegistration() {
     setHasStarted(true);
     setCurrentStep((prev) => Math.min(Math.max(2, prev + 1), TOTAL_STEPS));
@@ -35,11 +97,17 @@ export function RegistrationProvider({ children }: { children: ReactNode }) {
     setCurrentStep(bounded);
   }
 
+  function updateFormData(data: Partial<FormData>) {
+    setFormData((prev) => ({ ...prev, ...data }));
+  }
+
   const value: RegistrationState = {
     currentStep,
     hasStarted,
+    formData,
     startRegistration,
     goToStep,
+    updateFormData,
   };
 
   return (

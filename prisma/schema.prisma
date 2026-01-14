@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Registration {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+
+  // Step 2: Personal
+  fullName String
+  gender   String
+  email    String
+  phone    String
+  whatsapp Boolean?
+  photo    String? // Base64 or Path
+
+  // Step 3: Academic
+  institute   String
+  degree      String
+  branch      String
+  yearOfStudy String
+  gradYear    String
+  cpi         String
+  rollNumber  String
+
+  // Step 4: Track
+  track1 String
+  track2 String?
+  track3 String?
+
+  // Step 5: Centre
+  centre1 String
+  centre2 String?
+
+  // Step 6: Extra
+  extraInfo String?
+
+  // Step 7: Consent
+  consent Boolean @default(false)
+}

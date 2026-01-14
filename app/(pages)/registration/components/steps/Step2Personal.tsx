@@ -1,31 +1,177 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
+import { User, Users, Upload, Mail, Phone, Info } from "lucide-react";
 import { useRegistration } from "../../context/RegistrationContext";
+import FormRow from "../FormRow";
 
 export default function Step2Personal() {
-  const { goToStep } = useRegistration();
+  const { formData, updateFormData } = useRegistration();
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  /* ---------------- validators ---------------- */
+
+  function validateEmail(v: string) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  }
+
+  function validatePhone(v: string) {
+    return /^[6-9]\d{9}$/.test(v);
+  }
+
+  /* ---------------- handlers ---------------- */
+
+  function handleChange(
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) {
+    const { name, value } = e.target;
+    updateFormData({ [name]: value });
+    
+    // Clear error on change
+    if (errors[name]) {
+      setErrors(prev => {
+        const newErrs = { ...prev };
+        delete newErrs[name];
+        return newErrs;
+      });
+    }
+  }
+
+  function handlePhoto(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      setErrors((e) => ({ ...e, photo: "Only JPG/PNG allowed" }));
+      return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+      setErrors((e) => ({ ...e, photo: "Max size 2MB" }));
+      return;
+    }
+
+    // Convert to Base64
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = reader.result as string;
+      updateFormData({ photo: result });
+      setErrors((e) => {
+          const newE = { ...e };
+          delete newE.photo;
+          return newE;
+      });
+    };
+    reader.readAsDataURL(file);
+  }
 
   return (
-    <section>
-      <h3 className="text-lg font-semibold mb-4">Personal Information</h3>
-      <div className="grid grid-cols-1 gap-4">
-        <input className="border-b py-2" placeholder="Full name (as per ID)" />
-        <select className="border-b py-2">
-          <option>Gender</option>
-        </select>
-        <input className="border-b py-2" placeholder="Email address" />
-        <input className="border-b py-2" placeholder="Phone number" />
-      </div>
+    <section className="max-w-3xl space-y-8 animate-in fade-in slide-in-from-right-4 duration-500">
+      <h2 className="text-xl font-bold mb-6">PERSONAL INFORMATION</h2>
 
-      <div className="mt-6 flex justify-end">
-        <button
-          onClick={() => goToStep(3)}
-          className="px-6 py-3 bg-black text-white"
+      {/* FULL NAME */}
+      <FormRow icon={User} label="FULL NAME (AS PER ID PROOF)" error={errors.fullName}>
+        <input
+          name="fullName"
+          value={formData.fullName}
+          onChange={handleChange}
+          placeholder="TYPING|"
+          className="w-full bg-transparent outline-none text-sm placeholder:text-gray-400 font-medium"
+        />
+      </FormRow>
+
+      {/* GENDER */}
+      <FormRow icon={Users} label="GENDER" error={errors.gender}>
+        <select
+          name="gender"
+          value={formData.gender}
+          onChange={handleChange}
+          className="w-full bg-transparent outline-none text-sm font-medium"
         >
-          Next →
-        </button>
-      </div>
+          <option value="">Select</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+          <option>Prefer not to say</option>
+        </select>
+      </FormRow>
+
+      {/* PROFILE PHOTO */}
+      <FormRow icon={Upload} label="PROFILE PHOTO UPLOAD" error={errors.photo}>
+        <div className="flex justify-between items-center">
+             <div className="text-xs text-gray-500">
+                {formData.photo ? (
+                    <span className="text-green-600 font-bold">Photo Uploaded</span>
+                ) : "File format JPG/PNG. Max 2 MB."}
+             </div>
+             
+            <label className="flex items-center gap-2 cursor-pointer bg-gray-200 hover:bg-gray-300 transition px-4 py-2 rounded-sm">
+                <span className="text-xs font-bold uppercase">Upload file</span>
+                <Upload className="w-4 h-4" />
+                <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handlePhoto}
+                    hidden
+                />
+            </label>
+        </div>
+      </FormRow>
+
+      {/* EMAIL */}
+      <FormRow
+        icon={Mail}
+        label="EMAIL ADDRESS (PRIMARY)"
+        error={
+          (formData.email && !validateEmail(formData.email))
+            ? "INCORRECT EMAIL ADDRESS\nPlease enter a valid Email Address"
+            : undefined
+        }
+      >
+        <input
+          name="email"
+          value={formData.email}
+          onChange={handleChange}
+          className="w-full bg-transparent outline-none text-sm font-medium"
+        />
+      </FormRow>
+
+      {/* PHONE */}
+      <FormRow icon={Phone} label="PHONE NUMBER (+91)" error={errors.phone}>
+        <input
+          name="phone"
+          value={formData.phone}
+          onChange={(e) =>
+            updateFormData({ phone: e.target.value.replace(/\D/g, "") })
+          }
+          maxLength={10}
+          className="w-full bg-transparent outline-none text-sm font-medium"
+        />
+      </FormRow>
+
+      {/* WHATSAPP */}
+      <FormRow icon={Info} label="IS THIS NUMBER AVAILABLE ON WHATSAPP?">
+        <div className="flex justify-end gap-0">
+          {["YES", "NO"].map((v) => {
+             const isYes = v === "YES";
+             const isSelected = formData.whatsapp === isYes;
+             return (
+                <button
+                key={v}
+                type="button"
+                onClick={() => updateFormData({ whatsapp: isYes })}
+                className={`px-6 py-2 text-xs font-bold border transition-colors ${
+                    isSelected
+                    ? "bg-black text-white border-black"
+                    : "bg-gray-200 text-gray-700 border-transparent hover:bg-gray-300"
+                }`}
+                >
+                {v}
+                </button>
+             )
+          })}
+        </div>
+      </FormRow>
     </section>
   );
 }
