@@ -65,15 +65,6 @@ export default function Step1Instructions() {
           </ul>
         </div>
 
-        {/* FEE */}
-        <div>
-          <h3 className="text-sm font-semibold text-red-600 uppercase tracking-wide mb-2">
-            Registration Fee
-          </h3>
-          <div className="border-t border-gray-300 mb-4" />
-
-          <p className="text-base font-semibold text-gray-900">₹500</p>
-        </div>
       </div>
 
       {/* START BUTTON */}
