@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { useRegistration } from "../../context/RegistrationContext";
 import { TRACKS } from "../../constants/tracks";
 

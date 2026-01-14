@@ -75,7 +75,7 @@ export default function Step2Personal() {
           name="fullName"
           value={formData.fullName}
           onChange={handleChange}
-          placeholder="TYPING|"
+          placeholder=""
           className="w-full bg-transparent outline-none text-sm placeholder:text-gray-400 font-medium"
         />
       </FormRow>
