@@ -8,46 +8,47 @@ const REGIONS = ["NORTH", "SOUTH", "EAST", "WEST", "CENTRAL"] as const;
 
 export default function Step5Centre() {
   const { formData, updateFormData } = useRegistration();
-  // State for the expanded view (Tabs) - only for Second Preference?
-  // Actually, let's keep it simple. We can use the same specialized UI for all preferences or standard dropdowns for some. 
-  // The image shows "First Preference" collapsed (dropdown styles) and "Second Preference" expanded.
-  // I will implement a "CentreSelector" component that can be collapsed or expanded.
-  
-  // For simplicity, I'll use Dropdowns for all 3 for now, but style them nicely.
-  // Wait, the user specifically wants the design. I should try to match the Tabs design for at least one selector if possible.
-  
-  // Let's implement the Tabs selector for all of them, but maybe only show one open at a time?
-  // Or just simple dropdowns grouped by region?
-  
-  // Let's do standard grouping in select first to ensure functionality, then overlay the visual if needed.
-  // Actually, I'll implement the Tabs UI for the selection process.
-  
-  const [activeRegion, setActiveRegion] = useState<typeof REGIONS[number]>("NORTH");
+
+  // Helper to get available centres (excluding already selected ones)
+  const getAvailableCentres = (except: string[]) => {
+    const allCentres: string[] = [];
+    Object.values(CENTRES).forEach((regionCentres) => {
+      allCentres.push(...regionCentres);
+    });
+    return allCentres.filter((centre) => !except.includes(centre));
+  };
 
   return (
     <section className="max-w-3xl space-y-8 animate-in fade-in slide-in-from-right-4 duration-500">
       <h2 className="text-xl font-bold mb-6">CENTRE SELECTION</h2>
 
-      {/* Preference 1 */}
+      {/* Preference 1 - Primary */}
       <PreferenceSelector 
         number={1} 
-        label="FIRST PREFERENCE"
+        label="FIRST PREFERENCE (PRIMARY)"
         value={formData.centre1}
         onChange={(val) => updateFormData({ centre1: val })}
+        excludedCentres={[formData.centre2, formData.centre3].filter(Boolean)}
       />
 
-       {/* Preference 2 */}
-       <PreferenceSelector 
+      {/* Preference 2 - Secondary */}
+      <PreferenceSelector 
         number={2} 
-        label="SECOND PREFERENCE"
+        label="SECOND PREFERENCE (SECONDARY)"
         value={formData.centre2}
         onChange={(val) => updateFormData({ centre2: val })}
+        excludedCentres={[formData.centre1, formData.centre3].filter(Boolean)}
         defaultOpen={true}
       />
 
-      {/* Preference 3 (Optional?) */}
-       {/* Image shows "Third Preference", assume requested despite only 2 in schema? I'll update schema later if needed, but for now map to centre2? No, I defined centre1, centre2. I should probably add centre3 to context/schema if I want 3. Context has centre1, centre2. I'll stick to 2 for now or update Context. The image shows "Third Preference". I should update Context/Schema. I'll update Context quickly in my head (it's JS) but TypeScript will complain. I'll add `centre3` to the component state for now and ignore if not saving. Or better: Just use 2 preferences as defined in my code so far unless I go back and edit context. I'll stick to 2 to save time/risk, or add 3rd if easy. I'll stick to 2 preferences + "Any" maybe? The image shows 3. I will ignore the 3rd for now to avoid breaking changes to the context I just wrote. */}
-
+      {/* Preference 3 - Tertiary */}
+      <PreferenceSelector 
+        number={3} 
+        label="THIRD PREFERENCE (TERTIARY)"
+        value={formData.centre3}
+        onChange={(val) => updateFormData({ centre3: val })}
+        excludedCentres={[formData.centre1, formData.centre2].filter(Boolean)}
+      />
     </section>
   );
 }
@@ -57,12 +58,25 @@ interface PreferenceSelectorProps {
   label: string;
   value: string;
   onChange: (value: string) => void;
+  excludedCentres?: string[];
   defaultOpen?: boolean;
 }
 
-function PreferenceSelector({ number, label, value, onChange, defaultOpen = false }: PreferenceSelectorProps) {
+function PreferenceSelector({ 
+  number, 
+  label, 
+  value, 
+  onChange, 
+  excludedCentres = [],
+  defaultOpen = false 
+}: PreferenceSelectorProps) {
     const [isOpen, setIsOpen] = useState(defaultOpen);
     const [region, setRegion] = useState<typeof REGIONS[number]>("NORTH");
+
+    // Filter out excluded centres from current region
+    const availableCentres = CENTRES[region]?.filter(
+      (centre) => !excludedCentres.includes(centre)
+    ) || [];
 
     return (
         <div className="border-b pb-6">
@@ -75,7 +89,6 @@ function PreferenceSelector({ number, label, value, onChange, defaultOpen = fals
                     <span className="text-xs font-bold text-gray-500 uppercase">{label}</span>
                 </div>
                 <div className="font-bold text-sm">{value || "Select Centre"}</div>
-                {/* Chevron */}
             </button>
 
             {isOpen && (
@@ -97,18 +110,24 @@ function PreferenceSelector({ number, label, value, onChange, defaultOpen = fals
 
                     {/* Options */}
                     <div className="space-y-2">
-                        {CENTRES[region]?.map((centre: string) => (
-                            <label key={centre} className="flex items-center gap-3 p-2 hover:bg-gray-100 cursor-pointer">
-                                <input 
-                                    type="radio" 
-                                    name={`pref-${number}`}
-                                    checked={value === centre}
-                                    onChange={() => onChange(centre)}
-                                    className="accent-black w-4 h-4"
-                                />
-                                <span className="text-sm">{centre}</span>
-                            </label>
-                        ))}
+                        {availableCentres.length > 0 ? (
+                            availableCentres.map((centre: string) => (
+                                <label key={centre} className="flex items-center gap-3 p-2 hover:bg-gray-100 cursor-pointer">
+                                    <input 
+                                        type="radio" 
+                                        name={`pref-${number}`}
+                                        checked={value === centre}
+                                        onChange={() => onChange(centre)}
+                                        className="accent-black w-4 h-4"
+                                    />
+                                    <span className="text-sm">{centre}</span>
+                                </label>
+                            ))
+                        ) : (
+                            <div className="text-sm text-gray-500 p-2">
+                                No available centres in this region (already selected)
+                            </div>
+                        )}
                     </div>
                 </div>
             )}

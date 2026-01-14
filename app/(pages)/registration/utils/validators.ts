@@ -61,10 +61,21 @@ export function validateStep4(data: FormData): boolean {
 
 /**
  * Validates Step 5 (Centre Selection)
- * At least centre1 must be selected
+ * All three centres must be selected and must be unique
  */
 export function validateStep5(data: FormData): boolean {
-  return Boolean(data.centre1?.trim());
+  const hasAllCentres = Boolean(
+    data.centre1?.trim() &&
+    data.centre2?.trim() &&
+    data.centre3?.trim()
+  );
+  
+  if (!hasAllCentres) return false;
+  
+  // Ensure all centres are unique
+  const centres = [data.centre1, data.centre2, data.centre3];
+  const uniqueCentres = new Set(centres);
+  return uniqueCentres.size === 3;
 }
 
 /**

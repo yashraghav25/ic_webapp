@@ -1,28 +1,54 @@
 "use client";
 
-import React from "react";
-import { useRouter } from "next/navigation";
+import React, { Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Download, Home } from "lucide-react";
 
-export default function SuccessPage() {
+function SuccessPageContent() {
   const router = useRouter();
-  const [email, setEmail] = React.useState<string>("yourmailaddress@email.com");
+  const searchParams = useSearchParams();
+  const [email, setEmail] = React.useState<string>("");
   const [photoUrl, setPhotoUrl] = React.useState<string | null>(null);
+  const [loading, setLoading] = React.useState(true);
+  const [error, setError] = React.useState<string | null>(null);
 
   React.useEffect(() => {
-    // Get email and photo from URL params
-    if (typeof window !== "undefined") {
-      const params = new URLSearchParams(window.location.search);
-      const emailParam = params.get("email");
-      const photoParam = params.get("photo");
-      if (emailParam) {
-        setEmail(emailParam);
-      }
-      if (photoParam) {
-        setPhotoUrl(photoParam);
+    // Prevent direct access - redirect if no registration ID
+    const registrationId = searchParams.get("id");
+    
+    if (!registrationId) {
+      router.push("/");
+      return;
+    }
+
+    // Fetch registration data
+    async function fetchRegistration() {
+      try {
+        const response = await fetch(`/api/registration/get?id=${registrationId}`);
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.error || "Failed to fetch registration");
+        }
+
+        if (result.data) {
+          setEmail(result.data.email || "");
+          setPhotoUrl(result.data.photo || null);
+        }
+      } catch (err: any) {
+        console.error("Error fetching registration:", err);
+        setError(err.message || "Failed to load registration data");
+        // Redirect to home on error
+        setTimeout(() => {
+          router.push("/");
+        }, 2000);
+      } finally {
+        setLoading(false);
       }
     }
-  }, []);
+
+    fetchRegistration();
+  }, [searchParams, router]);
 
   const handleDownloadForm = () => {
     // TODO: Implement download functionality for registration form
@@ -33,6 +59,29 @@ export default function SuccessPage() {
   const handleBackToHome = () => {
     router.push("/");
   };
+
+  // Show loading state
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#f5f5f5] flex items-center justify-center">
+        <div className="text-center">
+          <div className="text-lg font-bold">Loading...</div>
+        </div>
+      </div>
+    );
+  }
+
+  // Show error state
+  if (error) {
+    return (
+      <div className="min-h-screen bg-[#f5f5f5] flex items-center justify-center p-8">
+        <div className="text-center">
+          <div className="text-lg font-bold text-red-600 mb-2">{error}</div>
+          <div className="text-sm text-gray-600">Redirecting to homepage...</div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#f5f5f5] flex items-center justify-center p-8">
@@ -100,7 +149,11 @@ export default function SuccessPage() {
               <div className="w-1 bg-red-600 shrink-0" />
               <p className="text-sm text-gray-800">
                 All the updates will be shared on your email address:{" "}
-                <span className="text-red-600 font-bold">{email}</span>
+                {email ? (
+                  <span className="text-red-600 font-bold">{email}</span>
+                ) : (
+                  <span className="text-gray-400">Loading...</span>
+                )}
               </p>
             </div>
 
@@ -146,5 +199,19 @@ export default function SuccessPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function SuccessPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-[#f5f5f5] flex items-center justify-center">
+        <div className="text-center">
+          <div className="text-lg font-bold">Loading...</div>
+        </div>
+      </div>
+    }>
+      <SuccessPageContent />
+    </Suspense>
   );
 }

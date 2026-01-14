@@ -133,6 +133,21 @@ export function validateRegistration(data: RegistrationData): {
   if (!data.centre1?.trim()) {
     errors.push("First centre preference is required");
   }
+  if (!data.centre2?.trim()) {
+    errors.push("Second centre preference is required");
+  }
+  if (!data.centre3?.trim()) {
+    errors.push("Third centre preference is required");
+  }
+  
+  // Ensure all centres are unique
+  if (data.centre1 && data.centre2 && data.centre3) {
+    const centres = [data.centre1, data.centre2, data.centre3];
+    const uniqueCentres = new Set(centres);
+    if (uniqueCentres.size !== 3) {
+      errors.push("All three centre preferences must be different");
+    }
+  }
 
   // Step 7: Consent
   const consentValue = data.consent ?? (data.consents?.every((c) => c === true) ?? false);

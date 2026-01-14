@@ -28,7 +28,8 @@ export type FormData = {
 
   // Step 5: Centre
   centre1: string;
-  centre2: string; // Optional/Secondary
+  centre2: string;
+  centre3: string;
   
   // Step 6: Extra
   mathCompetitions: string;
@@ -67,6 +68,7 @@ const INITIAL_DATA: FormData = {
   track3: "",
   centre1: "",
   centre2: "",
+  centre3: "",
   
   mathCompetitions: "",
   mathResearch: "",

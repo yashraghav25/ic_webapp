@@ -95,12 +95,8 @@ export default function StepContainer({
 
         const result = await res.json();
 
-        // Success - redirect to success page with email and photo
-        const params = new URLSearchParams({
-          email: formData.email,
-          ...(formData.photo && { photo: formData.photo }),
-        });
-        router.push(`/registration/success?${params.toString()}`);
+        // Success - redirect to success page with registration ID
+        router.push(`/registration/success?id=${result.id}`);
       } catch (err: any) {
         toast.error(err.message || "Something went wrong. Please try again.");
       } finally {

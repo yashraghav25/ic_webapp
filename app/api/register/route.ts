@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 import { PrismaClient } from "@prisma/client";
 import { validateRegistration } from "./utils/validation";
-
-const prisma = new PrismaClient();
+import { prisma } from "@/lib/prisma";
 
 export async function POST(request: Request) {
   try {
@@ -23,7 +22,7 @@ export async function POST(request: Request) {
 
     // Convert consents array to single boolean
     const consent =
-      body.consent ?? (body.consents?.every((c: boolean) => c === true) ?? false);
+      body.consent ?? body.consents?.every((c: boolean) => c === true) ?? false;
 
     // Create record in DB
     const registration = await prisma.registration.create({
@@ -48,7 +47,8 @@ export async function POST(request: Request) {
         track3: body.track3,
 
         centre1: body.centre1,
-        centre2: body.centre2 || null,
+        centre2: body.centre2,
+        centre3: body.centre3,
 
         mathCompetitions: body.mathCompetitions || null,
         mathResearch: body.mathResearch || null,
@@ -69,19 +69,32 @@ export async function POST(request: Request) {
       success: true,
       id: registration.id,
       email: registration.email,
+      photo: registration.photo,
     });
   } catch (error: any) {
     console.error("Registration Error:", error);
 
-    // Handle unique constraint violation (duplicate email)
+    // Handle unique constraint violation (duplicate email or phone)
     if (error.code === "P2002") {
-      return NextResponse.json(
-        {
-          success: false,
-          error: "This email is already registered",
-        },
-        { status: 409 }
-      );
+      const target = error.meta?.target as string[];
+      if (target?.includes("email")) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: "This email is already registered",
+          },
+          { status: 409 }
+        );
+      }
+      if (target?.includes("phone")) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: "This phone number is already registered",
+          },
+          { status: 409 }
+        );
+      }
     }
 
     return NextResponse.json(
