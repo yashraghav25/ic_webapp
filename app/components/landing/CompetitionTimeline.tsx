@@ -26,7 +26,7 @@ export default function CompetitionTimeline() {
         <span className="text-[#F33F3F]">STRUCTURED</span>
       </h2>
       <div className="flex items-center gap-24 mb-20 justify-around">
-        {[1, 2].map((s) => (
+        {/* {[1, 2].map((s) => (
           <button
             key={s}
             onClick={() => switchSeason(s as 1 | 2)}
@@ -39,7 +39,7 @@ export default function CompetitionTimeline() {
           >
             Season {s}
           </button>
-        ))}
+        ))} */}
       </div>
 
       {/* TIMELINE STAGE */}

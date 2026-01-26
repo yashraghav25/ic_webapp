@@ -1,3 +1,4 @@
+"use client";
 import { MessageCircle, ArrowRight } from "lucide-react";
 import { FaDiscord } from "react-icons/fa";
 
@@ -116,7 +117,9 @@ function Why() {
       </div>
 
       {/* Join button */}
-      <button className="w-fit flex items-center gap-6 bg-[#E6E6E6] text-black px-8 py-4 font-semibold tracking-wide">
+      <button className="w-fit flex items-center gap-6 bg-[#E6E6E6] text-black px-8 py-4 font-semibold tracking-wide"
+      onClick={() => window.open("https://discord.gg/Vnvm4QAsHD", "_blank")}
+      >
         JOIN NOW
         <ArrowRight size={28} strokeWidth={2} />
       </button>
