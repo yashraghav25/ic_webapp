@@ -1,8 +1,16 @@
+@import url('https://api.fontshare.com/v2/css?f[]=switzer@100,200,300,400,500,600,700,800,900&display=swap');
+
 @import "tailwindcss";
+
+@theme {
+  --font-parabolica: "BM Parabolica", "switzer", sans-serif;
+  --font-switzer: "Switzer", sans-serif;
+}
 
 @font-face {
   font-family: "BM Parabolica";
-  src: url("/fonts/BMParabolica-Regular.woff2") format("woff2");
+  src: url("/fonts/BMParabolica-Regular.woff2") format("woff2"),
+       url("/fonts/BMParabolica-Regular.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -298,13 +306,13 @@
   }
 
   .landing-heading {
-    @apply font-sans text-[#DEDEDE] text-[8.75rem] font-normal leading-none tracking-[0.175rem] uppercase;
+    @apply font-parabolica text-[#DEDEDE] text-[8.75rem] font-normal leading-none tracking-[0.175rem] uppercase;
   }
   .landing-subheading {
-    @apply font-sans text-[#DEDEDE] text-[2rem] font-normal leading-none tracking-[0.175rem] uppercase;
+    @apply font-parabolica text-[#DEDEDE] text-[2rem] font-normal leading-none tracking-[0.175rem] uppercase;
   }
   .landing-aboutus-text {
-    @apply font-sans
+    @apply font-switzer
       text-[#DEDEDE]
       text-[2rem]
       font-semibold
@@ -314,7 +322,7 @@
       text-center;
   }
   .landing-stats-number {
-    @apply font-sans
+    @apply font-parabolica
       text-[#DEDEDE]
       text-[6rem]
       font-normal
@@ -323,7 +331,7 @@
       uppercase;
   }
   .landing-stats-label {
-    @apply font-sans
+    @apply font-switzer
       text-[#F33F3F]
       text-[0.875rem]
       font-semibold
@@ -332,7 +340,7 @@
       whitespace-pre-wrap;
   }
   .landing-why-heading {
-    @apply font-sans
+    @apply font-switzer
       text-[#DEDEDE]
       text-[2rem]
       font-normal
@@ -381,7 +389,7 @@
     z-index: 0;
   }
   .landing-why-heading {
-    @apply font-sans
+    @apply font-switzer
       text-[#DEDEDE]
       text-[1.25rem]
       font-semibold
@@ -390,7 +398,7 @@
       uppercase;
   }
   .landing-why-subheading {
-    @apply font-sans
+    @apply font-switzer
       text-[#C4C4C4]
       text-[0.875rem]
       font-normal

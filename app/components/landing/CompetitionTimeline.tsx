@@ -30,7 +30,8 @@ export default function CompetitionTimeline() {
           <button
             key={s}
             onClick={() => switchSeason(s as 1 | 2)}
-            className={`text-[6rem] font-semibold uppercase transition-all ${
+            className={`text-[6rem] font-semibold uppercase transition-all font-parabolica 
+              ${
               season === s
                 ? "text-[#6E2628]"
                 : "text-[#2A2A2E] hover:text-[#3A3A3E]"
