@@ -18,7 +18,7 @@ export default function OtherEvents() {
   }, []);
 
   return (
-    <section className="bg-black text-white px-8 py-32 relative">
+    <section className="bg-black text-white px-6 md:px-8 py-16 md:py-32 relative">
       {/* Custom Cursor */}
       {cursorLogo && (
         <div

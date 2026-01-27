@@ -28,7 +28,7 @@ export const CORE_TEAM: TeamMember[] = [
     name: "Kumar Shailendra",
     role: "Director of Outreach, STEMvibe",
     description: "Building bridges between brilliance and opportunity.",
-    image: "/team/shailendra.png",
+    image: "/team/shailendra.jpg",
   },
   {
     name: "Patel Parv",
