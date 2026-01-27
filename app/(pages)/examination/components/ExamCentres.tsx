@@ -14,7 +14,7 @@ const ZONE_IMAGE_MAP: Record<string, string> = {
 
 export default function ExamCentres() {
   return (
-    <section className="bg-[#151618] px-16 py-32">
+    <section className="bg-[#151618] px-6 md:px-16 py-16 md:py-32">
       <div className="max-w-[1400px] mx-auto space-y-24">
         {/* TITLE */}
         <h2 className="landing-subheading">
@@ -25,9 +25,9 @@ export default function ExamCentres() {
         <div className="font-manrope text-[#F0F0F0] text-[0.875rem]">From IITs to IISc, from premier NITs to leading research institutes—The Integral Cup 2026 brings rigorous mathematical competition directly to India's top academic institutions. Compete locally. Think nationally. Round 1 preliminary examinations conducted simultaneously across 30 centers spanning North, South, East, West, and Central India in March 2026.</div>
 
         {/* ZONES */}
-        <div className="space-y-20">
+        <div className="space-y-12 md:space-y-20">
           {EXAM_CENTRES.map((zone) => (
-            <div key={zone.zone} className="flex items-start gap-10">
+            <div key={zone.zone} className="flex flex-col md:flex-row items-start gap-10">
               {/* LEFT — BIG RED RECTANGLE */}
               <div className="shrink-0 flex items-start pt-1">
   <Image
@@ -41,23 +41,24 @@ export default function ExamCentres() {
 
 
               {/* RIGHT — ZONE CONTENT */}
-              <div className="flex-1">
+              <div className="flex-1 w-full">
                 {/* ZONE NAME */}
                 <h3 className="uppercase text-[#DEDEDE] text-[1.25rem] font-semibold mb-2">
                   {zone.zone}
                 </h3>
 
                 {/* DIVIDER */}
+                <div className="relative w-full h-[1px] mb-6">
                 <Image
                   src="/exam-centre-divider.png"
                   alt=""
-                  width={1500}
-                  height={1}
-                  className="mb-6"
+                  fill
+                  className="object-cover"
                 />
+                </div>
 
                 {/* COLLEGES GRID */}
-                <div className="grid grid-cols-4 gap-4">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                   {zone.colleges.map((college) => (
                     <div
                       key={college}
@@ -82,7 +83,7 @@ export default function ExamCentres() {
                   {Array.from({
                     length: (4 - (zone.colleges.length % 4)) % 4,
                   }).map((_, i) => (
-                    <div key={i} />
+                    <div key={i} className="hidden md:block" />
                   ))}
                 </div>
               </div>
@@ -99,7 +100,7 @@ export default function ExamCentres() {
               Centre Selection
             </h4>
 
-            <div className="grid grid-cols-3 gap-6 text-[#C4C4C4] text-[0.875rem]">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-[#C4C4C4] text-[0.875rem]">
               <ul className="space-y-2">
                 <li><span className="text-[#F33F3F]">|</span> Air-Conditioned Examination Halls</li>
                 <li><span className="text-[#F33F3F]">|</span> 24/7 Technical Support Teams</li>

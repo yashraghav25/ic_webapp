@@ -25,8 +25,10 @@ export default function ExamHeader({ season, setSeason }: ExamHeaderProps) {
       className="
         fixed top-0 left-0 right-0 z-40
         h-[48px]
-        flex items-center justify-center
+        flex justify-center
         pointer-events-none
+        overflow-x-auto
+        no-scrollbar
       "
     >
       {/* CENTERED BAR */}
@@ -36,11 +38,13 @@ export default function ExamHeader({ season, setSeason }: ExamHeaderProps) {
           h-[48px]
           border border-[#111]
           flex items-center
+          bg-[#1D1D21]
+          w-auto md:w-fit
+          min-w-full md:min-w-0
         "
-        style={{ width: "fit-content" }}
       >
         {/* SEASON SELECT */}
-        <div className="relative">
+        <div className="relative shrink-0 sticky left-0 z-10 border-r border-[#111]">
           <button
             onClick={() => setOpen((v) => !v)}
             className="
@@ -54,6 +58,7 @@ export default function ExamHeader({ season, setSeason }: ExamHeaderProps) {
               flex
               items-center
               gap-2
+              whitespace-nowrap
             "
           >
             {season === "season1" ? "Season 1" : "Season 2"}
@@ -67,7 +72,7 @@ export default function ExamHeader({ season, setSeason }: ExamHeaderProps) {
           </button>
 
           {open && (
-            <div className="absolute top-full left-0 bg-[#1D1D21] border border-[#2A2A2A] w-full">
+            <div className="absolute top-full left-0 bg-[#1D1D21] border border-[#2A2A2A] w-full min-w-[140px]">
               <button
                 onClick={() => {
                   setSeason("season1");
@@ -99,13 +104,14 @@ export default function ExamHeader({ season, setSeason }: ExamHeaderProps) {
             flex
             items-center
             gap-8
+            overflow-x-auto
           "
         >
           {EXAM_SECTIONS.map((item) => (
-            <li key={item.label}>
+            <li key={item.label} className="shrink-0">
               <a
                 href={item.href}
-                className="text-[#DEDEDE] text-[14px] font-semibold uppercase hover:opacity-80"
+                className="text-[#DEDEDE] text-[14px] font-semibold uppercase hover:opacity-80 whitespace-nowrap"
               >
                 {item.label}
               </a>

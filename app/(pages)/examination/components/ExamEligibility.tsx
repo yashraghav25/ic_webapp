@@ -4,7 +4,7 @@ import Image from "next/image";
 
 export default function ExamEligibility() {
   return (
-    <section className="bg-[#0F0F0F] px-16 py-32">
+    <section className="bg-[#0F0F0F] px-6 md:px-16 py-16 md:py-32">
       <div className="max-w-[1400px] mx-auto">
         {/* SECTION TITLE */}
         <h2 className="text-[#F33F3F] landing-subheading mb-16">
@@ -12,7 +12,7 @@ export default function ExamEligibility() {
         </h2>
 
         {/* CONTENT */}
-        <div className="grid grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           {/* LEFT — WHO CAN PARTICIPATE */}
           <div className="bg-[#1D1D21] p-8">
             {/* HEADER */}

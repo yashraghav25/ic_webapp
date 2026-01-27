@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 function ExamStructure() {
   return (
-    <section className="relative bg-[#151618] px-16 py-32 overflow-hidden">
+    <section className="relative bg-[#151618] px-6 md:px-16 py-16 md:py-32 overflow-hidden">
       <div className="max-w-[1400px] mx-auto relative">
         {/* STRUCTURE LABEL */}
         <h2 className="landing-subheading mb-10">
@@ -18,20 +18,20 @@ function ExamStructure() {
             <div className="landing-heading text-[#1D1D21]">PER SEASON</div>
           </div>
           {/* BASELINE SPACER — THIS DEFINES WHERE CARDS START */}
-          <div className="relative h-105" />
+          <div className="relative h-64 md:h-105" />
         </div>
 
         {/* CARDS — START EXACTLY AT PER SEASON BASELINE */}
-        <div className="relative z-10 grid grid-cols-12 gap-12 items-start mt-0">
+        <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-12 items-start mt-0">
           {/* cards go here */}
           {/* SEASON 1 */}
-          <div className="col-span-4 bg-[#1D1D21] p-6">
+          <div className="col-span-1 md:col-span-4 bg-[#1D1D21] p-6">
             <Image
               src="/season-1-bg.png"
               alt=""
               width={400}
               height={260}
-              className="mb-6"
+              className="mb-6 w-full object-cover"
             />
 
             <h3 className="text-[#DEDEDE] uppercase text-[18px] font-semibold mb-2">
@@ -62,13 +62,13 @@ function ExamStructure() {
             </ul>
           </div>
           {/* SEASON 2 */}
-          <div className="col-span-4 bg-[#1D1D21] p-6">
+          <div className="col-span-1 md:col-span-4 bg-[#1D1D21] p-6">
             <Image
               src="/season-2-bg.png"
               alt=""
               width={400}
               height={260}
-              className="mb-6"
+              className="mb-6 w-full object-cover"
             />
 
             <h3 className="text-[#DEDEDE] uppercase text-[18px] font-semibold mb-2">
@@ -98,7 +98,7 @@ function ExamStructure() {
             </ul>
           </div>
           {/* SIDE CTA */}
-          <div className="col-span-4 flex flex-col justify-end h-full gap-6">
+          <div className="col-span-1 md:col-span-4 flex flex-col justify-end h-full gap-6">
             <p className="text-[#C4C4C4] text-[14px] max-w-[360px]">
               Dive deeper into each track with a detailed syllabus, sample
               papers, and handpicked resources to guide your learning.

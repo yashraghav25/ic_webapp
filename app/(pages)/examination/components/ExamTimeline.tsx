@@ -12,9 +12,9 @@ export default function ExamTimeline({ season }: Props) {
 
   return (
     <section className="relative bg-[#0F0F0F] px-16">
-      <div className="max-w-[1400px] mx-auto grid grid-cols-12 gap-16">
+      <div className="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16">
         {/* LEFT — TITLE */}
-        <div className="col-span-5 pt-32">
+        <div className="col-span-1 md:col-span-5 pt-12 md:pt-32">
           <h2 className="landing-subheading mb-4">
             <span className="text-[#F33F3F]">Rounds </span>
             {data.title}
@@ -25,10 +25,10 @@ export default function ExamTimeline({ season }: Props) {
         </div>
 
         {/* RIGHT — TIMELINE */}
-        <div className="col-span-7 pb-32">
+        <div className="col-span-1 md:col-span-7 pb-16 md:pb-32">
           <div className="relative">
             {/* Single continuous vertical line */}
-            <div className="absolute left-[72px] top-[6px] bottom-[6px] w-[24px] flex justify-center pointer-events-none">
+            <div className="absolute left-[36px] md:left-[72px] top-[6px] bottom-[6px] w-[24px] flex justify-center pointer-events-none">
               <Image
                 src="/red-vertical-rectangle.png"
                 alt=""
@@ -38,12 +38,12 @@ export default function ExamTimeline({ season }: Props) {
               />
             </div>
 
-            <div className="pt-32">
+            <div className="pt-12 md:pt-32">
               {data.rounds.map((round, index) => {
                 return (
-                  <div key={round.id} className="relative flex pb-24 last:pb-0">
+                  <div key={round.id} className="relative flex pb-16 md:pb-24 last:pb-0">
                     {/* LEFT — ROUND LABEL */}
-                    <div className="w-[72px] flex justify-end pr-2 pt-[29px]">
+                    <div className="w-[36px] md:w-[72px] flex justify-end pr-1 md:pr-2 pt-[29px]">
                       <span className="text-[#F33F3F] uppercase text-[0.875rem] font-semibold">
                         {round.label}
                       </span>

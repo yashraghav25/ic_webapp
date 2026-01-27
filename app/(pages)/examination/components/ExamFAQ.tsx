@@ -8,7 +8,7 @@ export default function ExamFAQ() {
   const [openId, setOpenId] = useState<number | null>(1);
 
   return (
-    <section className="bg-[#0F0F0F] px-16 py-32">
+    <section className="bg-[#0F0F0F] px-6 md:px-16 py-16 md:py-32">
       <div className="max-w-[1200px] mx-auto">
         {/* TITLE */}
         <h2 className="text-[#F33F3F] landing-subheading mb-12">FAQ</h2>
@@ -78,7 +78,7 @@ export default function ExamFAQ() {
           </div>
 
           {/* BULLETS — perfectly aligned */}
-          <div className="grid grid-cols-2 gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             {/* LEFT BULLETS */}
             <ul className="space-y-3 text-[#C4C4C4] text-[0.875rem]">
               <li>

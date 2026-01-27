@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import NavBar from "./components/layout/NavBar";
 import Footer from "./components/layout/Footer";
+import MobileActionMenu from "./components/layout/MobileActionMenu";
 import "./globals.css";
 
 export default function RootLayout({
@@ -32,6 +33,7 @@ export default function RootLayout({
     <html lang="en">
       <body className="pb-[48px]">
         {children}
+        <MobileActionMenu />
         <Footer />
         <NavBar visible={showNav} />
       </body>
