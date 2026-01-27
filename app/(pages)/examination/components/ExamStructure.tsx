@@ -1,5 +1,5 @@
 import Image from "next/image";
-
+import Link from "next/link";
 function ExamStructure() {
   return (
     <section className="relative bg-[#151618] px-16 py-32 overflow-hidden">
@@ -27,7 +27,7 @@ function ExamStructure() {
           {/* SEASON 1 */}
           <div className="col-span-4 bg-[#1D1D21] p-6">
             <Image
-              src="/season-1.png"
+              src="/season-1-bg.png"
               alt=""
               width={400}
               height={260}
@@ -64,7 +64,7 @@ function ExamStructure() {
           {/* SEASON 2 */}
           <div className="col-span-4 bg-[#1D1D21] p-6">
             <Image
-              src="/season-2.png"
+              src="/season-2-bg.png"
               alt=""
               width={400}
               height={260}
@@ -104,17 +104,21 @@ function ExamStructure() {
               papers, and handpicked resources to guide your learning.
             </p>
 
-            <button className="inline-flex items-center gap-4 bg-[#EDEDED] text-[#151618] px-6 py-3 uppercase text-[14px] font-semibold w-fit">
-              Explore Tracks
-              <span>
-                <Image
-                  src="/long-arrow-right.png"
-                  alt="arrow right"
-                  width={48}
-                  height={12}
-                />
-              </span>
-            </button>
+            <Link href="/tracks">
+  <button
+    className="inline-flex items-center gap-4 bg-[#EDEDED] text-[#151618] px-6 py-3 uppercase text-[14px] font-semibold w-fit hover:cursor-pointer"
+  >
+    Explore Tracks
+    <span>
+      <Image
+        src="/long-arrow-right.png"
+        alt="arrow right"
+        width={48}
+        height={12}
+      />
+    </span>
+  </button>
+</Link>
           </div>
         </div>
       </div>

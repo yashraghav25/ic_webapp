@@ -1,6 +1,15 @@
 function TracksHero() {
   return (
-    <section className="relative bg-[#0F0F0F] px-16 pt-20 pb-16">
+    <section className="relative px-16 pt-20 pb-16 overflow-hidden">
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        src="/hero-bg-video.mp4"
+        className="absolute top-0 left-0 w-full h-full object-cover -z-20"
+      />
+      <div className="absolute inset-0 bg-black/40 -z-10" />
       <div className="max-w-[1200px]">
         <h1 className="landing-heading leading-none mb-10">TRACKS</h1>
 

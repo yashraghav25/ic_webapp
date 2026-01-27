@@ -6,8 +6,7 @@ const EXAM_SECTIONS = [
   { label: "About", href: "#about" },
   { label: "Structure", href: "#structure" },
   { label: "Centres", href: "#centres" },
-  { label: "Prizes", href: "#prizes" },
-  { label: "Jury", href: "#jury" },
+  // { label: "Prizes", href: "#prizes" },
   { label: "FAQs", href: "#faqs" },
 ];
 

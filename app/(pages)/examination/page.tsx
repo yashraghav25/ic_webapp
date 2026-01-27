@@ -14,13 +14,25 @@ export default function ExaminationPage() {
   return (
     <>
       <ExamHero season={season} setSeason={setSeason} />
-      <ExamIntro />
-      <ExamStructure />
-      <ExamTimeline season={season} />
-      <ExamCentres />
-      <ExamEligibility />
-      <ExamJury />
-      <ExamFAQ /> 
+      <div id="about">
+        <ExamIntro />
+      </div>
+      <div id="structure">
+        <ExamStructure />
+      </div>
+      <div id="timeline">
+        <ExamTimeline season={season} />
+      </div>
+      <div id="centres">
+        <ExamCentres />
+      </div>
+      <div id="eligibility">
+        <ExamEligibility />
+      </div>
+      {/* <ExamJury /> */}
+      <div id="faqs">
+        <ExamFAQ />
+      </div> 
     </>
   );
 }

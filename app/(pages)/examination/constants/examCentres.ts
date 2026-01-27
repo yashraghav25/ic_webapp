@@ -7,35 +7,13 @@ export const EXAM_CENTRES: ExamCentreZone[] = [
   {
     zone: "North India",
     colleges: [
+      "IIT Delhi – New Delhi",
       "IIT Roorkee – Uttarakhand",
-      "Chandigarh University – Punjab",
       "IIT Ropar – Punjab",
       "IIT Jodhpur – Rajasthan",
+      "IIIT Delhi – New Delhi",
       "BITS Pilani – Rajasthan",
-    ],
-  },
-  {
-    zone: "South India",
-    colleges: [
-      "IIT Madras – Tamil Nadu",
-      "CMI Chennai – Tamil Nadu",
-      "IMSc Chennai – Tamil Nadu",
-      "GITAM Visakhapatnam – Andhra Pradesh",
-      "IIT Tirupati – Andhra Pradesh",
-      "IIT Hyderabad – Telangana",
-      "IISc Bangalore – Karnataka",
-      "ISI Bangalore – Karnataka",
-      "BITS Hyderabad – Telangana",
-    ],
-  },
-  {
-    zone: "Central India",
-    colleges: [
-      "IIT Indore – Madhya Pradesh",
-      "IIT BHU Varanasi – Uttar Pradesh",
-      "IIT Kanpur – Uttar Pradesh",
-      "IIT Delhi – New Delhi",
-      "IIIT Delhi - New Delhi"
+      "Chandigarh University – Punjab",
     ],
   },
   {
@@ -43,9 +21,9 @@ export const EXAM_CENTRES: ExamCentreZone[] = [
     colleges: [
       "IIT Kharagpur – West Bengal",
       "IIT Bhubaneswar – Odisha",
+      "IIT Guwahati – Assam",
       "IIT Patna – Bihar",
       "ISI Kolkata – West Bengal",
-      "IIT Guwahati – Assam",
       "IIT ISM Dhanbad – Jharkhand",
     ],
   },
@@ -55,6 +33,26 @@ export const EXAM_CENTRES: ExamCentreZone[] = [
       "IIT Bombay – Maharashtra",
       "IIT Gandhinagar – Gujarat",
       "BITS Goa – Goa",
+      "BITS Hyderabad – Telangana",
+    ],
+  },
+  {
+    zone: "South India",
+    colleges: [
+      "IIT Madras – Tamil Nadu",
+      "IIT Hyderabad – Telangana",
+      "IIT Tirupati – Andhra Pradesh",
+      "IISc Bangalore – Karnataka",
+      "ISI Bangalore – Karnataka",
+      "GITAM Visakhapatnam – Andhra Pradesh",
+    ],
+  },
+  {
+    zone: "Central India",
+    colleges: [
+      "IIT Indore – Madhya Pradesh",
+      "IIT BHU Varanasi – Uttar Pradesh",
+      "IIT Kanpur – Uttar Pradesh",
     ],
   },
 ];
