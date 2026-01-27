@@ -4,14 +4,11 @@ export type Track = {
   trackNumber: string;
   title: string;
   description: string;
-  idealFor: string;
   topics: string[];
-  samplePapers: {
-    title: string;
-    file: string; // pdf path
-  }[];
   resources: string[];
+  idealFor: string;
   bgImage: string;
+  // samplePapers: { file: string; title: string }[];
 };
 
 export const TRACKS: Track[] = [
@@ -19,281 +16,99 @@ export const TRACKS: Track[] = [
     id: "track-1",
     season: "season1",
     trackNumber: "TRACK 1",
-    title: "REAL ANALYSIS & MEASURE THEORY",
+    title: "INTEGRATION & ANALYSIS",
     description:
-      "Dive into the rigorous foundations of calculus and analysis...",
-    idealFor:
-      "Pure mathematics enthusiasts, those planning research in analysis...",
+      "Master the calculus toolkit for analyzing continuous functions, computing integrals, and evaluating infinite series. Explore limits, continuity, differentiability, and advanced problem-solving using differential equations and transform methods.",
     topics: [
-      "Sequences and Series",
-      "Metric Spaces and Topological Concepts",
-      "Continuity and Differentiability",
-      "Riemann and Lebesgue Integration",
-      "Measure Theory Fundamentals",
-      "Convergence Theorems",
-      "Function Spaces",
-    ],
-    samplePapers: [
-      {
-        title: "Lorem Ipsum Dolor",
-        file: "/pdfs/sample-paper-1.pdf",
-      },
-      {
-        title: "Lorem Ipsum Dolor",
-        file: "/pdfs/sample-paper-2.pdf",
-      },
+      "Integrals and Substitution Techniques",
+      "Infinite Series and Summation",
+      "Limits and Continuity",
+      "Differentiability and Mean Value Theorems",
+      "Differential Equations and Recursion Relations",
+      "Inequalities and Bounds",
+      "Laplace and Fourier Transforms",
     ],
     resources: [
-      "Lorem ipsum dolor sit amet...",
-      "Ut enim ad minim veniam...",
-      "Duis aute irure dolor in reprehenderit...",
+      "Stewart – Calculus",
+      "Rudin – Principles of Mathematical Analysis",
+      "Schaum’s Outline of Calculus",
     ],
-    bgImage: "/tracks/track-1-bg.png",
+    idealFor: "Students who love calculus and analysis.",
+    bgImage: "/track-1-bg.png",
+    // samplePapers: [],
   },
-  // Track 2,3,4... - currently placeholders
   {
     id: "track-2",
     season: "season1",
     trackNumber: "TRACK 2",
-    title: "REAL ANALYSIS & MEASURE THEORY",
+    title: "LINEAR ALGEBRA & OPTIMIZATION",
     description:
-      "Dive into the rigorous foundations of calculus and analysis...",
-    idealFor:
-      "Pure mathematics enthusiasts, those planning research in analysis...",
+      "Explore vector spaces, linear transformations, and eigenvalues while solving complex optimization problems using linear programming and convex optimization techniques in high-dimensional spaces.",
     topics: [
-      "Sequences and Series",
-      "Metric Spaces and Topological Concepts",
-      "Continuity and Differentiability",
-      "Riemann and Lebesgue Integration",
-      "Measure Theory Fundamentals",
-      "Convergence Theorems",
-      "Function Spaces",
-    ],
-    samplePapers: [
-      {
-        title: "Lorem Ipsum Dolor",
-        file: "/pdfs/sample-paper-1.pdf",
-      },
-      {
-        title: "Lorem Ipsum Dolor",
-        file: "/pdfs/sample-paper-2.pdf",
-      },
+      "Matrices, Determinants, and Linear Systems",
+      "Eigenvalues and Eigenvectors",
+      "Vector Spaces and Linear Transformations",
+      "Diagonalization and Matrix Decomposition",
+      "Convex Optimization and Duality",
+      "Linear Programming and Simplex Method",
     ],
     resources: [
-      "Lorem ipsum dolor sit amet...",
-      "Ut enim ad minim veniam...",
-      "Duis aute irure dolor in reprehenderit...",
+      "Strang – Introduction to Linear Algebra",
+      "Boyd & Vandenberghe – Convex Optimization",
+      "Axler – Linear Algebra Done Right",
     ],
-    bgImage: "/tracks/track-1-bg.png",
+    idealFor: "Students fascinated by matrices and optimization.",
+    bgImage: "/track-2-bg.png",
+    // samplePapers: [],
   },
   {
     id: "track-3",
     season: "season1",
     trackNumber: "TRACK 3",
-    title: "REAL ANALYSIS & MEASURE THEORY",
+    title: "PROBABILITY & STATISTICS",
     description:
-      "Dive into the rigorous foundations of calculus and analysis...",
-    idealFor:
-      "Pure mathematics enthusiasts, those planning research in analysis...",
+      "Understand probability distributions, random variables, and their transformations. Apply statistical inference methods ranging from hypothesis testing to Bayesian inference and stochastic process modeling.",
     topics: [
-      "Sequences and Series",
-      "Metric Spaces and Topological Concepts",
-      "Continuity and Differentiability",
-      "Riemann and Lebesgue Integration",
-      "Measure Theory Fundamentals",
-      "Convergence Theorems",
-      "Function Spaces",
-    ],
-    samplePapers: [
-      {
-        title: "Lorem Ipsum Dolor",
-        file: "/pdfs/sample-paper-1.pdf",
-      },
-      {
-        title: "Lorem Ipsum Dolor",
-        file: "/pdfs/sample-paper-2.pdf",
-      },
+      "Random Variables and Distribution Functions",
+      "Joint Distributions and Independence",
+      "Limit Theorems and Convergence",
+      "Statistical Inference and Hypothesis Testing",
+      "Markov Chains and Stochastic Processes",
+      "Bayesian Statistics and Inference",
+      "Queuing Theory and Applications",
     ],
     resources: [
-      "Lorem ipsum dolor sit amet...",
-      "Ut enim ad minim veniam...",
-      "Duis aute irure dolor in reprehenderit...",
+      "Blitzstein & Hwang – Introduction to Probability",
+      "Casella & Berger – Statistical Inference",
+      "Grimmett & Stirzaker – Probability and Random Processes",
     ],
-    bgImage: "/tracks/track-1-bg.png",
+    idealFor: "Students interested in data science and stochastics.",
+    bgImage: "/track-3-bg.png",
+    // samplePapers: [],
   },
   {
     id: "track-4",
     season: "season1",
     trackNumber: "TRACK 4",
-    title: "REAL ANALYSIS & MEASURE THEORY",
+    title: "GAME THEORY",
     description:
-      "Dive into the rigorous foundations of calculus and analysis...",
-    idealFor:
-      "Pure mathematics enthusiasts, those planning research in analysis...",
+      "Analyze strategic interactions between rational players. Determine optimal strategies and equilibrium solutions in both competitive and cooperative game scenarios.",
     topics: [
-      "Sequences and Series",
-      "Metric Spaces and Topological Concepts",
-      "Continuity and Differentiability",
-      "Riemann and Lebesgue Integration",
-      "Measure Theory Fundamentals",
-      "Convergence Theorems",
-      "Function Spaces",
-    ],
-    samplePapers: [
-      {
-        title: "Lorem Ipsum Dolor",
-        file: "/pdfs/sample-paper-1.pdf",
-      },
-      {
-        title: "Lorem Ipsum Dolor",
-        file: "/pdfs/sample-paper-2.pdf",
-      },
+      "Strategic Form and Extensive Form Games",
+      "Nash Equilibria and Solution Concepts",
+      "Rationalizable Strategies and Dominance",
+      "Zero-sum and Non-zero-sum Games",
+      "Impartial Games and Combinatorial Game Theory",
+      "Backward and Forward Induction",
+      "Mixed Strategies and Randomization",
     ],
     resources: [
-      "Lorem ipsum dolor sit amet...",
-      "Ut enim ad minim veniam...",
-      "Duis aute irure dolor in reprehenderit...",
+      "Karlin & Peres – Game Theory, Alive",
+      "Conway – Winning Ways for Your Mathematical Plays",
+      "Osborne & Rubinstein – A Course in Game Theory",
     ],
-    bgImage: "/tracks/track-1-bg.png",
-  },
-  {
-    id: "track-5",
-    season: "season2",
-    trackNumber: "TRACK 5",
-    title: "REAL ANALYSIS & MEASURE THEORY",
-    description:
-      "Dive into the rigorous foundations of calculus and analysis...",
-    idealFor:
-      "Pure mathematics enthusiasts, those planning research in analysis...",
-    topics: [
-      "Sequences and Series",
-      "Metric Spaces and Topological Concepts",
-      "Continuity and Differentiability",
-      "Riemann and Lebesgue Integration",
-      "Measure Theory Fundamentals",
-      "Convergence Theorems",
-      "Function Spaces",
-    ],
-    samplePapers: [
-      {
-        title: "Lorem Ipsum Dolor",
-        file: "/pdfs/sample-paper-1.pdf",
-      },
-      {
-        title: "Lorem Ipsum Dolor",
-        file: "/pdfs/sample-paper-2.pdf",
-      },
-    ],
-    resources: [
-      "Lorem ipsum dolor sit amet...",
-      "Ut enim ad minim veniam...",
-      "Duis aute irure dolor in reprehenderit...",
-    ],
-    bgImage: "/tracks/track-1-bg.png",
-  },
-  {
-    id: "track-6",
-    season: "season2",
-    trackNumber: "TRACK 6",
-    title: "REAL ANALYSIS & MEASURE THEORY",
-    description:
-      "Dive into the rigorous foundations of calculus and analysis...",
-    idealFor:
-      "Pure mathematics enthusiasts, those planning research in analysis...",
-    topics: [
-      "Sequences and Series",
-      "Metric Spaces and Topological Concepts",
-      "Continuity and Differentiability",
-      "Riemann and Lebesgue Integration",
-      "Measure Theory Fundamentals",
-      "Convergence Theorems",
-      "Function Spaces",
-    ],
-    samplePapers: [
-      {
-        title: "Lorem Ipsum Dolor",
-        file: "/pdfs/sample-paper-1.pdf",
-      },
-      {
-        title: "Lorem Ipsum Dolor",
-        file: "/pdfs/sample-paper-2.pdf",
-      },
-    ],
-    resources: [
-      "Lorem ipsum dolor sit amet...",
-      "Ut enim ad minim veniam...",
-      "Duis aute irure dolor in reprehenderit...",
-    ],
-    bgImage: "/tracks/track-1-bg.png",
-  },
-  {
-    id: "track-7",
-    season: "season2",
-    trackNumber: "TRACK 7",
-    title: "REAL ANALYSIS & MEASURE THEORY",
-    description:
-      "Dive into the rigorous foundations of calculus and analysis...",
-    idealFor:
-      "Pure mathematics enthusiasts, those planning research in analysis...",
-    topics: [
-      "Sequences and Series",
-      "Metric Spaces and Topological Concepts",
-      "Continuity and Differentiability",
-      "Riemann and Lebesgue Integration",
-      "Measure Theory Fundamentals",
-      "Convergence Theorems",
-      "Function Spaces",
-    ],
-    samplePapers: [
-      {
-        title: "Lorem Ipsum Dolor",
-        file: "/pdfs/sample-paper-1.pdf",
-      },
-      {
-        title: "Lorem Ipsum Dolor",
-        file: "/pdfs/sample-paper-2.pdf",
-      },
-    ],
-    resources: [
-      "Lorem ipsum dolor sit amet...",
-      "Ut enim ad minim veniam...",
-      "Duis aute irure dolor in reprehenderit...",
-    ],
-    bgImage: "/tracks/track-1-bg.png",
-  },
-  {
-    id: "track-8",
-    season: "season2",
-    trackNumber: "TRACK 8",
-    title: "REAL ANALYSIS & MEASURE THEORY",
-    description:
-      "Dive into the rigorous foundations of calculus and analysis...",
-    idealFor:
-      "Pure mathematics enthusiasts, those planning research in analysis...",
-    topics: [
-      "Sequences and Series",
-      "Metric Spaces and Topological Concepts",
-      "Continuity and Differentiability",
-      "Riemann and Lebesgue Integration",
-      "Measure Theory Fundamentals",
-      "Convergence Theorems",
-      "Function Spaces",
-    ],
-    samplePapers: [
-      {
-        title: "Lorem Ipsum Dolor",
-        file: "/pdfs/sample-paper-1.pdf",
-      },
-      {
-        title: "Lorem Ipsum Dolor",
-        file: "/pdfs/sample-paper-2.pdf",
-      },
-    ],
-    resources: [
-      "Lorem ipsum dolor sit amet...",
-      "Ut enim ad minim veniam...",
-      "Duis aute irure dolor in reprehenderit...",
-    ],
-    bgImage: "/tracks/track-1-bg.png",
+    idealFor: "Students who enjoy strategic thinking and logic.",
+    bgImage: "/track-4-bg.png",
+    // samplePapers: [],
   },
 ];

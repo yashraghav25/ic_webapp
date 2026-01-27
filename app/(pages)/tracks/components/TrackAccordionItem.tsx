@@ -90,12 +90,12 @@ export default function TrackAccordionItem({
 
           {/* SAMPLE PAPERS */}
           <div>
-            <h4 className="uppercase text-[#DEDEDE] text-[1.25rem] font-semibold mb-4">
+            {/* <h4 className="uppercase text-[#DEDEDE] text-[1.25rem] font-semibold mb-4">
               Sample Paper
-            </h4>
+            </h4> */}
 
             <div className="grid grid-cols-2 gap-6">
-              {track.samplePapers.map((paper: any) => (
+              {/* {track.samplePapers.map((paper: any) => (
                 <a
                   key={paper.file}
                   href={paper.file}
@@ -116,7 +116,7 @@ export default function TrackAccordionItem({
                     height={16}
                   />
                 </a>
-              ))}
+              ))} */}
             </div>
           </div>
 

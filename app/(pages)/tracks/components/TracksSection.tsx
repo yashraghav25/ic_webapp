@@ -36,9 +36,9 @@ export default function TracksSection() {
           </div>
         </div>
       </section>
-      <section className="px-16 py-32 space-y-32 bg-[#0F0F0F]">
+      {/* <section className="px-16 py-32 space-y-32 bg-[#0F0F0F]"> */}
         {/* SEASON 2 */}
-        <div>
+        {/* <div>
           <h2 className="text-[#F33F3F] landing-subheading mb-2">Season 2</h2>
           <p className="text-[#F33F3F] text-[0.875rem] uppercase mb-2">
             Registration from June – July, 2026
@@ -59,8 +59,8 @@ export default function TracksSection() {
               />
             ))}
           </div>
-        </div>
-      </section>
+        </div> */}
+      {/* </section> */}
     </>
   );
 }
