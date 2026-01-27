@@ -222,7 +222,7 @@
     letter-spacing: 0.14rem;
   }
   .updates-grid-container {
-    @apply w-full grid grid-cols-3 gap-6 mb-10;
+    @apply w-full grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10;
     min-height: 510px; /* Matches Figma height visually */
   }
   .updates-category-label {
@@ -230,7 +230,7 @@
     gap: 3px;
   }
   .updates-category-label--blogs {
-    margin-left: 12px;
+    @apply ml-0 lg:ml-3;
   }
   .updates-category-underline {
     @apply bg-[#F33F3F] mt-0.5;
@@ -239,7 +239,7 @@
     max-width: 170px;
   }
   .updates-blog-grid {
-    @apply grid grid-cols-2 gap-6;
+    @apply grid grid-cols-1 lg:grid-cols-2 gap-6;
   }
   .updates-card {
     @apply bg-[#1D1D21] flex flex-col gap-3 rounded-none p-4 overflow-hidden relative;
@@ -291,7 +291,7 @@
     @apply flex flex-col items-end mt-2 gap-1;
   }
   .updates-divider {
-    @apply bg-[#404040] w-full h-[1px];
+    @apply bg-[#404040] w-full h-px;
     margin-bottom: 7px;
   }
   .updates-read-more {
@@ -306,28 +306,28 @@
   }
 
   .landing-heading {
-    @apply font-parabolica text-[#DEDEDE] text-[8.75rem] font-normal leading-none tracking-[0.175rem] uppercase;
+    @apply font-parabolica text-[#DEDEDE] text-[3.5rem] md:text-[8.75rem] font-normal leading-none tracking-[0.05rem] md:tracking-[0.175rem] uppercase;
   }
   .landing-subheading {
-    @apply font-parabolica text-[#DEDEDE] text-[2rem] font-normal leading-none tracking-[0.175rem] uppercase;
+    @apply font-parabolica text-[#DEDEDE] text-[1.5rem] md:text-[2rem] font-normal leading-none tracking-[0.05rem] md:tracking-[0.175rem] uppercase;
   }
   .landing-aboutus-text {
     @apply font-switzer
       text-[#DEDEDE]
-      text-[2rem]
+      text-[1.25rem] md:text-[2rem]
       font-semibold
-      leading-12
-      tracking-[-0.08rem]
+      leading-tight md:leading-12
+      tracking-[-0.04rem] md:tracking-[-0.08rem]
       uppercase
       text-center;
   }
   .landing-stats-number {
     @apply font-parabolica
       text-[#DEDEDE]
-      text-[6rem]
+      text-[3rem] md:text-[6rem]
       font-normal
       leading-none
-      tracking-[-0.12rem]
+      tracking-[-0.06rem] md:tracking-[-0.12rem]
       uppercase;
   }
   .landing-stats-label {
@@ -335,7 +335,7 @@
       text-[#F33F3F]
       text-[0.875rem]
       font-semibold
-      leading-[1.25rem]
+      leading-5
       uppercase
       whitespace-pre-wrap;
   }
@@ -344,12 +344,12 @@
       text-[#DEDEDE]
       text-[2rem]
       font-normal
-      leading-[2.5rem]
+      leading-10
       tracking-[-0.04rem]
       uppercase;
   }
   .landing-why-grid {
-    @apply grid grid-cols-3 gap-6 w-full;
+    @apply grid grid-cols-1 md:grid-cols-3 gap-6 w-full;
     grid-auto-rows: minmax(280px, auto);
   }
   .landing-why-card {
@@ -363,7 +363,8 @@
 
   .card-b {
     height: 492px;
-    margin-top: 120px; /* THIS is the offset */
+    /* margin-top: 120px; */ /* Moved to TSX logic or media query if needed, or keeping it but it might break mobile flow if not handled */
+    @apply mt-0 md:mt-[120px];
   }
 
   .card-c {
@@ -393,7 +394,7 @@
       text-[#DEDEDE]
       text-[1.25rem]
       font-semibold
-      leading-[1.625rem]
+      leading-6.5
       tracking-[-0.025rem]
       uppercase;
   }
@@ -402,7 +403,7 @@
       text-[#C4C4C4]
       text-[0.875rem]
       font-normal
-      leading-[1.375rem]
+      leading-5.5
       tracking-[0.0175rem];
   }
   .landing-math-sketch {
@@ -437,10 +438,10 @@
   .landing-competition-heading {
     @apply font-sans
       text-[#DEDEDE]
-      text-[2rem]
+      text-[1.5rem] md:text-[2rem]
       font-normal
-      leading-[2.5rem]
-      tracking-[-0.04rem]
+      leading-tight md:leading-10
+      tracking-[-0.02rem] md:tracking-[-0.04rem]
       uppercase;
   }
   .landing-season-title {
@@ -502,7 +503,7 @@
       text-[#DEDEDE]
       text-[0.875rem]
       font-normal
-      leading-[1.375rem]
+      leading-5.5
       tracking-[0.0175rem];
   }
   .exam-header {

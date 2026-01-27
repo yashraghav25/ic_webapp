@@ -7,10 +7,10 @@ function Updates() {
 
   return (
     <section className="updates-section w-full bg-[#0F0F0F] flex flex-col items-center justify-center px-8 py-20 relative">
-      <h2 className="landing-subheading mb-10 text-left w-full">
+      <h2 className="landing-subheading mb-10 text-left w-full pl-0 md:pl-2">
         Latest <span className="text-[#F33F3F]">Updates</span>
       </h2>
-      <div className="updates-grid-container w-full grid grid-cols-3 gap-6 mb-10">
+      <div className="updates-grid-container w-full grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
         {/* Videos (Left Column) */}
         <div className="col-span-1">
           <div className="updates-category-label">
@@ -47,7 +47,7 @@ function Updates() {
             <span>Blogs</span>
             <div className="updates-category-underline" />
           </div>
-          <div className="updates-blog-grid grid grid-cols-2 gap-6">
+          <div className="updates-blog-grid grid grid-cols-1 lg:grid-cols-2 gap-6">
             {blogs.slice(0, 4).map((update) => (
               <div className="updates-card" key={update.id}>
                 <div className="updates-meta-row">

@@ -46,12 +46,12 @@ function Why() {
       <img
         src="/optiver-logo.png"
         alt="Optiver"
-        className="h-7.5 w-[8.3125rem]"
+        className="h-7.5 w-33.25"
       />
       <img
         src="/jane-street-logo.png"
         alt="Jane Street"
-        className="h-7.5 w-[8.3125rem]"
+        className="h-7.5 w-33.25"
       />
     </div>
   </div>

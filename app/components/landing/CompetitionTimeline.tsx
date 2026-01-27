@@ -25,7 +25,7 @@ export default function CompetitionTimeline() {
         HOW THE COMPETITION BE{" "}
         <span className="text-[#F33F3F]">STRUCTURED</span>
       </h2>
-      <div className="flex items-center gap-24 mb-20 justify-around">
+      <div className="hidden md:flex items-center gap-24 mb-20 justify-around">
         {/* {[1, 2].map((s) => (
           <button
             key={s}
@@ -43,7 +43,37 @@ export default function CompetitionTimeline() {
       </div>
 
       {/* TIMELINE STAGE */}
-      <div className="relative w-full h-[260px] mt-16 overflow-hidden">
+      <div className="relative w-full h-[600px] md:h-[260px] mt-16 overflow-hidden">
+        {/* MOBILE VERTICAL LIST */}
+        <div className="block md:hidden h-full overflow-y-auto px-4 space-y-8">
+            {steps.map((step, i) => (
+                <div key={step.id} className="flex gap-4">
+                    <div className="flex flex-col items-center">
+                        <div className={`w-4 h-4 rounded-full ${active === i ? "bg-[#F33F3F]" : "bg-[#7D7D7D]"}`} />
+                        {i !== steps.length - 1 && <div className="w-0.5 flex-1 bg-[#333] my-1" />}
+                    </div>
+                    <div className="pb-8">
+                         <p className={`text-sm uppercase font-semibold mb-1 ${active === i ? "text-[#DEDEDE]" : "text-[#7D7D7D]"}`}
+                         onClick={() => setActive(i)}>
+                            {step.label}
+                        </p>
+                         {active === i && (
+                            <motion.div
+                                initial={{ opacity: 0, height: 0 }}
+                                animate={{ opacity: 1, height: "auto" }}
+                                className="text-gray-400 text-sm mt-2"
+                            >
+                                <p className="text-[#F33F3F] text-xs uppercase mb-1">{step.title}</p>
+                                {step.description}
+                            </motion.div>
+                         )}
+                    </div>
+                </div>
+            ))}
+        </div>
+
+        {/* DESKTOP WAVE (Hidden on mobile) */}
+        <div className="hidden md:block absolute inset-0">
         {/* Curve (IMAGE, BUT MOVES) */}
         <motion.img
           src="/curve.png"
@@ -139,6 +169,7 @@ export default function CompetitionTimeline() {
             );
           })}
         </div>
+      </div>
       </div>
     </section>
   );
