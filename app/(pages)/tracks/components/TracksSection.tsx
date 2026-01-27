@@ -11,7 +11,7 @@ export default function TracksSection() {
 
   return (
     <>
-      <section className="px-16 py-32 space-y-32 bg-[#151618]">
+      <section className="px-6 md:px-16 py-16 md:py-32 space-y-16 md:space-y-32 bg-[#151618]">
         {/* SEASON 1 */}
         <div>
           <h2 className="text-[#F33F3F] landing-subheading mb-2">Season 1</h2>
