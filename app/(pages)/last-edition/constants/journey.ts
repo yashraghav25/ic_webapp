@@ -1,6 +1,6 @@
 import { s } from "framer-motion/client";
 
-export type JourneyBlock = {
+export type JourneyItem = {
   id: string;
   title: string;
   description: string;
@@ -11,7 +11,7 @@ export type JourneyBlock = {
   }[];
 };
 
-export const JOURNEY_BLOCKS: JourneyBlock[] = [
+export const JOURNEY_BLOCKS: JourneyItem[] = [
   {
     id: "origins",
     title: "ORIGINS OF AMBITION",

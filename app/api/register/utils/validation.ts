@@ -27,7 +27,8 @@ export interface RegistrationData {
 
   // Step 5: Centre
   centre1: string;
-  centre2?: string;
+  centre2: string;
+  centre3: string;
 
   // Step 6: Extra (optional)
   mathCompetitions?: string;
