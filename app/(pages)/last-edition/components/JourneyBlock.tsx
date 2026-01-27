@@ -1,10 +1,10 @@
 import Image from "next/image";
-import { JourneyBlock } from "../constants/journey";
+import { JourneyItem } from "../constants/journey";
 
 export default function JourneyBlockItem({
   block,
 }: {
-  block: JourneyBlock;
+  block: JourneyItem;
 }) {
   return (
     <div className="space-y-6 bg-[#1D1D21] p-6">
