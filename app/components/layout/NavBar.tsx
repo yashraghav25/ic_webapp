@@ -10,6 +10,7 @@ export default function NavBar({ visible }: NavBarProps) {
   return (
     <nav
       className={`
+        hidden md:flex
         fixed bottom-0 left-0 right-0 z-50
         h-[48px]
         bg-[#0F0F0F]
