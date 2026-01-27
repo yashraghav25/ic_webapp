@@ -101,7 +101,7 @@ export default function CompetitionTimeline() {
             }}
             style={{
               background:
-                "linear-gradient(to right, transparent, #151618 10%, #151618 75%, transparent)",
+                "linear-gradient(to right, transparent, #151618 10%, #151618 40%, transparent)",
             }}
           />
         </div>
