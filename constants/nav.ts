@@ -3,7 +3,7 @@ export const NAV_LINKS = [
   { label: "EXAMINATION", href: "/examination" },
   { label: "TRACKS", href: "/tracks" },
   { label: "REGISTER", href: "/registration", active: true },
-  { label: "ABOUT US", href: "/about" },
+  { label: "ABOUT US", href: "/about-us" },
   { label: "SPONSORS", href: "/sponsors" },
   { label: "LAST EDITION", href: "/last-edition" },
 ];
