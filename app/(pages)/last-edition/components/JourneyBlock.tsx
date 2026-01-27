@@ -35,7 +35,7 @@ export default function JourneyBlockItem({
 
       {/* Stats (optional) */}
       {block.stats && (
-        <div className="flex gap-10 pt-4">
+        <div className="grid grid-cols-2 md:flex gap-6 md:gap-10 pt-4">
           {block.stats.map((stat) => (
             <div key={stat.label}>
               <p className="text-lg font-bold text-white">
