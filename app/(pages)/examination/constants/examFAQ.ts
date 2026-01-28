@@ -1,44 +1,43 @@
 export const EXAM_FAQ = [
   {
     id: 1,
-    question: "Can I participate if I'm not from an IIT/NIT?",
+    question: "Who can participate?",
     answer:
-      "Absolutely! The Integral Cup welcomes students from ALL institutions. Choose the nearest center during registration.",
+      "All undergraduate students currently enrolled in registered colleges and universities across India are eligible to participate, regardless of branch or year of study.",
   },
   {
     id: 2,
-    question: "Can I change my track selection after registration?",
-    answer:
-      "Track changes are allowed until the registration window closes. After that, selections are locked for fairness.",
+    question: "Is there a registration fee?",
+    answer: "No! The Integral Cup is completely free to participate in.",
   },
   {
     id: 3,
-    question: "What if I qualify for Round 2 but can't attend?",
+    question: "How are participants selected?",
     answer:
-      "If you cannot attend Round 2, your slot will be offered to the next eligible candidate.",
+      "The competition is open to all undergraduate students in India. Participants with prior experience in competitive mathematics or Olympiad-level problem-solving are encouraged. Selection for Round 2 and Round 3 is based on performance in previous rounds.",
   },
   {
     id: 4,
-    question: "Are formula sheets provided?",
+    question: "Where can I find the syllabus and sample problems?",
     answer:
-      "Yes. Formula sheets are provided for all tracks during offline exams.",
+      "Syllabus has been uploaded to https://discord.com/channels/1437093118527803516/1440582503604814006/1454073752848564347. The <#1453480507982610698> contains questions asked in previous competitions. Sample papers have been uploaded, find them at https://discord.com/channels/1437093118527803516/1437302400284229652/1454081799851610233. (Do also keep an eye on the <#1437302400284229652> channel for additional material.)",
   },
   {
     id: 5,
-    question: "Can I use a calculator?",
+    question: "How many tracks must I participate in?",
     answer:
-      "No personal electronic devices are allowed. Calculators will be provided if required.",
+      "You must participate in exactly 3 out of 4 available tracks (Integration and Analysis, Games and Game Theory, Probability and Statistics, and Linear Algebra) to qualify for Round 2.",
   },
   {
     id: 6,
-    question: "Is coaching necessary to compete?",
+    question: "Will travel expenses be reimbursed?",
     answer:
-      "Not at all. The competition rewards conceptual clarity, not rote preparation.",
+      "Yes! Travel and accommodation will be reimbursed for the Grand Finale (Round 3) for participants from outside the host city, subject to organizational guidelines.",
   },
   {
     id: 7,
-    question: "What happens after the Grand Finale?",
+    question: "Participation Eligibility (Outside Campus Center)",
     answer:
-      "Winners receive prizes, research opportunities, and invitations to exclusive academic programs.",
+      "If your college did not register for the Integral Cup, you may still register individually and be allowed to sit the exam in a nearby campus center, based on the discretion of the organizing team. (For example, previous/proven merit or special circumstances.)",
   },
 ];

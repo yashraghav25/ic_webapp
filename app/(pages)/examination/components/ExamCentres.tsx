@@ -100,20 +100,29 @@ export default function ExamCentres() {
               Centre Selection
             </h4>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-[#C4C4C4] text-[0.875rem]">
-              <ul className="space-y-2">
-                <li><span className="text-[#F33F3F]">|</span> Air-Conditioned Examination Halls</li>
-                <li><span className="text-[#F33F3F]">|</span> 24/7 Technical Support Teams</li>
-                <li><span className="text-[#F33F3F]">|</span> Clear Signage & Navigation Support</li>
-              </ul>
-              <ul className="space-y-2">
-                <li><span className="text-[#F33F3F]">|</span> Seating capacity for 100–500</li>
-                <li><span className="text-[#F33F3F]">|</span> Refreshments (select centres)</li>
-              </ul>
-              <ul className="space-y-2">
-                <li><span className="text-[#F33F3F]">|</span> Secure Storage for Belongings</li>
-                <li><span className="text-[#F33F3F]">|</span> Trained Registration Volunteers</li>
-              </ul>
+            <div className="space-y-6 text-[#C4C4C4] text-[0.875rem]">
+              <div>
+                <strong className="text-[#F33F3F]">1. Registration Basis: </strong>
+                First-come, first-served. Choose your preferred test center during
+                registration - availability closes once capacity is reached.
+              </div>
+              <div>
+                <strong className="text-[#F33F3F]">
+                  2. Open vs. Restricted Centers:{" "}
+                </strong>
+                Select centers (marked distinctly) are open to all participants
+                nationwide. Unmarked centers are restricted to students enrolled
+                at that specific institution only.
+              </div>
+              <div>
+                <strong className="text-[#F33F3F]">
+                  3. External Applicants:{" "}
+                </strong>
+                Students applying to write exams at centers outside their home
+                institution undergo merit-based selection - evaluated on
+                previous mathematical achievements, competition records,
+                academic CV, and demonstrated excellence in relevant domains.
+              </div>
             </div>
           </div>
         </div>

@@ -56,17 +56,37 @@ function ExamIntro() {
 
         {/* RIGHT — DESCRIPTION */}
         <div className="col-span-1 md:col-span-4 flex flex-col justify-end h-full">
-          <h3 className="text-[#DEDEDE] uppercase text-[18px] font-semibold mb-4">
-            A grand prix for the mathematical mind
-          </h3>
-
-          <p className="text-[#C4C4C4] text-[14px] leading-relaxed max-w-[420px]">
-            The Integral Cup is structured as a two-season championship, each
-            season featuring three progressive rounds designed to test different
-            aspects of mathematical excellence. Think of it as Formula 1 for
-            mathematics — multiple races (tracks), increasing complexity, and a
-            thrilling grand finale.
+          <p className="text-[#C4C4C4] text-[14px] leading-relaxed mb-6">
+            India's premier undergraduate mathematics championship where brilliance meets rigor. Across two seasons and eight specialized tracks, 10,000+ students compete through multi-stage elimination - offline preliminaries, online olympiads, and grand finales - for mathematical supremacy and elite career pathways in quantitative fields, research, and technology.
           </p>
+
+          <div className="space-y-2">
+            {[
+              "Integration and Analysis",
+              "Probability and Statistics",
+              "Linear Algebra & Optimization",
+              "Game Theory",
+            ].map((item) => (
+              <div key={item} className="flex items-center gap-3">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="text-white"
+                >
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+                <span className="text-[#DEDEDE] font-medium text-[16px]">
+                  {item}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

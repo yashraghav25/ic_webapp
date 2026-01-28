@@ -8,6 +8,9 @@ function ExamStructure() {
         <h2 className="landing-subheading mb-10">
           Structure
         </h2>
+        <h3 className="text-[#F0F0F0] uppercase text-[0.875rem] font-semibold mb-2">
+          The Integral Cup 2026 unfolds across two seasons, each featuring three escalating rounds of elimination. From 10,000+ participants in offline preliminaries to 400 in online olympiads to 40 grand finalists - every stage intensifies in rigor and stakes. Round 1 tests speed and breadth across chosen tracks with Gaussian-weighted scoring. Round 2 demands proof-based depth in a 4-hour open-book format. Round 3 culminates in multi-day championship events blending speed, creativity, and communication
+        </h3>
 
         {/* TYPOGRAPHY + BASELINE ANCHOR */}
         <div className="relative">
@@ -100,8 +103,7 @@ function ExamStructure() {
           {/* SIDE CTA */}
           <div className="col-span-1 md:col-span-4 flex flex-col justify-end h-full gap-6">
             <p className="text-[#C4C4C4] text-[14px] max-w-[360px]">
-              Dive deeper into each track with a detailed syllabus, sample
-              papers, and handpicked resources to guide your learning.
+              Eight specialized domains. Two competitive seasons. Each track tests distinct mathematical mastery - from analytical depth to strategic reasoning. Choose your battlefield. Prioritize wisely. Prove your edge where theory meets competition.
             </p>
 
             <Link href="/tracks">

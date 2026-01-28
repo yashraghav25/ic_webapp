@@ -59,7 +59,21 @@ export default function ExamFAQ() {
                   `}
                 >
                   <p className="text-[#C4C4C4] text-[0.875rem] max-w-[720px]">
-                    {item.answer}
+                    {item.answer.split(/(https?:\/\/[^\s]+)/g).map((part, i) =>
+                      part.match(/^https?:\/\//) ? (
+                        <a
+                          key={i}
+                          href={part}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[#F33F3F] underline break-all hover:text-[#ff6b6b]"
+                        >
+                          {part}
+                        </a>
+                      ) : (
+                        part
+                      )
+                    )}
                   </p>
                 </div>
               </div>

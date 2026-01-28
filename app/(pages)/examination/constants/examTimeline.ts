@@ -2,7 +2,7 @@ export const EXAM_TIMELINE = {
   season1: {
     title: "in Season 1",
     description:
-      "Season 1 consists of three rounds, with the first two rounds leading to the final Grand Finale.",
+      "Three escalating stages test speed, depth, and creativity across Integration & Analysis, Linear Algebra & Optimization, Probability & Statistics, and Game Theory. Choose 3 tracks. Rank strategically. Advance through elimination, where only mathematical excellence survives.",
     rounds: [
       {
         id: "round1",
@@ -16,7 +16,7 @@ export const EXAM_TIMELINE = {
           "All registered candidates can participate",
         ],
         whatToExpect:
-          "This is where speed meets accuracy. You'll face 20-30 problems per track covering fundamental to intermediate concepts. Questions are designed to filter those who truly understand the mathematics, not just those who've memorized formulas.",
+          "Six hours. Three chosen tracks. Thirty problems total. Mixed-format questions test computational speed and conceptual understanding across your selected domains. Gaussian scoring normalizes difficulty—converting raw scores to Z-scores ensures fairness across tracks. Your strategic priority weighting (3:2:1) amplifies your strongest domain while rewarding consistency. The top 400 by weighted final score advance.",
         medium: "Conducted offline simultaneously at 30+ premier institutions",
       },
       {
@@ -31,7 +31,7 @@ export const EXAM_TIMELINE = {
           "Top 200–300 candidates from Round 1",
         ],
         whatToExpect:
-          " This is where depth matters. Each problem will require rigorous mathematical reasoning,elegant proofs, and creative problem-solving. These aren't just questions—they're mathematical journeys.",
+          "Four continuous hours. Six comprehensive proof-based problems spanning every track. Open-book format rewards depth over memorization—textbooks, notes, references, AI tools permitted. Only human collaboration forbidden. Secure proctored platform with identity verification ensures integrity. Problems demand rigorous reasoning, elegant proof construction, and deep mathematical maturity. Top 40 by raw score advance to the finale.",
         medium: "Secure online proctoring with identity verification",
       },
       {
@@ -51,7 +51,7 @@ export const EXAM_TIMELINE = {
           "Grand challenge: The ultimate mathematical test",
         ],
         whatToExpect:
-          "Beyond competition—this is a celebration of mathematics. Network with fellow finalists, interactwith industry sponsors, attend expert talks, and compete for life-changing prizes including research internships,cash awards, and invitations to the exclusive Vedanta Ganita Samanvaya winter camp",
+          "Multi-component assessment across two intensive days. Speed rounds test rapid problem-solving reflexes. Proof-writing challenges demand mathematical elegance under pressure. Presentations evaluate your ability to communicate complex reasoning. Discussion rounds probe conceptual depth. The finale separates computational skill from true mathematical creativity. Champions emerge",
         medium: "Premier venue (to be announced)",
       },
     ],
