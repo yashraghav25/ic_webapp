@@ -8,7 +8,7 @@ export type Track = {
   resources: string[];
   idealFor: string;
   bgImage: string;
-  // samplePapers: { file: string; title: string }[];
+  samplePapers: { file: string; title: string; description: string }[];
 };
 
 export const TRACKS: Track[] = [
@@ -35,7 +35,13 @@ export const TRACKS: Track[] = [
     ],
     idealFor: "Students who love calculus and analysis.",
     bgImage: "/track-1-bg.png",
-    // samplePapers: [],
+    samplePapers: [
+      {
+        file: "/sample-paper/samples_i&a.pdf",
+        title: "Integration & Analysis Samples",
+        description: "Practice problems covering calculus, limits, and series.",
+      },
+    ],
   },
   {
     id: "track-2",
@@ -59,7 +65,13 @@ export const TRACKS: Track[] = [
     ],
     idealFor: "Students fascinated by matrices and optimization.",
     bgImage: "/track-2-bg.png",
-    // samplePapers: [],
+    samplePapers: [
+      {
+        file: "/sample-paper/samples_la.pdf",
+        title: "Linear Algebra Samples",
+        description: "Problems on vector spaces, matrices, and optimization.",
+      },
+    ],
   },
   {
     id: "track-3",
@@ -84,7 +96,13 @@ export const TRACKS: Track[] = [
     ],
     idealFor: "Students interested in data science and stochastics.",
     bgImage: "/track-3-bg.png",
-    // samplePapers: [],
+    samplePapers: [
+      {
+        file: "/sample-paper/samples_pns.pdf",
+        title: "Probability & Statistics Samples",
+        description: "Exercises on distributions, inference, and stochastic processes.",
+      },
+    ],
   },
   {
     id: "track-4",
@@ -109,6 +127,12 @@ export const TRACKS: Track[] = [
     ],
     idealFor: "Students who enjoy strategic thinking and logic.",
     bgImage: "/track-4-bg.png",
-    // samplePapers: [],
+    samplePapers: [
+      {
+        file: "/sample-paper/samples_games.pdf",
+        title: "Game Theory Samples",
+        description: "Strategic problems involving Nash equilibria and game forms.",
+      },
+    ],
   },
 ];
