@@ -106,17 +106,17 @@ export default function ExamCentres() {
                 First-come, first-served. Choose your preferred test center during
                 registration - availability closes once capacity is reached.
               </div>
-              <div>
+              {/* <div>
                 <strong className="text-[#F33F3F]">
                   2. Open vs. Restricted Centers:{" "}
                 </strong>
                 Select centers (marked distinctly) are open to all participants
                 nationwide. Unmarked centers are restricted to students enrolled
                 at that specific institution only.
-              </div>
+              </div> */}
               <div>
                 <strong className="text-[#F33F3F]">
-                  3. External Applicants:{" "}
+                  2. External Applicants:{" "}
                 </strong>
                 Students applying to write exams at centers outside their home
                 institution undergo merit-based selection - evaluated on

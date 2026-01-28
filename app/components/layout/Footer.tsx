@@ -66,7 +66,11 @@ export default function Footer() {
           <div className="ic-footer-col">
             <h3 className="ic-footer-col-title">Contact Us</h3>
             <address className="ic-footer-contact-info">
-              <p>support@integralcup.org</p>
+              <p>
+                <a href="mailto:support@integralcup.org" className="hover:text-[#F33F3F] transition-colors">
+                  support@integralcup.org
+                </a>
+              </p>
               <p>+91 78610 80021</p>
               <p>Support Hours: 9 AM – 6 PM</p>
             </address>

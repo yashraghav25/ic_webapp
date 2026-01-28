@@ -11,9 +11,8 @@ export const EXAM_TIMELINE = {
         date: "15th March",
         points: [
           "6 hour exam",
-          "Choose any 2 tracks out of 4",
-          "Multiple choice + descriptive problems",
-          "All registered candidates can participate",
+          "Choose any 3 tracks out of 4",
+          "Multiple choice + numerical problems",
         ],
         whatToExpect:
           "Six hours. Three chosen tracks. Thirty problems total. Mixed-format questions test computational speed and conceptual understanding across your selected domains. Gaussian scoring normalizes difficulty—converting raw scores to Z-scores ensures fairness across tracks. Your strategic priority weighting (3:2:1) amplifies your strongest domain while rewarding consistency. The top 400 by weighted final score advance.",
@@ -28,7 +27,7 @@ export const EXAM_TIMELINE = {
           "4 hour exam",
           "6 comprehensive problems across tracks",
           "Long-form proof-based problems",
-          "Top 200–300 candidates from Round 1",
+          "Top 400 candidates from Round 1",
         ],
         whatToExpect:
           "Four continuous hours. Six comprehensive proof-based problems spanning every track. Open-book format rewards depth over memorization—textbooks, notes, references, AI tools permitted. Only human collaboration forbidden. Secure proctored platform with identity verification ensures integrity. Problems demand rigorous reasoning, elegant proof construction, and deep mathematical maturity. Top 40 by raw score advance to the finale.",
@@ -45,14 +44,10 @@ export const EXAM_TIMELINE = {
           "Multiple components",
         ],
         subPoints: [
-          "Speed rounds: Quick thinking under pressure",
-          "Proof presentations: Defend your mathematical reasoning",
-          "Collaborative challenges: Team-based problem solving",
-          "Grand challenge: The ultimate mathematical test",
         ],
         whatToExpect:
           "Multi-component assessment across two intensive days. Speed rounds test rapid problem-solving reflexes. Proof-writing challenges demand mathematical elegance under pressure. Presentations evaluate your ability to communicate complex reasoning. Discussion rounds probe conceptual depth. The finale separates computational skill from true mathematical creativity. Champions emerge",
-        medium: "Premier venue (to be announced)",
+        medium: "IIT Delhi",
       },
     ],
   },

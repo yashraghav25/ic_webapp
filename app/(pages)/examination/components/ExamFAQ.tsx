@@ -97,27 +97,27 @@ export default function ExamFAQ() {
             <ul className="space-y-3 text-[#C4C4C4] text-[0.875rem]">
               <li>
                 <span className="text-[#F33F3F] mr-2">|</span>
-                General Inquiries: info@integralcup.in
+                General Inquiries: <a href="mailto:info@stemvibe.org" className="hover:text-white transition-colors">info@stemvibe.org</a>
               </li>
               <li>
                 <span className="text-[#F33F3F] mr-2">|</span>
-                Registration Support: registration@integralcup.in
+                Registration Support: <a href="mailto:integralcup@stemvibe.org" className="hover:text-white transition-colors">integralcup@stemvibe.org</a>
               </li>
-              <li>
+              {/* <li>
                 <span className="text-[#F33F3F] mr-2">|</span>
-                Centre Queries: centers@integralcup.in
-              </li>
+                Centre Queries: [EMAIL_ADDRESS]
+              </li> */}
             </ul>
 
             {/* RIGHT BULLETS */}
             <ul className="space-y-3 text-[#C4C4C4] text-[14px]">
               <li>
                 <span className="text-[#F33F3F] mr-2">|</span>
-                Phone: [Number] (10 AM – 6 PM IST, Mon–Sat)
+                Phone: +91 78610 80021 (10 AM – 6 PM IST, Mon–Sat)
               </li>
               <li>
                 <span className="text-[#F33F3F] mr-2">|</span>
-                WhatsApp: [Number]
+                WhatsApp: +91 78610 80021
               </li>
             </ul>
           </div>

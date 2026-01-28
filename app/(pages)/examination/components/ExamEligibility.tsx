@@ -32,21 +32,19 @@ export default function ExamEligibility() {
             <ul className="space-y-4 text-[#C4C4C4] text-[0.875rem]">
               <li className="flex gap-3">
                 <span className="text-[#F33F3F]">|</span>
-                Currently enrolled undergraduate or graduate students at
-                participating institutions
+                Currently enrolled undergraduate students at any recognized Indian university or institute during the competition period (March–April 2026 for Season 1, August–October 2026 for Season 2)
               </li>
               <li className="flex gap-3">
                 <span className="text-[#F33F3F]">|</span>
-                No age restrictions
+                All academic years and branches eligible — 1st year through final year students from any discipline (Engineering, Science, Mathematics, etc.) can participate
               </li>
               <li className="flex gap-3">
                 <span className="text-[#F33F3F]">|</span>
-                All engineering, science, and mathematics majors welcome, no
-                restriction on streams
+                No age restrictions — eligibility based solely on current undergraduate enrollment status
               </li>
               <li className="flex gap-3">
                 <span className="text-[#F33F3F]">|</span>
-                Previous edition participants can compete again
+                Single registration per season — participants register once per season, select 3 out of 4 available tracks, and compete across all three rounds
               </li>
             </ul>
           </div>
