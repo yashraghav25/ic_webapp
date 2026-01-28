@@ -112,8 +112,8 @@ function Why() {
     <div className="mt-auto pt-10 flex flex-col gap-6">
       {/* Discord row */}
       <div className="flex items-center gap-3 text-[#5865F2] font-semibold text-xl">
-        <FaDiscord size={28} />
-        <span>Discord</span>
+        {/* <FaDiscord size={28} /> */}
+        {/* <span>Discord</span> */}
       </div>
 
       {/* Join button */}

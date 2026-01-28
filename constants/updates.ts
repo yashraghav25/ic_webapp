@@ -54,6 +54,6 @@ export const UPDATES: UpdateItem[] = [
     title: "STEMvibe AIMO: Chasing the $10M Prize",
     description:
       "Our team enters the AI Mathematical Olympiad arena. Human intuition × machine precision = the future of problem-solving. Can artificial intelligence crack olympiad-level mathematics? We're in the race—building systems that don't just compute, but reason, prove, and discover. This isn't about replacing mathematicians. It's about amplifying human brilliance with computational power. The frontier awaits.",
-    link: "stemvibe.org/",
+    link: "https://www.stemvibe.org/",
   },
 ];

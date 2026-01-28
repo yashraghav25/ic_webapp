@@ -46,7 +46,7 @@ export default function TestimonialsSection() {
   const STEP = ITEM_WIDTH + GAP;
 
   return (
-    <section className="relative min-h-screen bg-[#0F0F0F] px-16 py-32 overflow-hidden">
+    <section className="relative min-h-screen bg-[#0F0F0F] px-6 md:px-16 py-16 md:py-32 overflow-hidden">
       {/* Heading */}
       <h2 className="landing-subheading max-w-[640px]">
         WHAT OUR <span className="text-[#F33F3F]">PAST <br /> PARTICIPANTS</span> HAVE
@@ -87,10 +87,10 @@ export default function TestimonialsSection() {
       </div>
 
       {/* Cards */}
-      <div className="relative mt-32 flex items-center justify-center">
+      <div className="relative mt-32 flex items-center justify-center w-full">
         {/* Left ghost */}
         {prev && (
-          <div className="absolute left-0 w-[420px] h-[160px] overflow-hidden border border-[#2A2A2A] opacity-30">
+          <div className="absolute left-[-100px] md:left-[-200px] w-[300px] md:w-[420px] h-[160px] overflow-hidden border border-[#2A2A2A] opacity-30 hidden xl:block">
             <p className="p-6 text-sm text-[#B0B0B0] line-clamp-3">
               {prev.text}
             </p>
@@ -99,7 +99,7 @@ export default function TestimonialsSection() {
 
         {/* Right ghost */}
         {next && (
-          <div className="absolute right-0 w-[420px] h-[160px] overflow-hidden border border-[#2A2A2A] opacity-30">
+          <div className="absolute right-[-100px] md:right-[-200px] w-[300px] md:w-[420px] h-[160px] overflow-hidden border border-[#2A2A2A] opacity-30 hidden xl:block">
             <p className="p-6 text-sm text-[#B0B0B0] line-clamp-3">
               {next.text}
             </p>
@@ -114,7 +114,7 @@ export default function TestimonialsSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.4 }}
-            className="relative z-10 w-[520px] bg-[#1D1D21] px-12 py-10"
+            className="relative z-10 w-full max-w-4xl bg-[#1D1D21] px-6 md:px-16 py-10 rounded-2xl border border-[#333]"
           >
             <Image
               src="/quote.svg"
@@ -123,7 +123,7 @@ export default function TestimonialsSection() {
               height={36}
               className="mb-6"
             />
-            <p className="text-lg leading-relaxed text-[#E5E5E5]">
+            <p className="text-base md:text-xl leading-relaxed text-[#E5E5E5]">
               {active.text}
             </p>
           </motion.div>

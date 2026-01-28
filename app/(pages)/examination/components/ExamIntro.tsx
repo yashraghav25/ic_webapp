@@ -60,7 +60,7 @@ function ExamIntro() {
             India's premier undergraduate mathematics championship where brilliance meets rigor. Across two seasons and eight specialized tracks, 10,000+ students compete through multi-stage elimination - offline preliminaries, online olympiads, and grand finales - for mathematical supremacy and elite career pathways in quantitative fields, research, and technology.
           </p>
 
-          <div className="space-y-2">
+          {/* <div className="space-y-2">
             {[
               "Integration and Analysis",
               "Probability and Statistics",
@@ -86,7 +86,7 @@ function ExamIntro() {
                 </span>
               </div>
             ))}
-          </div>
+          </div> */}
         </div>
       </div>
     </section>
