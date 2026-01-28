@@ -52,12 +52,12 @@ export default function Footer() {
               <div>
                 <Link href="/examination">Examination</Link>
                 <Link href="/tracks">Tracks</Link>
-                <Link href="/about">About Us</Link>
+                <Link href="/about-us">About Us</Link>
               </div>
               <div>
                 <Link href="/sponsors">Sponsors</Link>
                 <Link href="/last-edition">Last Edition</Link>
-                <Link href="/register">Register</Link>
+                <Link href="/registration">Register</Link>
               </div>
             </div>
           </div>
