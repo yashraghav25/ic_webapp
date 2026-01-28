@@ -71,9 +71,9 @@ function Updates() {
           </div>
         </div>
       </div>
-      <a href="/news" className="updates-view-all">
+      {/* <a href="/news" className="updates-view-all">
         View All News
-      </a>
+      </a> */}
     </section>
   );
 }

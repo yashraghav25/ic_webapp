@@ -71,10 +71,11 @@ export default function TestimonialsSection() {
               }`}
             >
               <Image
-                src="/participant-icon.svg"
-                alt=""
+                src={t.image || "/participant-icon.svg"}
+                alt={t.name}
                 width={44}
                 height={44}
+                className="rounded-full object-cover"
               />
               <div className="whitespace-nowrap">
                 <p className="text-sm font-semibold text-[#DEDEDE]">{t.name}</p>
