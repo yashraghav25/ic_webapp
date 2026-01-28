@@ -9,6 +9,7 @@ import twitterIcon from "@/public/twitter.svg";
 import instagramIcon from "@/public/instagram.svg";
 import arrowUpIcon from "@/public/arrow-up.svg";
 import dividerIcon from "@/public/footer-divider.png";
+import { Linkedin } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -24,17 +25,20 @@ export default function Footer() {
 
           {/* SOCIALS */}
           <div className="ic-footer-socials">
-            <a href="#" aria-label="Facebook">
+            {/* <a href="#" aria-label="Facebook">
               <Image src={facebookIcon} alt="" />
-            </a>
+            </a> */}
             <a href="#" aria-label="YouTube">
               <Image src={youtubeIcon} alt="" />
             </a>
-            <a href="#" aria-label="Twitter">
+            {/* <a href="#" aria-label="Twitter">
               <Image src={twitterIcon} alt="" />
-            </a>
-            <a href="#" aria-label="Instagram">
+            </a> */}
+            <a href="https://www.instagram.com/theintegralcup?utm_source=qr&igsh=MTkzOGFrc2V5NGRzYw==" aria-label="Instagram" target="_blank">
               <Image src={instagramIcon} alt="" />
+            </a>
+            <a href="https://www.linkedin.com/company/theintegralcup/" aria-label="LinkedIn" target="_blank">
+              <Linkedin className="w-6 h-6 text-red-500 " />
             </a>
           </div>
         </section>
