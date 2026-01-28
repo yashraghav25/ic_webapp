@@ -12,15 +12,13 @@ export default function WhatIsTrack() {
         {/* RIGHT */}
         <div className="col-span-1 md:col-span-7 space-y-6">
           <p className="text-[#C4C4C4] text-[15px] leading-relaxed max-w-[640px]">
-            A track is a focused domain within mathematics, designed by expert
-            committees to evaluate conceptual understanding and problem-solving
-            ability.
+           A track is a specialized mathematical battlefield - a focused domain where theory meets problem-solving at the highest level. Each track isolates a distinct branch of mathematics, demanding mastery of specific techniques, conceptual depth, and competitive speed. You choose 3 tracks per season and assign them strategic priorities. Your performance across these domains - weighted by your choices - determines advancement. Tracks aren't just subjects; they're proving grounds where analytical strength, structural thinking, probabilistic reasoning, or strategic logic define your edge.
           </p>
 
-          <p className="text-[#C4C4C4] text-[15px] leading-relaxed max-w-[640px]">
+          {/* <p className="text-[#C4C4C4] text-[15px] leading-relaxed max-w-[640px]">
             In Round 1 of either season, you’ll select two tracks out of the
             four available, based on your interests and strengths.
-          </p>
+          </p> */}
         </div>
       </div>
     </section>

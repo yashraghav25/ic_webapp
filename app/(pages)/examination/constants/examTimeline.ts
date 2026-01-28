@@ -8,7 +8,7 @@ export const EXAM_TIMELINE = {
         id: "round1",
         label: "Round 1",
         title: "Offline Preliminary Exam",
-        date: "February 28, 2026",
+        date: "15th March",
         points: [
           "6 hour exam",
           "Choose any 2 tracks out of 4",
@@ -38,7 +38,7 @@ export const EXAM_TIMELINE = {
         id: "round3",
         label: "Round 3",
         title: "The Grand Finale (2-Day In-Person Event)",
-        date: "April 2026",
+        date: "13th and 14th April",
         points: [
           "2 days of intensive mathematical challenges",
           "Top 40 finalists",

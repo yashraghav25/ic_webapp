@@ -15,8 +15,7 @@ function TracksHero() {
 
         <div className="flex flex-col md:flex-row md:items-center gap-8">
           <p className="text-[#C4C4C4] text-[14px] max-w-[520px]">
-            Know everything about each track, including covered topics, ideal
-            participants, and study resources.
+            Eight domains. Two seasons. Choose your battlefield.
           </p>
 
           <svg

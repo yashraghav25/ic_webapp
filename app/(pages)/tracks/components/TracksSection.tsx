@@ -16,10 +16,10 @@ export default function TracksSection() {
         <div>
           <h2 className="text-[#F33F3F] landing-subheading mb-2">Season 1</h2>
           <p className="text-[#F33F3F] text-[0.875rem] uppercase mb-2">
-            Registration from 20 Dec, 2025 – 28 Feb, 2026
+            Registration from 1st Feb, 2026 – 5th March, 2026
           </p>
           <p className="text-[#C4C4C4] text-[0.875rem] mb-12">
-            This season will span from February to April consisting of 3 rounds
+            Four foundational domains collide. Integration meets optimization. Probability challenges intuition. Game theory tests strategic minds. Choose 3 tracks. Rank them wisely. Compete across 10,000+ participants for 40 finale spots.
           </p>
 
           <div className="space-y-6">
