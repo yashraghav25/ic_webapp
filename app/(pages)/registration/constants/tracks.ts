@@ -12,8 +12,8 @@ export const MAJORS = [
 ];
 
 export const TRACKS = [
-  "REAL ANALYSIS & MEASURE THEORY",
-  "ALGEBRA: GROUPS, RINGS & FIELDS",
-  "COMPUTATIONAL MATHEMATICS & ALGORITHMS",
-  "PROBABILITY, STATISTICS & STOCHASTIC PROCESSES",
+  "Integration & Analysis",
+  "Linear Algebra & Optimization",
+  "Probability & Statistics Uncertainty",
+  "Game Theory",
 ];

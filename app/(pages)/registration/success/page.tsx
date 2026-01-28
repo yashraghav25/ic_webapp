@@ -181,13 +181,13 @@ function SuccessPageContent() {
 
         {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <button
+          {/* <button
             onClick={handleDownloadForm}
             className="flex items-center justify-center gap-3 px-8 py-4 bg-black text-white text-xs font-bold uppercase tracking-widest hover:bg-gray-800 transition-colors"
           >
             <Download className="w-4 h-4" />
             REGISTRATION FORM
-          </button>
+          </button> */}
 
           <button
             onClick={handleBackToHome}

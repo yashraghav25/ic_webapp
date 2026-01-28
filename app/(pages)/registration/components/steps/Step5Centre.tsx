@@ -49,6 +49,12 @@ export default function Step5Centre() {
         onChange={(val) => updateFormData({ centre3: val })}
         excludedCentres={[formData.centre1, formData.centre2].filter(Boolean)}
       />
+
+      <p className="text-xs text-gray-500 mt-6 leading-relaxed bg-gray-50 p-4 border border-gray-100 rounded">
+        <strong>Open vs. Restricted Centers:</strong> Select centers (marked
+        distinctly) are open to all participants nationwide. Unmarked centers
+        are restricted to students enrolled at that specific institution only.
+      </p>
     </section>
   );
 }
@@ -82,24 +88,24 @@ function PreferenceSelector({
         <div className="border-b pb-6">
             <button 
                 onClick={() => setIsOpen(!isOpen)}
-                className="w-full flex justify-between items-center py-4"
+                className="w-full flex flex-col items-start md:flex-row md:items-center md:justify-between py-4 gap-2"
             >
                 <div className="flex items-center gap-4">
-                    <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs font-bold">{number}</div>
+                    <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs font-bold shrink-0">{number}</div>
                     <span className="text-xs font-bold text-gray-500 uppercase">{label}</span>
                 </div>
-                <div className="font-bold text-sm">{value || "Select Centre"}</div>
+                <div className="font-bold text-sm text-left md:text-right">{value || "Select Centre"}</div>
             </button>
 
             {isOpen && (
                 <div className="mt-4 bg-gray-50 p-4 rounded-sm">
                     {/* Tabs */}
-                    <div className="flex border-b mb-4">
+                    <div className="flex border-b mb-4 overflow-x-auto pb-1 no-scrollbar">
                         {REGIONS.map(r => (
                             <button
                                 key={r}
                                 onClick={() => setRegion(r)}
-                                className={`px-4 py-2 text-xs font-bold transition-colors ${
+                                className={`px-4 py-2 text-xs font-bold transition-colors whitespace-nowrap ${
                                     region === r ? "border-b-2 border-black text-black" : "text-gray-400 hover:text-gray-600"
                                 }`}
                             >
@@ -120,7 +126,7 @@ function PreferenceSelector({
                                         onChange={() => onChange(centre)}
                                         className="accent-black w-4 h-4"
                                     />
-                                    <span className="text-sm">{centre}</span>
+                                    <span className="text-sm flex-1">{centre}</span>
                                 </label>
                             ))
                         ) : (

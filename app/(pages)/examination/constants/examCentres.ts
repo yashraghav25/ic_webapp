@@ -12,7 +12,7 @@ export const EXAM_CENTRES: ExamCentreZone[] = [
       "IIT Ropar – Punjab",
       "IIT Jodhpur – Rajasthan",
       "IIIT Delhi – New Delhi",
-      "BITS Pilani – Rajasthan ⭐",
+      "BITS Pilani – Rajasthan ",
       "IIT BHU Varanasi – Uttar Pradesh ⭐",
       "IIT Kanpur – Uttar Pradesh",
     ],
@@ -33,7 +33,7 @@ export const EXAM_CENTRES: ExamCentreZone[] = [
     colleges: [
       "IIT Bombay – Maharashtra",
       "IIT Gandhinagar – Gujarat ⭐",
-      "BITS Goa – Goa",
+      "BITS Goa – Goa ⭐",
     ],
   },
   {
