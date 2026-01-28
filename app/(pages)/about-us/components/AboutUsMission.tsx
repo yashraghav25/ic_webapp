@@ -52,9 +52,9 @@ function AboutUsMission() {
                 <p>
                   STEMvibe Foundation discovers and nurtures India's next generation of mathematical talent. We create rigorous competitions, exclusive talent networks, and direct pathways connecting undergraduate brilliance with leading academic institutions, quantitative firms, tech companies, and research labs. The Integral Cup is our flagship championship- designed not merely to test knowledge, but to identify minds capable of advancing mathematics through research, innovation, and applied problem-solving at the highest levels.
                 </p>
-                <p>
+                {/* <p>
                   STEMvibe Foundation transforms undergraduate education by creating pathways from classroom learning to research excellence. We address India's brain drain and researcher gap by connecting students with mentors, competitions, and opportunities that inspire STEM careers beyond software development.Through The Integral Cup, IIWCPC, and digital platforms, we've reached 100,000+ students across India's premier institutions. Our goal: make India a global STEM powerhouse by 2047 by nurturing the researchers, innovators, and leaders who will define tomorrow's deep-tech landscape.
-                </p>
+                </p> */}
               </div>
             </div>
           </div>

@@ -4,7 +4,7 @@ import { FaDiscord } from "react-icons/fa";
 
 function Why() {
   return (
-    <section className="min-h-screen w-full bg-[#0F0F0F] flex flex-col items-start justify-center p-16">
+    <section className="min-h-screen w-full bg-[#0F0F0F] flex flex-col items-start justify-center px-6 py-16 md:p-16">
       <h2 className="landing-subheading mb-16">
         Why Should You <span className="text-[#F33F3F]"><br />Participate</span>
       </h2>
