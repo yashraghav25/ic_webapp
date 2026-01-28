@@ -15,7 +15,7 @@ export default function NavBar({ visible }: NavBarProps) {
         h-[48px]
         bg-[#0F0F0F]
         border-t border-[#111]
-        flex items-center justify-center
+        items-center justify-center
         transition-transform duration-300 ease-out
         ${visible ? "translate-y-0" : "translate-y-full"}
       `}

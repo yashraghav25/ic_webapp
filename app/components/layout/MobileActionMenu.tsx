@@ -13,7 +13,7 @@ export default function MobileActionMenu() {
   return (
     <>
       {/* MOBILE ACTION BAR (Visible only on mobile) */}
-      <div className="md:hidden w-full flex h-[60px] font-sans">
+      <div className="md:hidden w-full flex h-[60px] font-sans fixed bottom-0 left-0 right-0 z-[100]">
         {/* REGISTER BUTTON (Gray) */}
         <Link
           href="/registration"
