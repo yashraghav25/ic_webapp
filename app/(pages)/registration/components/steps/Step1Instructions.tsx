@@ -18,26 +18,30 @@ export default function Step1Instructions() {
           <ul className="space-y-2 text-sm text-gray-800">
             <li className="flex gap-3 font-bold">
               <span className="w-1 bg-red-600 mt-1" />
-              <span>2 days of intensive mathematical challenges</span>
+              <span>Currently enrolled undergraduate students at any recognized Indian university or institute during the competition period (March–April 2026 for Season 1, August–October 2026 for Season 2)</span>
             </li>
 
             <li className="flex gap-3 font-bold">
               <span className="w-1 bg-red-600 mt-1" />
-              <span>Top 40 finalists</span>
+              <span>All academic years and branches eligible — 1st year through final year students from any discipline (Engineering, Science, Mathematics, etc.) can participate</span>
             </li>
 
             <li className="flex gap-3 font-bold">
               <span className="w-1 bg-red-600 mt-1" />
-              <span>Multiple components</span>
+              <span>No age restrictions — eligibility based solely on current undergraduate enrollment status</span>
+            </li>
+            <li className="flex gap-3 font-bold">
+              <span className="w-1 bg-red-600 mt-1" />
+              <span>Single registration per season — participants register once per season, select 3 out of 4 available tracks, and compete across all three rounds</span>
             </li>
           </ul>
 
-          <ul className="list-disc ml-10 mt-4 space-y-1 text-sm text-gray-700">
+          {/* <ul className="list-disc ml-10 mt-4 space-y-1 text-sm text-gray-700">
             <li>Speed Rounds: Quick thinking under pressure</li>
             <li>Proof Presentations: Defend your mathematical reasoning</li>
             <li>Collaborative Challenges: Team-based problem solving</li>
             <li>Grand Challenge: The ultimate mathematical test</li>
-          </ul>
+          </ul> */}
         </div>
 
         {/* DOCUMENTS */}
