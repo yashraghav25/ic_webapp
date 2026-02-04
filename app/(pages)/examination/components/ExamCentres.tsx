@@ -18,7 +18,7 @@ export default function ExamCentres() {
       <div className="max-w-[1400px] mx-auto space-y-24">
         {/* TITLE */}
         <h2 className="landing-subheading">
-          <span className="text-[#F33F3F]">30 Test Centres</span> Across
+          <span className="text-[#F33F3F]">25 Test Centres</span> Across
           <br />
           Entire India
         </h2>

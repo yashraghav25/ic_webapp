@@ -31,7 +31,7 @@ export const EXAM_TIMELINE = {
         ],
         whatToExpect:
           "Four continuous hours. Six comprehensive proof-based problems spanning every track. Open-book format rewards depth over memorization—textbooks, notes, references, AI tools permitted. Only human collaboration forbidden. Secure proctored platform with identity verification ensures integrity. Problems demand rigorous reasoning, elegant proof construction, and deep mathematical maturity. Top 40 by raw score advance to the finale.",
-        medium: "Secure online proctoring with identity verification",
+        medium: "Conducted offline simultaneously at 25 premier institutions",
       },
       {
         id: "round3",
@@ -47,7 +47,7 @@ export const EXAM_TIMELINE = {
         ],
         whatToExpect:
           "Multi-component assessment across two intensive days. Speed rounds test rapid problem-solving reflexes. Proof-writing challenges demand mathematical elegance under pressure. Presentations evaluate your ability to communicate complex reasoning. Discussion rounds probe conceptual depth. The finale separates computational skill from true mathematical creativity. Champions emerge",
-        medium: "IIT Delhi",
+        medium: " To be conducted offline at IIT Delhi",
       },
     ],
   },
