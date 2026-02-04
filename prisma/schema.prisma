@@ -28,6 +28,7 @@ model Registration {
   gradYear    String
   cpi         String
   rollNumber  String
+  resume      String?
 
   // Step 4: Track
   track1 String

@@ -19,6 +19,7 @@ export interface RegistrationData {
   gradYear: string;
   cpi: string;
   rollNumber: string;
+  resume: string | null;
 
   // Step 4: Track
   track1: string;
@@ -117,6 +118,11 @@ export function validateRegistration(data: RegistrationData): {
   }
   if (!data.rollNumber?.trim()) {
     errors.push("Roll number is required");
+  }
+  if (!data.resume?.trim()) {
+    errors.push("Resume is required");
+  } else if (!validateURL(data.resume)) {
+    errors.push("Invalid resume URL");
   }
 
   // Step 4: Track Selection

@@ -20,13 +20,12 @@ export type FormData = {
   gradYear: string;
   cpi: string;
   rollNumber: string;
+  resume: string | null;
 
   // Step 4: Track
   track1: string;
   track2: string;
   track3: string;
-
-  // Step 5: Centre
   centre1: string;
   centre2: string;
   centre3: string;
@@ -63,6 +62,7 @@ const INITIAL_DATA: FormData = {
   gradYear: "",
   cpi: "",
   rollNumber: "",
+  resume: null,
   track1: "",
   track2: "",
   track3: "",

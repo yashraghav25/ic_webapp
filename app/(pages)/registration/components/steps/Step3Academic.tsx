@@ -1,16 +1,68 @@
 "use client";
 
-import React from "react";
-import { GraduationCap, BookOpen, Calendar, Award, Book, Hash } from "lucide-react";
+import React, { useState } from "react";
+import { GraduationCap, BookOpen, Calendar, Award, Book, Hash, FileText, Upload } from "lucide-react";
 import { useRegistration } from "../../context/RegistrationContext";
 import FormRow from "../FormRow";
 import { MAJORS } from "../../constants/tracks";
 
 export default function Step3Academic() {
   const { formData, updateFormData } = useRegistration();
+  const [uploading, setUploading] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     updateFormData({ [e.target.name]: e.target.value });
+  };
+
+  const handleResume = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (file.type !== "application/pdf") {
+      alert("Only PDF files are allowed");
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      alert("File size must be less than 5MB");
+      return;
+    }
+
+    setUploading(true);
+
+    // Convert to Base64
+    const reader = new FileReader();
+    reader.onload = async () => {
+      const base64File = reader.result as string;
+
+      try {
+        const response = await fetch("/api/upload-resume", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ file: base64File }),
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.error || "Failed to upload resume");
+        }
+
+        updateFormData({ resume: result.url });
+      } catch (error: any) {
+        console.error("Upload error:", error);
+        alert(error.message || "Failed to upload resume");
+      } finally {
+        setUploading(false);
+      }
+    };
+
+    reader.onerror = () => {
+        alert("Failed to read file");
+        setUploading(false);
+    };
+
+    reader.readAsDataURL(file);
   };
 
   return (
@@ -111,6 +163,39 @@ export default function Step3Academic() {
             onChange={handleChange}
             className="w-full bg-transparent outline-none text-sm font-medium"
         />
+      </FormRow>
+
+      {/* RESUME UPLOAD */}
+      <FormRow icon={FileText} label="RESUME UPLOAD (PDF)">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            {formData.resume ? (
+                <div className="flex items-center gap-2">
+                    <FileText className="w-8 h-8 text-red-500" />
+                    <div className="flex flex-col">
+                        <span className="text-sm font-bold text-green-600">Resume Uploaded</span>
+                        <a href={formData.resume} target="_blank" rel="noopener noreferrer" className="text-xs text-gray-400 hover:text-white underline">
+                            View PDF
+                        </a>
+                    </div>
+                </div>
+            ) : (
+                <div className="text-xs text-gray-500">
+                   Format PDF. Max 5 MB.
+                </div>
+            )}
+            
+            <label className={`flex items-center gap-2 cursor-pointer bg-gray-200 hover:bg-gray-300 transition px-4 py-2 rounded-sm w-full md:w-auto justify-center ${uploading ? 'opacity-50 cursor-not-allowed' : ''}`}>
+                <span className="text-xs font-bold uppercase">{formData.resume ? (uploading ? "Uploading..." : "Change Resume") : (uploading ? "Uploading..." : "Upload PDF")}</span>
+                <Upload className="w-4 h-4" />
+                <input
+                    type="file"
+                    accept="application/pdf"
+                    onChange={handleResume}
+                    hidden
+                    disabled={uploading}
+                />
+            </label>
+        </div>
       </FormRow>
 
     </section>
