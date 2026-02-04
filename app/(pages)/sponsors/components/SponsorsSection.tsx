@@ -23,7 +23,7 @@ export default function SponsorsSection() {
                     {/* {sponsor.name} */}
                   </h2>
 
-                  <div className="relative w-full md:w-auto h-24 md:h-100 aspect-[3/1] md:aspect-auto">
+                  <div className="relative w-full h-24 md:h-48 aspect-[3/1] md:aspect-auto">
                     <Image
                       src={sponsor.logo}
                       alt={sponsor.name}
