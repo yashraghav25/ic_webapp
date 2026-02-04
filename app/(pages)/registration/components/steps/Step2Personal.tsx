@@ -137,15 +137,23 @@ export default function Step2Personal() {
 
       {/* PROFILE PHOTO */}
       <FormRow icon={Upload} label="PROFILE PHOTO UPLOAD" error={errors.photo}>
-        <div className="flex justify-between items-center">
-             <div className="text-xs text-gray-500">
-                {formData.photo ? (
-                    <span className="text-green-600 font-bold">Photo Uploaded</span>
-                ) : "File format JPG/PNG. Max 2 MB."}
-             </div>
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+             {formData.photo ? (
+                 <div className="relative w-24 h-24 md:w-32 md:h-32 shrink-0">
+                    <img 
+                      src={formData.photo} 
+                      alt="Preview" 
+                      className="w-full h-full object-cover rounded-md border border-gray-700" 
+                    />
+                 </div>
+             ) : (
+                 <div className="text-xs text-gray-500">
+                    File format JPG/PNG. Max 2 MB.
+                 </div>
+             )}
              
-            <label className="flex items-center gap-2 cursor-pointer bg-gray-200 hover:bg-gray-300 transition px-4 py-2 rounded-sm">
-                <span className="text-xs font-bold uppercase">Upload file</span>
+            <label className="flex items-center gap-2 cursor-pointer bg-gray-200 hover:bg-gray-300 transition px-4 py-2 rounded-sm w-full md:w-auto justify-center">
+                <span className="text-xs font-bold uppercase">{formData.photo ? "Change Photo" : "Upload file"}</span>
                 <Upload className="w-4 h-4" />
                 <input
                     type="file"
