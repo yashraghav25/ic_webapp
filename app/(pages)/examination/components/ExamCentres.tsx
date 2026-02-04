@@ -22,7 +22,7 @@ export default function ExamCentres() {
           <br />
           Entire India
         </h2>
-        <div className="font-manrope text-[#F0F0F0] text-[0.875rem]">From IITs to IISc, from premier NITs to leading research institutes—The Integral Cup 2026 brings rigorous mathematical competition directly to India's top academic institutions. Compete locally. Think nationally. Round 1 preliminary examinations conducted simultaneously across 30 centers spanning North, South, East, West, and Central India in March 2026.</div>
+        <div className="font-manrope text-[#F0F0F0] text-[0.875rem]">From IITs to IISc, from premier NITs to leading research institutes—The Integral Cup 2026 brings rigorous mathematical competition directly to India's top academic institutions. Compete locally. Think nationally. Round 1 preliminary examinations conducted simultaneously across 25 centers spanning North, South, East, West, and Central India in March 2026.</div>
 
         {/* ZONES */}
         <div className="space-y-12 md:space-y-20">
