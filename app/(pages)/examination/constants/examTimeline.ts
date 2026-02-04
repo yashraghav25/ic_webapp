@@ -16,7 +16,7 @@ export const EXAM_TIMELINE = {
         ],
         whatToExpect:
           "Six hours. Three chosen tracks. Thirty problems total. Mixed-format questions test computational speed and conceptual understanding across your selected domains. Gaussian scoring normalizes difficulty—converting raw scores to Z-scores ensures fairness across tracks. Your strategic priority weighting (3:2:1) amplifies your strongest domain while rewarding consistency. The top 400 by weighted final score advance.",
-        medium: "Conducted offline simultaneously at 30+ premier institutions",
+        medium: "Conducted offline simultaneously at 25 premier institutions",
       },
       {
         id: "round2",
