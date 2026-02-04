@@ -91,7 +91,7 @@ function Why() {
             <div className="relative z-10">
               <h3 className="landing-why-heading">NATIONAL SCALE</h3>
               <p className="landing-why-subheading">
-                40+ centers across India including every IIT, top NITs, IISc,
+                25 centers across India including every IIT, top NITs, IISc,
                 BITS campuses, and ISI centers
               </p>
             </div>

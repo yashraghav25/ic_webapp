@@ -15,7 +15,7 @@ function Stats() {
       <div className="flex flex-col md:flex-row items-end md:items-baseline w-full">
         <div className="h-px bg-[#7D7D7D] w-full md:w-[786px] translate-y-[0.1em]" />
         <div className="flex flex-col md:flex-row items-end md:items-baseline gap-2 md:gap-6 md:ml-10 w-full md:w-[520px]">
-          <p className="landing-stats-number whitespace-nowrap">40</p>
+          <p className="landing-stats-number whitespace-nowrap">25</p>
           <p className="landing-stats-label text-right md:text-left">Premier Centers</p>
         </div>
       </div>
