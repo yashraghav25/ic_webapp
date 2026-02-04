@@ -9,7 +9,7 @@ const ZONE_IMAGE_MAP: Record<string, string> = {
   "East India": "/East India.svg",
   "West India": "/West India.svg",
   "Central India": "/Central India.svg",
-  "NorthEast India": "/NorthEast India.svg",
+  "Northeast India": "/NorthEast India.svg",
 };
 
 export default function ExamCentres() {

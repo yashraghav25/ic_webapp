@@ -22,7 +22,6 @@ export const EXAM_CENTRES: ExamCentreZone[] = [
     colleges: [
       "IIT Kharagpur – West Bengal ",
       "IIT Bhubaneswar – Odisha",
-      "IIT Guwahati – Assam",
       "IIT Patna – Bihar",
       "ISI Kolkata – West Bengal ",
       "IIT ISM Dhanbad – Jharkhand",
@@ -46,7 +45,6 @@ export const EXAM_CENTRES: ExamCentreZone[] = [
       "IIT Tirupati – Andhra Pradesh",
       "IISc Bangalore – Karnataka ",
       "ISI Bangalore – Karnataka ",
-      "GITAM Visakhapatnam – Andhra Pradesh",
     ],
   },
   {
@@ -56,4 +54,10 @@ export const EXAM_CENTRES: ExamCentreZone[] = [
       "IIT Bhilai - Chattisgarh"
     ],
   },
+  {
+    zone: "Northeast India",
+    colleges: [
+      "IIT Guwahati – Assam",
+    ],
+  }
 ];
