@@ -54,12 +54,12 @@ export default function Step1Instructions() {
           <ul className="space-y-2 text-sm text-gray-800 font-bold">
             <li className="flex gap-3">
               <span className="w-1 bg-red-600 mt-1" />
-              <span>Your college ID card</span>
+              {/* <span>Your college ID card</span> */}
             </li>
 
             <li className="flex gap-3">
               <span className="w-1 bg-red-600 mt-1" />
-              <span>College marks sheet</span>
+              {/* <span>College marks sheet</span> */}
             </li>
 
             <li className="flex gap-3">

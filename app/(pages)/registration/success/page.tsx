@@ -139,7 +139,7 @@ function SuccessPageContent() {
               <span className="text-white font-bold text-sm">+</span>
             </div>
             <h3 className="text-lg font-black uppercase tracking-wide text-black">
-              WHAT ARE THE NEXT STEPS?
+              YOU'RE IN.
             </h3>
           </div>
 
@@ -159,21 +159,20 @@ function SuccessPageContent() {
 
             <div className="flex gap-4">
               <div className="w-1 bg-red-600 shrink-0" />
-              <p className="text-sm text-gray-800">No age restrictions</p>
+              <p className="text-sm text-gray-800">Your tracks are locked - priorities set <br />Weighted scoring begins Round 1</p>
             </div>
 
             <div className="flex gap-4">
               <div className="w-1 bg-red-600 shrink-0" />
               <p className="text-sm text-gray-800">
-                All engineering, science, and mathematics majors welcome, no
-                restriction on streams
+                Test center confirmation <br />Students outside registered centers: confirmed in 5-6 days via email
               </p>
             </div>
 
             <div className="flex gap-4">
               <div className="w-1 bg-red-600 shrink-0" />
               <p className="text-sm text-gray-800">
-                Previous edition participants can compete again
+                Join the community <br />Discord: <span className="text-red-600 font-bold">https://discord.gg/Vnvm4QAsHD</span> - connect with participants, ask questions, stay sharp
               </p>
             </div>
           </div>
