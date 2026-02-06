@@ -20,61 +20,115 @@ export const getHtmlTemplate = (
 
           <!-- MAIN CONTAINER -->
           <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0"
-            style="width:600px; max-width:600px; background-color:#FFFFFF; font-family:Arial, sans-serif;">
+            style="width:600px; max-width:600px; background-color:#1B1B1B; font-family:Arial, sans-serif;">
 
-            <!-- HEADER IMAGE -->
+            <!-- BORDER BOX -->
             <tr>
-              <td align="center" style="background-color:#151515; padding:20px;">
-                <img
-                  src="https://res.cloudinary.com/djixasaff/image/upload/v1770312817/integral-cup-header-mail_g9phal.png"
-                  alt="Integral Cup 2026"
-                  width="520"
-                  style="width:100%; max-width:520px; height:auto; display:block; border:0;"
-                />
-              </td>
-            </tr>
+              <td style="padding:16px;">
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"
+                  style="border:1px solid #404040; background-color:#1B1B1B;">
 
-            <!-- BODY CONTENT -->
-            <tr>
-              <td style="padding:40px 40px;">
+                  <!-- HEADER IMAGE -->
+                  <tr>
+                    <td align="center" style="background-color:#151515; padding:20px;">
+                      <img
+                        src="https://res.cloudinary.com/djixasaff/image/upload/v1770312817/integral-cup-header-mail_g9phal.png"
+                        alt="Integral Cup 2026"
+                        width="520"
+                        style="width:100%; max-width:520px; height:auto; display:block; border:0;"
+                      />
+                    </td>
+                  </tr>
 
-                <!-- GREETING -->
-                <p style="margin:0 0 40px 0; font-size:24px; font-weight:700; line-height:30px; color:#F33F3F; text-transform:uppercase;">
-                  HELLO ${fullName.toUpperCase()},
-                </p>
+                  <!-- BODY CONTENT -->
+                  <tr>
+                    <td style="padding:32px 26px;">
 
-                <!-- DIVIDER -->
-                <div style="height:1px; background-color:#000000; width:100%; margin-bottom:20px;"></div>
+                      <!-- GREETING -->
+                      <p style="margin:0; font-size:26px; font-weight:800; line-height:32px; color:#F33F3F; text-transform:uppercase;">
+                        HELLO ${fullName.toUpperCase()},
+                      </p>
 
-                <!-- APPLICATION ID -->
-                <p style="margin:0; font-size:14px; font-weight:700; color:#D3D3D3; text-transform:uppercase; letter-spacing:1px; border-left: 2px solid #F33F3F; padding-left: 10px;">
-                  APPLICATION ID:
-                </p>
-                <p style="margin:5px 0 20px 0; font-size:28px; font-weight:400; color:#D3D3D3; padding-left: 12px;">
-                  ${applicationId}
-                </p>
+                      <!-- INTRO TEXT -->
+                      <p style="margin:18px 0 0 0; font-size:16px; font-weight:400; line-height:24px; color:#FFFFFF;">
+                        Thank you for your interest in being a participant for
+                        <b>The Integral Cup 2026.</b>
+                      </p>
 
-                 <!-- INSTITUTION NAME -->
-                <p style="margin:0; font-size:14px; font-weight:700; color:#D3D3D3; text-transform:uppercase; letter-spacing:1px; border-left: 2px solid #F33F3F; padding-left: 10px;">
-                  INSTITUTION NAME:
-                </p>
-                <p style="margin:5px 0 0 0; font-size:24px; font-weight:400; color:#D3D3D3; text-transform:uppercase; padding-left: 12px; line-height: 1.2;">
-                  ${instituteName}
-                </p>
+                      <p style="margin:18px 0 0 0; font-size:16px; font-weight:400; line-height:24px; color:#FFFFFF;">
+                        We have successfully received your submission.
+                      </p>
 
-                 <!-- DIVIDER -->
-                <div style="height:1px; background-color:#000000; width:100%; margin-top:40px; margin-bottom:40px;"></div>
+                      <!-- DIVIDER -->
+                      <div style="margin:28px 0; border-top:1px solid #404040;"></div>
 
-                <!-- FOOTER LOGO -->
-                <div>
-                   <img
-                      src="https://res.cloudinary.com/djixasaff/image/upload/v1770312817/integral-cup-footer-mail_vzucd3.png"
-                      alt="STEMvibe Foundation"
-                      width="100"
-                      style="width:100px; max-width:100px; height:auto; display:block; border:0;"
-                    />
-                </div>
+                      <!-- APPLICATION ID LABEL -->
+                      <p style="margin:0; font-size:14px; font-weight:700; color:#DEDEDE; text-transform:uppercase; letter-spacing:1px;">
+                        <span style="color:#F33F3F; font-weight:800;">|</span>
+                        &nbsp;APPLICATION ID:
+                      </p>
 
+                      <!-- APPLICATION ID VALUE -->
+                      <p style="margin:10px 0 0 0; font-size:40px; font-weight:500; color:#D3D3D3;">
+                        ${applicationId}
+                      </p>
+
+                      <!-- SPACE -->
+                      <div style="height:28px;"></div>
+
+                      <!-- INSTITUTION LABEL -->
+                      <p style="margin:0; font-size:14px; font-weight:700; color:#DEDEDE; text-transform:uppercase; letter-spacing:1px;">
+                        <span style="color:#F33F3F; font-weight:800;">|</span>
+                        &nbsp;INSTITUTION NAME:
+                      </p>
+
+                      <!-- INSTITUTION VALUE -->
+                      <p style="margin:12px 0 0 0; font-size:32px; font-weight:500; line-height:38px; color:#D3D3D3; text-transform:uppercase;">
+                        ${instituteName}
+                      </p>
+
+                      <!-- DIVIDER -->
+                      <div style="margin:28px 0; border-top:1px solid #404040;"></div>
+
+                      <!-- FOOTER PARAGRAPHS -->
+                      <p style="margin:0; font-size:16px; font-weight:400; line-height:24px; color:#FFFFFF;">
+                        Our team is currently reviewing all applications.
+                      </p>
+
+                      <p style="margin:18px 0 0 0; font-size:16px; font-weight:400; line-height:24px; color:#FFFFFF;">
+                        You can expect to hear back from us within
+                        <b>5–7 business days</b> regarding the next steps.
+                      </p>
+
+                      <p style="margin:18px 0 0 0; font-size:16px; font-weight:400; line-height:24px; color:#FFFFFF;">
+                        If you need to update any information meanwhile, feel free to reply to this email mentioning your Application ID.
+                      </p>
+
+                      <p style="margin:18px 0 0 0; font-size:16px; font-weight:400; line-height:24px; color:#FFFFFF;">
+                        Thank you for your patience and interest.
+                      </p>
+
+                      <!-- SIGNATURE -->
+                      <p style="margin:26px 0 0 0; font-size:16px; font-weight:400; line-height:26px; color:#FFFFFF;">
+                        Best regards,<br />
+                        The Integral Cup Team<br /><br />
+                        STEMvibe
+                      </p>
+
+                      <!-- STEMVIBE LOGO -->
+                      <div style="margin-top:18px;">
+                        <img
+                          src="https://res.cloudinary.com/djixasaff/image/upload/v1770312817/integral-cup-footer-mail_vzucd3.png"
+                          alt="STEMvibe Foundation"
+                          width="140"
+                          style="width:140px; max-width:140px; height:auto; display:block; border:0;"
+                        />
+                      </div>
+
+                    </td>
+                  </tr>
+
+                </table>
               </td>
             </tr>
 
