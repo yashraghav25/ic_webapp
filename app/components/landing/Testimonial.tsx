@@ -79,8 +79,9 @@ export default function TestimonialsSection() {
           {TESTIMONIALS.map((t, i) => (
             <div
               key={t.id}
-              className={`flex items-center gap-4 w-[260px] shrink-0 transition-opacity ${
-                i === index ? "opacity-100" : "opacity-30"
+              onClick={() => setIndex(i)}
+              className={`flex items-center gap-4 w-[260px] shrink-0 transition-opacity cursor-pointer ${
+                i === index ? "opacity-100" : "opacity-30 hover:opacity-60"
               }`}
             >
               <Image
@@ -100,7 +101,7 @@ export default function TestimonialsSection() {
       </div>
 
       {/* Cards */}
-      <div className="relative mt-32 flex items-center justify-center w-full">
+      <div className="relative mt-32 flex items-center justify-center w-full min-h-[300px]">
         {/* Left ghost */}
         {prev && (
           <div className="absolute left-[-100px] md:left-[-200px] w-[300px] md:w-[420px] h-[160px] overflow-hidden border border-[#2A2A2A] opacity-30 hidden xl:block">
@@ -127,7 +128,7 @@ export default function TestimonialsSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="relative z-10 w-full max-w-4xl bg-[#1D1D21] px-6 md:px-16 py-10 rounded-2xl border border-[#333]"
+            className="relative z-10 w-full max-w-4xl bg-[#1D1D21] px-6 md:px-16 py-10 rounded-2xl border border-[#333] min-h-[220px] flex flex-col justify-center"
           >
             <Image
               src="/quote.svg"
