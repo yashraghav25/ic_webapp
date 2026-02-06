@@ -63,7 +63,7 @@ export async function POST(request: Request) {
         extraInfo: body.extraInfo || null,
 
         consent: consent,
-      } as any,
+      }
     });
 
     return NextResponse.json({
