@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { TESTIMONIALS } from "@/constants/testimonials";
@@ -33,14 +33,27 @@ export default function TestimonialsSection() {
   const prev = TESTIMONIALS[index - 1];
   const next = TESTIMONIALS[index + 1];
 
-  const paginate = (dir: 1 | -1) => {
+  const paginate = useCallback((dir: 1 | -1) => {
     setIndex((i) => {
       const nextIndex = i + dir;
       if (nextIndex < 0) return TESTIMONIALS.length - 1;
       if (nextIndex >= TESTIMONIALS.length) return 0;
       return nextIndex;
     });
-  };
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") {
+        paginate(-1);
+      } else if (e.key === "ArrowRight") {
+        paginate(1);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [paginate]);
   const ITEM_WIDTH = 260;
   const GAP = 80; // gap-20 = 80px
   const STEP = ITEM_WIDTH + GAP;
@@ -113,7 +126,7 @@ export default function TestimonialsSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: 0.2 }}
             className="relative z-10 w-full max-w-4xl bg-[#1D1D21] px-6 md:px-16 py-10 rounded-2xl border border-[#333]"
           >
             <Image
