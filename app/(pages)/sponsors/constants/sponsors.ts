@@ -22,15 +22,15 @@ export const SPONSOR_TIERS: SponsorTier[] = [
       },
     ],
   },
-  {
-    title: "Platinum Sponsor",
-    sponsors: [
-      {
-        name: "Jane Street",
-        logo: "/sponsors/jane-street.png",
-        description: `Jane Street is a global proprietary trading firm with offices in New York, London, Hong Kong, Amsterdam, and Chicago. We trade a wide range of asset classes on more than 200 venues in 45 countries. Our mission is to be the best liquidity provider in the world, using cutting-edge technology, deep quantitative research, and a collaborative culture to solve complex problems.`,
-        website: "https://www.janestreet.com",
-      },
-    ],
-  },
+  // {
+  //   title: "Platinum Sponsor",
+  //   sponsors: [
+  //     {
+  //       name: "Jane Street",
+  //       logo: "/sponsors/jane-street.png",
+  //       description: `Jane Street is a global proprietary trading firm with offices in New York, London, Hong Kong, Amsterdam, and Chicago. We trade a wide range of asset classes on more than 200 venues in 45 countries. Our mission is to be the best liquidity provider in the world, using cutting-edge technology, deep quantitative research, and a collaborative culture to solve complex problems.`,
+  //       website: "https://www.janestreet.com",
+  //     },
+  //   ],
+  // },
 ];
