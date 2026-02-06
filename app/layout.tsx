@@ -23,7 +23,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="pb-[48px] overflow-x-hidden">
+      <body className="pb-[60px] md:pb-[48px] overflow-x-hidden">
         {children}
         <MobileActionMenu />
         <Footer />
