@@ -16,7 +16,7 @@ export const UPDATES: UpdateItem[] = [
     title: "The Grand Finale: IIT Bombay Chronicles",
     description:
       "Where 20 minds clashed over integrals, proofs unfolded in real time, and mathematics became spectacle. Watch the 2025 finale - where logic met intensity on India's brightest stage. Every problem a battle. Every solution a victory. This is where mathematical excellence was forged under pressure, where the nation's brightest converged, and where one champion emerged from the crucible of pure thought.",
-    image: "/video-thumb-placeholder.png", 
+    image: "/news-thumbnail.jpeg", 
     link: "https://www.aninews.in/news/business/iit-madras-student-wins-worlds-largest-integration-bee-competition-at-the-integral-cup-202520250922132531/?amp=1",
   },
 

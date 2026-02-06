@@ -48,11 +48,11 @@ function Why() {
         alt="Optiver"
         className="h-7.5 w-33.25"
       />
-      <img
+      {/* <img
         src="/jane-street-logo.png"
         alt="Jane Street"
         className="h-7.5 w-33.25"
-      />
+      /> */}
     </div>
   </div>
 </div>
