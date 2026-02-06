@@ -7,7 +7,7 @@ type Props = {
 
 function ExamHero({ season, setSeason }: Props) {
   return (
-    <section className="relative px-6 md:px-16 pt-20 pb-16 overflow-hidden">
+    <section className="relative px-6 md:px-16 pt-20 pb-16 overflow-hidden z-0">
       <video
         autoPlay
         loop
