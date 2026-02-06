@@ -31,7 +31,7 @@ export const EXAM_TIMELINE = {
         ],
         whatToExpect:
           "Four continuous hours. Six comprehensive proof-based problems spanning every track. Open-book format rewards depth over memorization—textbooks, notes, references, AI tools permitted. Only human collaboration forbidden. Secure proctored platform with identity verification ensures integrity. Problems demand rigorous reasoning, elegant proof construction, and deep mathematical maturity. Top 40 by raw score advance to the finale.",
-        medium: "Conducted offline simultaneously at 25 premier institutions",
+        medium: "Online",
       },
       {
         id: "round3",
