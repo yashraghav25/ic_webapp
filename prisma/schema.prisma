@@ -58,4 +58,6 @@ model Registration {
 
   // Step 7: Consent
   consent Boolean @default(false)
+
+  applicationId String? @unique
 }
