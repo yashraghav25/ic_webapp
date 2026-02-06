@@ -17,6 +17,7 @@ export const JOURNEY_BLOCKS: JourneyItem[] = [
     title: "ORIGINS OF AMBITION",
     description:
       "During JEE prep, Piyush Kumar discovered MIT integration bees on YouTube. Mathematics as sport. The seed lay dormant through IIT Guwahati until it demanded existence - India needed its own mathematical arena.",
+    image: "/journey/origins.jpeg",
   },
   {
     id: "scale",
