@@ -10,6 +10,7 @@ import instagramIcon from "@/public/instagram.svg";
 import arrowUpIcon from "@/public/arrow-up.svg";
 import dividerIcon from "@/public/footer-divider.png";
 import { Linkedin } from "lucide-react";
+import { FaDiscord } from "react-icons/fa";
 
 export default function Footer() {
   return (
@@ -39,6 +40,9 @@ export default function Footer() {
             </a>
             <a href="https://www.linkedin.com/company/theintegralcup/" aria-label="LinkedIn" target="_blank">
               <Linkedin className="w-6 h-6 text-red-500 " />
+            </a>
+            <a href="https://discord.gg/Vnvm4QAsHD" aria-label="Discord" target="_blank">
+              <FaDiscord className="w-6 h-6 text-red-500" />
             </a>
           </div>
         </section>
@@ -95,9 +99,9 @@ export default function Footer() {
 
         {/* LEGAL */}
         <div className="ic-footer-privacy">
-          <Link href="/privacy">Privacy Policy</Link>
+          <Link href="https://docs.google.com/document/d/1RTfbjqSw8yGvp0leNeVnuoW04moZDAyunGswi1zMGfE/edit?usp=sharing" target="_blank">Privacy Policy</Link>
           <span>|</span>
-          <Link href="/terms">Terms & Conditions</Link>
+          <Link href="https://docs.google.com/document/d/1mjrRR3V-JdiozB_Mec-GgQgRBwOBzkbg42ebUdk298g/edit?usp=sharing" target="_blank">Terms & Conditions</Link>
         </div>
       </div>
 
