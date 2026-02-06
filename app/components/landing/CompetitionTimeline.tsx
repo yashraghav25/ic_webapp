@@ -4,9 +4,54 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 import {SEASONS} from "@/constants/season-details";
-const PEAK_OFFSET = -64; // how high the peak is
-const CURVE_PEAK_X = 0.2; // peak is at 20% of image width
-const COLUMN_CENTERS = [0.125, 0.375, 0.625, 0.875];
+// Coordinate system: ViewBox 0 0 1000 200
+// Base Line Y = 160
+// Active Node Y = 160 + PEAK_OFFSET (-64) = 96 
+// Peak Between Nodes Y = 80 -> No, now peak is AT the node (96)
+
+const PEAK_OFFSET = -64; 
+const BASE_Y = 160;
+const ACTIVE_Y = 160 + PEAK_OFFSET;
+const WIDTH = 120; // Width of the bell curve base (half-width or full? Let's say +/- WIDTH)
+
+function generatePath(activeIndex: number) {
+    const nodesX = [125, 375, 625, 875]; 
+    const activeX = nodesX[activeIndex];
+    
+    // We want a curve that is flat at BASE_Y, rises to ACTIVE_Y at activeX, and goes back to BASE_Y.
+    // Using Cubic Bezier:
+    // Start of curve: activeX - WIDTH
+    // Peak: activeX
+    // End of curve: activeX + WIDTH
+    
+    // Control Points for smooth infinite continuity (C1 continuous):
+    // Tangent at Start (y=BASE_Y) should be horizontal. -> CP1 = (Start + K, BASE_Y)
+    // Tangent at Peak (y=ACTIVE_Y) should be horizontal. -> CP2 = (Active - K, ACTIVE_Y)
+    
+    const startX = activeX - WIDTH;
+    const endX = activeX + WIDTH;
+    const smoothing = WIDTH * 0.5; // Tuning for shape
+    
+    let d = `M 0 ${BASE_Y}`;
+    
+    // Line to start of bump (if startX > 0)
+    // If startX < 0, we can still draw L startX (it goes backward/off-screen) or just M to startX if we didn't start at 0.
+    // Simplest: Always L to startX.
+    d += ` L ${startX} ${BASE_Y}`;
+    
+    // Curve Up
+    d += ` C ${startX + smoothing} ${BASE_Y}, ${activeX - smoothing} ${ACTIVE_Y}, ${activeX} ${ACTIVE_Y}`;
+    
+    // Curve Down
+    d += ` C ${activeX + smoothing} ${ACTIVE_Y}, ${endX - smoothing} ${BASE_Y}, ${endX} ${BASE_Y}`;
+    
+    // Line to end
+    d += ` L 1000 ${BASE_Y}`;
+    
+    return d;
+}
+
+
 
 export default function CompetitionTimeline() {
   const [season, setSeason] = useState<1 | 2>(1);
@@ -17,7 +62,6 @@ export default function CompetitionTimeline() {
     setSeason(s);
     setActive(0);
   };
-  const curveShift = (COLUMN_CENTERS[active] - CURVE_PEAK_X) * 100;
   return (
     <section className="relative bg-[#151618] px-16 py-24">
       {/* Heading */}
@@ -43,7 +87,7 @@ export default function CompetitionTimeline() {
       </div>
 
       {/* TIMELINE STAGE */}
-      <div className="relative w-full h-[600px] md:h-[260px] mt-16 overflow-hidden">
+      <div className="relative w-full h-[600px] md:h-[260px] mt-16 overflow-hidden md:overflow-visible">
         {/* MOBILE VERTICAL LIST */}
         <div className="block md:hidden h-full overflow-y-auto px-4 space-y-8">
             {steps.map((step, i) => (
@@ -72,45 +116,39 @@ export default function CompetitionTimeline() {
             ))}
         </div>
 
+
         {/* DESKTOP WAVE (Hidden on mobile) */}
         <div className="hidden md:block absolute inset-0">
-        {/* Curve (IMAGE, BUT MOVES) */}
-        <motion.img
-          src="/curve.png"
-          alt=""
-          aria-hidden
-          className="absolute bottom-[32px] left-0 w-[120%] pointer-events-none select-none z-10 stroke-2"
-          animate={{ x: `${curveShift}%` }}
-          transition={{ type: "spring", stiffness: 120, damping: 20 }}
-        />
-        {/* Baseline (with seamless peak mask) */}
-        <div className="absolute bottom-[32px] left-0 w-full h-[2px] z-20 overflow-hidden">
-          <div className="absolute inset-0 bg-[#7D7D7D] stroke-2" />
-          {/* Gradient mask that hides baseline under peak */}
-          <motion.div
-            className="absolute inset-y-0 pointer-events-none"
-            animate={{
-              left: `${COLUMN_CENTERS[active] * 100 - 15}%`,
-              // left: `${Math.max(0, COLUMN_CENTERS[active] * 100 - 15)}%`,
-              width: "60%",
-            }}
-            transition={{
-              type: "spring",
-              stiffness: 120,
-              damping: 20,
-            }}
-            style={{
-              background:
-                "linear-gradient(to right, transparent, #151618 10%, #151618 40%, transparent)",
-            }}
-          />
-        </div>
+        
+         <div className="absolute bottom-[32px] left-0 w-full h-[200px] pointer-events-none z-20">
+            <svg
+              className="w-full h-full overflow-visible"
+              viewBox="0 0 1000 200"
+              preserveAspectRatio="none"
+            >
+              <motion.path
+                d=""
+                fill="none"
+                stroke="#7D7D7D"
+                strokeWidth="2"
+                initial={false}
+                animate={{
+                    d: generatePath(active)
+                }}
+                transition={{
+                    type: "spring",
+                    stiffness: 300,
+                    damping: 30
+                }}
+              />
+            </svg>
+         </div>
 
         {/* Nodes */}
         <div className="absolute bottom-[32px] left-0 w-full grid grid-cols-4 z-30">
           {steps.map((step, i) => {
             const isActive = active === i;
-
+            
             return (
               <div
                 key={step.id}
@@ -128,7 +166,7 @@ export default function CompetitionTimeline() {
                     stiffness: 300,
                     damping: 25,
                   }}
-                  className={`w-4 h-4 ${
+                  className={`w-4 h-4 rounded-full ${
                     isActive ? "bg-[#F33F3F]" : "bg-[#7D7D7D]"
                   }`}
                 />
@@ -154,7 +192,7 @@ export default function CompetitionTimeline() {
                       animate={{ opacity: 1, y: -16 }}
                       exit={{ opacity: 0, y: -8 }}
                       transition={{ duration: 0.25 }}
-                      className="absolute -top-28 bg-[#1D1D21] px-6 py-4 w-[280px] z-40"
+                      className="absolute bottom-[130px] bg-[#1D1D21] px-6 py-4 w-[280px] z-40"
                     >
                       <p className="text-[#F33F3F] text-xs uppercase mb-1">
                         {step.title}
