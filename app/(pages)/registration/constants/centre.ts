@@ -1,10 +1,9 @@
 export const CENTRES = {
-  NORTH: ["IIT Roorkee - Uttarakhand", "Chandigarh University - Punjab", "BITS Pilani - Rajasthan ", "IIT Jodhpur - Rajasthan","IIT Ropar – Punjab",],
+  NORTH: ["IIT Roorkee - Uttarakhand", "BITS Pilani - Rajasthan ", "IIT Jodhpur - Rajasthan","IIT Ropar – Punjab",],
   SOUTH: [
       "IIT Madras – Tamil Nadu ⭐",
       "CMI Chennai – Tamil Nadu",
       "IMSc Chennai – Tamil Nadu",
-      "GITAM Visakhapatnam – Andhra Pradesh",
       "IIT Tirupati – Andhra Pradesh",
       "IIT Hyderabad – Telangana",
       "IISc Bangalore – Karnataka ⭐",
