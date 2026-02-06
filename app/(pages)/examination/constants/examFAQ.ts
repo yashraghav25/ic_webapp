@@ -20,7 +20,7 @@ export const EXAM_FAQ = [
     id: 4,
     question: "Where can I find the syllabus and sample problems?",
     answer:
-      "Syllabus has been uploaded to https://discord.com/channels/1437093118527803516/1440582503604814006/1454073752848564347. The <#1453480507982610698> contains questions asked in previous competitions. Sample papers have been uploaded, find them at https://discord.com/channels/1437093118527803516/1437302400284229652/1454081799851610233. (Do also keep an eye on the <#1437302400284229652> channel for additional material.)",
+      "Syllabus has been uploaded to [#announcements](https://discord.com/channels/1437093118527803516/1440582503604814006/1454073752848564347). Our Discord [#archive](https://discordapp.com/channels/1437093118527803516/1453480507982610698) contains questions asked in previous competitions. Sample papers have been uploaded, find them at [#resources](https://discord.com/channels/1437093118527803516/1437302400284229652/1454081799851610233).",
   },
   {
     id: 5,
