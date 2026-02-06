@@ -67,7 +67,7 @@ export default function ExamHeader({ season, setSeason }: ExamHeaderProps) {
                 open ? "rotate-180" : ""
               }`}
             >
-              ▼
+              {/* ▼ */}
             </span>
           </button>
 
