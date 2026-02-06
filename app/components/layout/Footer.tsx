@@ -29,7 +29,7 @@ export default function Footer() {
             {/* <a href="#" aria-label="Facebook">
               <Image src={facebookIcon} alt="" />
             </a> */}
-            <a href="#" aria-label="YouTube">
+            <a href="https://m.youtube.com/@STEMvibeFoundation" aria-label="YouTube">
               <Image src={youtubeIcon} alt="" />
             </a>
             {/* <a href="#" aria-label="Twitter">
