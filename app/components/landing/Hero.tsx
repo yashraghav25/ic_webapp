@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import Image from "next/image";
 
 function Hero() {
   return (
@@ -18,7 +18,20 @@ function Hero() {
       />
       <div className="absolute inset-0 bg-black/40 -z-10" />
 
-      <h1 className="landing-heading text-white outline-text">Integral Cup</h1>
+      <div className="flex flex-col gap-4">
+        <h1 className="landing-heading text-white outline-text text-center">Integral Cup</h1>
+        <div className="flex items-center gap-2 justify-center w-full">
+             <span className="text-white text-xs md:text-sm tracking-widest font-medium">POWERED BY</span>
+             <div className="relative h-6 w-24 md:h-8 md:w-32">
+                 <Image 
+                   src="/optiver-logo.png" 
+                   alt="Optiver Logo" 
+                   fill
+                   className="object-contain" // Use object-contain to keep aspect ratio
+                 />
+             </div>
+        </div>
+      </div>
 
       <div className="w-full md:w-1/2 flex flex-col gap-4 text-white">
         <div className="landing-subheading">
@@ -35,3 +48,4 @@ function Hero() {
 }
 
 export default Hero;
+
