@@ -299,7 +299,7 @@ body {
     @apply bg-[#F33F3F] mt-0.5;
     height: 3px;
     width: 100%;
-    max-width: 170px;
+    /* max-width: 170px; */
   }
   .updates-blog-grid {
     @apply grid grid-cols-1 lg:grid-cols-2 gap-6;
