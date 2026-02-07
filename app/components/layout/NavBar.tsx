@@ -29,18 +29,11 @@ export default function NavBar({ visible }: NavBarProps) {
       </div>
 
       {/* CENTER */}
-      <ul className="flex gap-8">
-        {NAV_LINKS.map((item) =>
-          item.active ? (
-            <li key={item.label}>
-              <a
-                href={item.href}
-                className="bg-[#DEDEDE] px-8 py-2 text-[#151618] text-[14px] font-semibold uppercase"
-              >
-                {item.label}
-              </a>
-            </li>
-          ) : (
+      {/* CENTER */}
+      <div className="flex w-full items-center justify-center gap-8 px-16">
+        {/* Left Links */}
+        <ul className="flex flex-1 justify-end gap-8">
+          {NAV_LINKS.slice(0, 3).map((item) => (
             <li key={item.label}>
               <a
                 href={item.href}
@@ -49,9 +42,33 @@ export default function NavBar({ visible }: NavBarProps) {
                 {item.label}
               </a>
             </li>
-          )
-        )}
-      </ul>
+          ))}
+        </ul>
+
+        {/* Center Button (Register) */}
+        <div className="flex-none">
+          <a
+            href={NAV_LINKS[3].href}
+            className="bg-[#DEDEDE] px-8 py-2 text-[#151618] text-[14px] font-semibold uppercase"
+          >
+            {NAV_LINKS[3].label}
+          </a>
+        </div>
+
+        {/* Right Links */}
+        <ul className="flex flex-1 justify-start gap-8">
+          {NAV_LINKS.slice(4).map((item) => (
+            <li key={item.label}>
+              <a
+                href={item.href}
+                className="text-[#DEDEDE] text-[14px] font-semibold uppercase hover:opacity-80"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
 
       {/* RIGHT */}
       <div className="absolute right-4 text-[#7d7d7d]">
