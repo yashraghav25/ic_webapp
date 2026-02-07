@@ -36,7 +36,7 @@ export const JOURNEY_BLOCKS: JourneyItem[] = [
     title: "April 18-20: Campus Warfare",
     description:
       "Randomized portals. Timed knockout rounds. Live leaderboards transforming venues into pressure cookers. Solve correctly, advance—falter, spectate. Electrical Engineering dominated with 135 qualifiers. Twenty campuses crowned champions. All roads led to Mumbai.",
-    image: "/journey/community.png",
+    image: "/journey/origins.jpeg",
     stats: [
       { value: "20", label: "CAMPUS CHAMPIONS CROWNED" },
       { value: "135", label: "ELECTRICAL ENGINEERING QUALIFIERS" },

@@ -11,8 +11,31 @@ import arrowUpIcon from "@/public/arrow-up.svg";
 import dividerIcon from "@/public/footer-divider.png";
 import { Linkedin } from "lucide-react";
 import { FaDiscord } from "react-icons/fa";
+import { useState } from "react";
+import MarkdownModal from "../ui/MarkdownModal";
 
 export default function Footer() {
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalTitle, setModalTitle] = useState("");
+  const [modalContent, setModalContent] = useState("");
+
+  const handleOpenModal = async (type: "privacy" | "terms") => {
+    try {
+      const fileName = type === "privacy" ? "Privacy Policy.md" : "Terms & Conditions.md";
+      const title = type === "privacy" ? "Privacy Policy" : "Terms & Conditions";
+      
+      const response = await fetch(`/footer/${fileName}`);
+      if (!response.ok) throw new Error("Failed to load document");
+      
+      const text = await response.text();
+      setModalTitle(title);
+      setModalContent(text);
+      setModalOpen(true);
+    } catch (error) {
+      console.error("Error loading markdown:", error);
+    }
+  };
+
   return (
     <footer className="ic-footer" role="contentinfo">
       {/* MAIN FOOTER */}
@@ -99,11 +122,28 @@ export default function Footer() {
 
         {/* LEGAL */}
         <div className="ic-footer-privacy">
-          <Link href="https://docs.google.com/document/d/1RTfbjqSw8yGvp0leNeVnuoW04moZDAyunGswi1zMGfE/edit?usp=sharing" target="_blank">Privacy Policy</Link>
+          <button 
+            onClick={() => handleOpenModal("privacy")}
+            className="hover:underline bg-transparent border-none cursor-pointer text-[#dedede] font-semibold font-switzer text-[14px]"
+          >
+            Privacy Policy
+          </button>
           <span>|</span>
-          <Link href="https://docs.google.com/document/d/1mjrRR3V-JdiozB_Mec-GgQgRBwOBzkbg42ebUdk298g/edit?usp=sharing" target="_blank">Terms & Conditions</Link>
+          <button 
+            onClick={() => handleOpenModal("terms")}
+            className="hover:underline bg-transparent border-none cursor-pointer text-[#dedede] font-semibold font-switzer text-[14px]"
+          >
+            Terms & Conditions
+          </button>
         </div>
       </div>
+
+      <MarkdownModal 
+        isOpen={modalOpen} 
+        onClose={() => setModalOpen(false)} 
+        title={modalTitle} 
+        markdownContent={modalContent} 
+      />
 
       {/* DECORATIVE DIVIDER */}
       <div className="ic-footer-divider" aria-hidden>
