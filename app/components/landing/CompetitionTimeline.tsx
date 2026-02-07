@@ -66,8 +66,8 @@ export default function CompetitionTimeline() {
     <section className="relative bg-[#151618] px-16 py-24">
       {/* Heading */}
       <h2 className="landing-subheading mb-24">
-        HOW THE COMPETITION BE{" "}
-        <span className="text-[#F33F3F]">STRUCTURED</span>
+        COMPETITION {" "}
+        <span className="text-[#F33F3F]">STRUCTURE</span>
       </h2>
       <div className="hidden md:flex items-center gap-24 mb-20 justify-around">
         {/* {[1, 2].map((s) => (
