@@ -149,7 +149,7 @@ export default function Step6Extra() {
       {/* Eligibility */}
       <div className="space-y-6">
         <h3 className="text-xs font-bold text-red-600 uppercase">
-          Eligibility Criteria
+          Future Trajectory
         </h3>
 
         <p className="text-xs text-gray-500">
