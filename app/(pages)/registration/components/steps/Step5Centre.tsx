@@ -4,17 +4,14 @@ import React, { useState } from "react";
 import { useRegistration } from "../../context/RegistrationContext";
 import { CENTRES } from "../../constants/centre";
 
-const REGIONS = ["NORTH", "SOUTH", "EAST", "WEST", "CENTRAL"] as const;
+
 
 export default function Step5Centre() {
   const { formData, updateFormData } = useRegistration();
 
   // Helper to get available centres (excluding already selected ones)
   const getAvailableCentres = (except: string[]) => {
-    const allCentres: string[] = [];
-    Object.values(CENTRES).forEach((regionCentres) => {
-      allCentres.push(...regionCentres);
-    });
+    const allCentres = CENTRES.flatMap((z) => z.colleges);
     return allCentres.filter((centre) => !except.includes(centre));
   };
 
@@ -51,9 +48,8 @@ export default function Step5Centre() {
       />
 
       <p className="text-xs text-gray-500 mt-6 leading-relaxed bg-gray-50 p-4 border border-gray-100 rounded">
-        <strong>Open vs. Restricted Centers:</strong> Select centers (marked
-        distinctly) are open to all participants nationwide. Unmarked centers
-        are restricted to students enrolled at that specific institution only.
+        <strong>Open vs. Restricted Centers:</strong><br />Marked centers (★) are institution-restricted and can only be selected by students of that college.
+All other centers are open to participants from any institution across the country.
       </p>
     </section>
   );
@@ -77,12 +73,14 @@ function PreferenceSelector({
   defaultOpen = false 
 }: PreferenceSelectorProps) {
     const [isOpen, setIsOpen] = useState(defaultOpen);
-    const [region, setRegion] = useState<typeof REGIONS[number]>("NORTH");
+    const [region, setRegion] = useState<string>(CENTRES[0]?.zone || "");
 
     // Filter out excluded centres from current region
-    const availableCentres = CENTRES[region]?.filter(
-      (centre) => !excludedCentres.includes(centre)
-    ) || [];
+    const currentZone = CENTRES.find((z) => z.zone === region);
+    const availableCentres =
+      currentZone?.colleges.filter(
+        (centre) => !excludedCentres.includes(centre)
+      ) || [];
 
     return (
         <div className="border-b pb-6">
@@ -101,15 +99,15 @@ function PreferenceSelector({
                 <div className="mt-4 bg-gray-50 p-4 rounded-sm">
                     {/* Tabs */}
                     <div className="flex border-b mb-4 overflow-x-auto pb-1 no-scrollbar">
-                        {REGIONS.map(r => (
+                        {CENTRES.map((z) => (
                             <button
-                                key={r}
-                                onClick={() => setRegion(r)}
+                                key={z.zone}
+                                onClick={() => setRegion(z.zone)}
                                 className={`px-4 py-2 text-xs font-bold transition-colors whitespace-nowrap ${
-                                    region === r ? "border-b-2 border-black text-black" : "text-gray-400 hover:text-gray-600"
+                                    region === z.zone ? "border-b-2 border-black text-black" : "text-gray-400 hover:text-gray-600"
                                 }`}
                             >
-                                {r}
+                                {z.zone}
                             </button>
                         ))}
                     </div>

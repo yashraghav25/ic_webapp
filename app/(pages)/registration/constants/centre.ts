@@ -1,26 +1,62 @@
-export const CENTRES = {
-  NORTH: ["IIT Roorkee - Uttarakhand", "BITS Pilani - Rajasthan ", "IIT Jodhpur - Rajasthan","IIT Ropar – Punjab",],
-  SOUTH: [
-      "IIT Madras – Tamil Nadu ⭐",
-      "CMI Chennai – Tamil Nadu",
-      "IMSc Chennai – Tamil Nadu",
-      "IIT Tirupati – Andhra Pradesh",
-      "IIT Hyderabad – Telangana",
-      "IISc Bangalore – Karnataka ⭐",
-      "ISI Bangalore – Karnataka ⭐",
-      "BITS Hyderabad – Telangana",],
-  EAST: ["IIT Kharagpur – West Bengal ⭐",
+export type ExamCentreZone = {
+  zone: string;
+  colleges: string[];
+};
+
+export const CENTRES: ExamCentreZone[] = [
+  {
+    zone: "North India",
+    colleges: [
+      "IIT Delhi – New Delhi ★",
+      "IIT Roorkee – Uttarakhand",
+      "IIT Ropar – Punjab",
+      "IIT Jodhpur – Rajasthan",
+      "IIIT Delhi – New Delhi",
+      "BITS Pilani – Rajasthan ",
+      "IIT BHU Varanasi – Uttar Pradesh ★",
+      "IIT Kanpur – Uttar Pradesh",
+    ],
+  },
+  {
+    zone: "East India",
+    colleges: [
+      "IIT Kharagpur – West Bengal ★",
       "IIT Bhubaneswar – Odisha",
       "IIT Patna – Bihar",
-      "ISI Kolkata – West Bengal ⭐",
-      "IIT Guwahati – Assam",
-      "IIT ISM Dhanbad – Jharkhand",],
-  WEST: [
+      "ISI Kolkata – West Bengal ★",
+      "IIT ISM Dhanbad – Jharkhand",
+    ],
+  },
+  {
+    zone: "West India",
+    colleges: [
       "IIT Bombay – Maharashtra",
-      "IIT Gandhinagar – Gujarat ⭐",
-      "BITS Goa – Goa ⭐",],
-  CENTRAL: ["IIT Indore – Madhya Pradesh",
-      "IIT BHU Varanasi – Uttar Pradesh ⭐",
-      "IIT Kanpur – Uttar Pradesh",
-      "IIT Delhi – New Delhi ⭐","IIIT Delhi - New Delhi"],
-};
+      "IIT Gandhinagar – Gujarat ★",
+      "BITS Goa – Goa ★",
+    ],
+  },
+  {
+    zone: "South India",
+    colleges: [
+      "BITS Hyderabad – Telangana",
+      "IIT Madras – Tamil Nadu ★",
+      "IIT Hyderabad – Telangana",
+      "IIT Tirupati – Andhra Pradesh",
+      "IISc Bangalore – Karnataka ★",
+      "ISI Bangalore – Karnataka ★",
+    ],
+  },
+  {
+    zone: "Central India",
+    colleges: [
+      "IIT Indore – Madhya Pradesh",
+      "IIT Bhilai - Chattisgarh"
+    ],
+  },
+  {
+    zone: "Northeast India",
+    colleges: [
+      "IIT Guwahati – Assam",
+    ],
+  }
+];
