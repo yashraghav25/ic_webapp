@@ -23,8 +23,9 @@ export default function Step3Academic() {
       return;
     }
 
-    if (file.size > 5 * 1024 * 1024) {
-      alert("File size must be less than 5MB");
+    // Vercel serverless functions have a 4.5MB payload limit
+    if (file.size > 4 * 1024 * 1024) {
+      alert("File size must be less than 4MB");
       return;
     }
 
@@ -180,7 +181,7 @@ export default function Step3Academic() {
                 </div>
             ) : (
                 <div className="text-xs text-gray-500">
-                   Format PDF. Max 5 MB.
+                   Format PDF. Max 4 MB.
                 </div>
             )}
             

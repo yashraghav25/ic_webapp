@@ -35,12 +35,12 @@ export async function POST(request: Request) {
     const [, base64Data] = matches;
 
 
-    // Validate size (max 5MB)
+    // Validate size (max 4MB due to Vercel's 4.5MB payload limit)
     const fileBuffer = Buffer.from(base64Data, "base64");
     const sizeInMB = fileBuffer.length / (1024 * 1024);
-    if (sizeInMB > 5) {
+    if (sizeInMB > 4) {
       return NextResponse.json(
-        { success: false, error: "File size must be less than 5MB" },
+        { success: false, error: "File size must be less than 4MB" },
         { status: 400 }
       );
     }
