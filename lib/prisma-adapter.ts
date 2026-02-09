@@ -11,9 +11,13 @@ export function getAdapter() {
     throw new Error("DATABASE_URL is not defined. Please verify your environment variables.");
   }
   
-  console.log("Initializing Neon Pool with connection string length:", connectionString.length);
-  // Log masked version to be safe but verify content
-  console.log("Connection string starts with:", connectionString.substring(0, 15) + "...");
+  // Debug logging for Vercel (using error to ensure visibility)
+  console.error("DEBUG: DATABASE_URL type:", typeof connectionString);
+  console.error("DEBUG: DATABASE_URL length:", connectionString.length);
+  // Log first 20 chars to verify protocol and part of user/host
+  const masked = connectionString.substring(0, 20) + "...";
+  console.error("DEBUG: DATABASE_URL prefix:", masked);
+  console.error("DEBUG: DATABASE_URL is empty string?", connectionString === "");
 
   const pool = new Pool({ connectionString });
   const adapter = new PrismaNeon(pool);

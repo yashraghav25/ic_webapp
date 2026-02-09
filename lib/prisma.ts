@@ -8,6 +8,9 @@ const globalForPrisma = globalThis as unknown as {
 // UV_HANDLE_CLOSING errors with 'ws' on local Windows builds.
 const useAdapter = !!process.env.VERCEL;
 
+console.error("DEBUG: Prisma Init - VERCEL env var:", process.env.VERCEL);
+console.error("DEBUG: Prisma Init - useAdapter:", useAdapter);
+
 let prismaInstance: PrismaClient;
 
 if (useAdapter) {
