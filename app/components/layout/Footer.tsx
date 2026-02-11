@@ -94,8 +94,8 @@ export default function Footer() {
             <h3 className="ic-footer-col-title">Contact Us</h3>
             <address className="ic-footer-contact-info">
               <p>
-                <a href="mailto:integalcup@stemvibe.org" className="hover:text-[#F33F3F] transition-colors">
-                  integalcup@stemvibe.org
+                <a href="mailto:integralcup@stemvibe.org" className="hover:text-[#F33F3F] transition-colors">
+                  integralcup@stemvibe.org
                 </a>
               </p>
               <p>+91 78610 80021</p>
