@@ -43,7 +43,8 @@ export function validateStep3(data: FormData): boolean {
     Boolean(data.yearOfStudy?.trim()) &&
     Boolean(data.gradYear?.trim()) &&
     Boolean(data.cpi?.trim()) &&
-    Boolean(data.rollNumber?.trim())
+    Boolean(data.rollNumber?.trim()) &&
+    Boolean(data.resume)
   );
 }
 

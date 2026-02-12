@@ -66,7 +66,11 @@ export default function StepContainer({
 
     // Validate current step before proceeding
     if (!isCurrentStepValid) {
-      toast.error("Please fill all required fields before proceeding");
+      if (currentStep === 3 && !formData.resume) {
+        toast.error("Please upload your resume to proceed");
+      } else {
+        toast.error("Please fill all required fields before proceeding");
+      }
       return;
     }
 
