@@ -8,7 +8,7 @@ export const EXAM_TIMELINE = {
         id: "round1",
         label: "Round 1",
         title: "Offline Preliminary Exam",
-        date: "15th March",
+        date: "21 and 22nd March 2026",
         points: [
           "6 hour exam",
           "Choose any 3 tracks out of 4",
@@ -22,7 +22,7 @@ export const EXAM_TIMELINE = {
         id: "round2",
         label: "Round 2",
         title: "Online Open-Book Olympiad",
-        date: "21 and 22nd March 2026",
+        date: "25th March 2026",
         points: [
           "4 hour exam",
           "6 comprehensive problems across tracks",
@@ -37,7 +37,7 @@ export const EXAM_TIMELINE = {
         id: "round3",
         label: "Round 3",
         title: "The Grand Finale (2-Day In-Person Event)",
-        date: "13th and 14th April",
+        date: "13th and 14th April 2026",
         points: [
           "2 days of intensive mathematical challenges",
           "Top 40 finalists",

@@ -42,7 +42,7 @@ function ExamStructure() {
             </h3>
 
             <p className="text-[#F33F3F] uppercase text-[12px] mb-4">
-              Registration from 20 Dec, 2025 – 28 Feb, 2026
+              Registration from 6 Feb, 2026 – 10 Mar, 2026
             </p>
 
             <ul className="space-y-2 text-[#C4C4C4] text-[14px]">
