@@ -167,7 +167,7 @@ export default function Step3Academic() {
       </FormRow>
 
       {/* RESUME UPLOAD */}
-      <FormRow icon={FileText} label="RESUME UPLOAD (PDF)">
+      <FormRow icon={FileText} label="RESUME UPLOAD (PDF) — OPTIONAL">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             {formData.resume ? (
                 <div className="flex items-center gap-2">

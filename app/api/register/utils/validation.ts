@@ -119,9 +119,7 @@ export function validateRegistration(data: RegistrationData): {
   if (!data.rollNumber?.trim()) {
     errors.push("Roll number is required");
   }
-  if (!data.resume?.trim()) {
-    errors.push("Resume is required");
-  } else if (!validateURL(data.resume)) {
+  if (data.resume?.trim() && !validateURL(data.resume)) {
     errors.push("Invalid resume URL");
   }
 
