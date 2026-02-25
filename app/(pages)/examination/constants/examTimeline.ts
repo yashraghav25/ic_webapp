@@ -37,7 +37,7 @@ export const EXAM_TIMELINE = {
         id: "round3",
         label: "Round 3",
         title: "The Grand Finale (2-Day In-Person Event)",
-        date: "13th and 14th April 2026",
+        date: "11th and 12th April 2026",
         points: [
           "2 days of intensive mathematical challenges",
           "Top 40 finalists",
