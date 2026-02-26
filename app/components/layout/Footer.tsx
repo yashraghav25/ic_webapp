@@ -115,7 +115,10 @@ export default function Footer() {
         <button
           className="ic-footer-topbtn"
           aria-label="Back to top"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={() => {
+            const container = document.getElementById('site-scroll');
+            if (container) container.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
         >
           <Image src={arrowUpIcon} alt="" />
         </button>

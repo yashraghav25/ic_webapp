@@ -6,7 +6,8 @@ function Hero() {
   return (
     <section
     id="hero" 
-    className="min-h-screen w-full flex flex-col justify-between p-6 md:p-10 relative overflow-hidden z-0">
+    className="w-full flex flex-col justify-between p-6 md:p-10 relative overflow-hidden z-0"
+    style={{ minHeight: "calc(100vh - 1.25vw - 60px)" }}>
       <video
         autoPlay
         loop

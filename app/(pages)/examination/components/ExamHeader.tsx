@@ -23,7 +23,7 @@ export default function ExamHeader({ season, setSeason }: ExamHeaderProps) {
   return (
     <nav
       className="
-        fixed top-0 left-0 right-0 z-40
+        sticky top-0 z-40
         h-[48px]
         flex justify-center
         pointer-events-none

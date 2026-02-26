@@ -1,13 +1,6 @@
-import ExamHeader, { Season } from "./ExamHeader";
-
-type Props = {
-  season: Season;
-  setSeason: (s: Season) => void;
-};
-
-function ExamHero({ season, setSeason }: Props) {
+function ExamHero() {
   return (
-    <section className="relative px-6 md:px-16 pt-20 pb-16 overflow-hidden z-0">
+    <section className="relative px-6 md:px-16 pt-[calc(48px+5rem)] pb-16 overflow-hidden z-0 -mt-[48px]">
       <video
         autoPlay
         loop
@@ -17,9 +10,7 @@ function ExamHero({ season, setSeason }: Props) {
         className="absolute top-0 left-0 w-full h-full object-cover -z-20"
       />
       <div className="absolute inset-0 bg-black/40 -z-10" />
-      <div className="mb-20">
-        <ExamHeader season={season} setSeason={setSeason} />
-      </div>
+
 
       <div className="max-w-[1200px]">
         <h1 className="landing-heading leading-[2.5rem] tracking-[-0.04rem] mb-10 text-[2rem] md:text-[8.75rem] md:leading-none">EXAMINATION</h1>

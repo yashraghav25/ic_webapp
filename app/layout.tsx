@@ -23,10 +23,19 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="pb-[60px] md:pb-[48px] overflow-x-hidden">
-        {children}
+      <body className="overflow-hidden">
+        {/* Site frame overlays */}
+        <div className="site-frame-top" aria-hidden="true" />
+        <div className="site-frame-left" aria-hidden="true" />
+        <div className="site-frame-right" aria-hidden="true" />
+
+        {/* Scrollable content area */}
+        <div className="site-scroll-container" id="site-scroll">
+          {children}
+          <Footer />
+        </div>
+
         <MobileActionMenu />
-        <Footer />
         <NavBar visible={true} />
       </body>
     </html>
