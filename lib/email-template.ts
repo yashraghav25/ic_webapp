@@ -104,6 +104,32 @@ export const getHtmlTemplate = (
                         If you need to update any information meanwhile, feel free to reply to this email mentioning your Application ID.
                       </p>
 
+                      <!-- DIVIDER -->
+                      <div style="margin:28px 0; border-top:1px solid #404040;"></div>
+
+                      <!-- TRACK & CENTER PREFERENCE CHANGE -->
+                      <p style="margin:0; font-size:14px; font-weight:700; color:#DEDEDE; text-transform:uppercase; letter-spacing:1px;">
+                        <span style="color:#F33F3F; font-weight:800;">|</span>
+                        &nbsp;TRACK &amp; CENTER PREFERENCE CHANGE REQUEST
+                      </p>
+
+                      <p style="margin:14px 0 0 0; font-size:16px; font-weight:400; line-height:24px; color:#FFFFFF;">
+                        Fill this form only if you wish to change your track preferences, exam center, or both.
+                        Ensure your details match exactly what you used during registration.
+                      </p>
+
+                      <!-- CTA BUTTON -->
+                      <div style="margin:20px 0 0 0;">
+                        <a href="https://forms.gle/NQp3r9HVsUhX2Jb87"
+                          target="_blank"
+                          style="display:inline-block; padding:12px 28px; background-color:#F33F3F; color:#FFFFFF; font-size:14px; font-weight:700; text-decoration:none; text-transform:uppercase; letter-spacing:1px; border-radius:4px;">
+                          Open Change Request Form &rarr;
+                        </a>
+                      </div>
+
+                      <!-- DIVIDER -->
+                      <div style="margin:28px 0; border-top:1px solid #404040;"></div>
+
                       <p style="margin:18px 0 0 0; font-size:16px; font-weight:400; line-height:24px; color:#FFFFFF;">
                         Thank you for your patience and interest.
                       </p>
