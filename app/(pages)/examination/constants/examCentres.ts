@@ -51,7 +51,7 @@ export const EXAM_CENTRES: ExamCentreZone[] = [
     zone: "Central India",
     colleges: [
       "IIT Indore – Madhya Pradesh",
-      // "IIT Bhilai - Chattisgarh"
+      "IIT Bhilai - Chattisgarh"
     ],
   },
   {
