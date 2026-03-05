@@ -14,7 +14,7 @@ function TracksHero() {
         <h1 className="landing-heading leading-none mb-10">TRACKS</h1>
 
         <div className="flex flex-col md:flex-row md:items-center gap-8">
-          <p className="text-[#C4C4C4] text-[14px] max-w-[520px]">
+          <p className="text-[#C4C4C4] text-[14px] max-w-[520px] font-switzer">
             Eight domains. Two seasons. Choose your battlefield.
           </p>
 

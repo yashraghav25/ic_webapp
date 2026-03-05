@@ -14,7 +14,7 @@ export default function TrackAccordionItem({
   onToggle,
 }: Props) {
   return (
-    <div className="bg-[#111] overflow-hidden">
+    <div className="bg-[#111] overflow-hidden font-switzer">
       {/* HEADER */}
       <button
         onClick={onToggle}
