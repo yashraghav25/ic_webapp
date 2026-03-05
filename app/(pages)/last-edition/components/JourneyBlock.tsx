@@ -7,7 +7,7 @@ export default function JourneyBlockItem({
   block: JourneyItem;
 }) {
   return (
-    <div className="space-y-6 bg-[#1D1D21] p-6">
+    <div className="space-y-6 bg-[#1D1D21] p-6 font-switzer">
       {/* Heading with red square */}
       <div className="flex items-start gap-3">
         <span className="w-2 h-2 bg-[#FF3B30] mt-2 shrink-0" />

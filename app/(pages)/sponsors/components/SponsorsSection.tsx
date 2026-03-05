@@ -3,7 +3,7 @@ import { SPONSOR_TIERS } from "../constants/sponsors";
 
 export default function SponsorsSection() {
   return (
-    <section className="bg-black text-white py-16 md:py-32 px-6 md:px-8">
+    <section className="bg-black text-white py-16 md:py-32 px-6 md:px-8 font-switzer">
       <div className="max-w-7xl mx-auto space-y-24 md:space-y-40">
         {SPONSOR_TIERS.map((tier) => (
           <div key={tier.title}>
