@@ -5,7 +5,7 @@ export default function Step1Instructions() {
   const { startRegistration } = useRegistration();
 
   return (
-    <section className="flex flex-col h-full justify-between">
+    <section className="flex flex-col h-full justify-between font-switzer">
       {/* CONTENT */}
       <div className="space-y-10 max-w-3xl">
         {/* ELIGIBILITY */}

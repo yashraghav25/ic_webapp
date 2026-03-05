@@ -65,7 +65,7 @@ export default function Stepper() {
   };
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col font-switzer">
       {STEPS.map((s, idx) => {
         const step = s.id;
         const isCompleted = step < currentStep || (step === 1 && hasStarted && currentStep > 1);

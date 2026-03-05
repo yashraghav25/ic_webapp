@@ -21,7 +21,7 @@ export default function FormRow({
       <div className="flex gap-4 items-start">
         <Icon className="w-5 h-5 mt-5 text-black shrink-0" />
         <div className="flex-1 w-full">
-          <p className="text-xs text-gray-500 uppercase mb-1">{label}</p>
+          <p className="text-xs text-gray-500 uppercase mb-1 font-switzer">{label}</p>
           <div className="flex items-center">
             <div className="flex-1">{children}</div>
             {suffix}
@@ -36,7 +36,7 @@ export default function FormRow({
           />
            {/* Error Message */}
            {error && (
-            <p className="text-xs text-red-600 mt-1 font-medium">{error}</p>
+            <p className="text-xs text-red-600 mt-1 font-medium font-switzer">{error}</p>
           )}
         </div>
       </div>
