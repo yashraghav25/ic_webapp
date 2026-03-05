@@ -17,14 +17,14 @@ export default function TeamSection() {
       </h2>
 
       {/* Core Team */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto font-switzer">
         {CORE_TEAM.map((member) => (
           <TeamCard key={member.name} {...member} />
         ))}
       </div>
 
       {/* Head */}
-      <div className="mt-16 md:mt-32 flex flex-col md:flex-row justify-center gap-8 md:gap-0">
+      <div className="mt-16 md:mt-32 flex flex-col md:flex-row justify-center gap-8 md:gap-0 font-switzer">
         {HEADS.map((member) => (
           <div key={member.name} className="max-w-sm w-full md:w-auto">
             <TeamCard {...member} />
@@ -33,14 +33,14 @@ export default function TeamSection() {
       </div>
 
       {/* Contributors */}
-      <div className="mt-16 md:mt-20 grid grid-cols-2 md:grid-cols-7 gap-4 max-w-6xl mx-auto">
+      <div className="mt-16 md:mt-20 grid grid-cols-2 md:grid-cols-7 gap-4 max-w-6xl mx-auto font-switzer">
         {CONTRIBUTORS.map((member) => (
           <TeamCard key={member.name} {...member} />
         ))}
       </div>
 
       {/* Developer */}
-      <div className="mt-16 md:mt-32 flex flex-col md:flex-row justify-center gap-8 md:gap-0">
+      <div className="mt-16 md:mt-32 flex flex-col md:flex-row justify-center gap-8 md:gap-0 font-switzer">
         {DEVELOPER.map((member) => (
           <div key={member.name} className="max-w-sm w-full md:w-auto">
             <TeamCard {...member} />

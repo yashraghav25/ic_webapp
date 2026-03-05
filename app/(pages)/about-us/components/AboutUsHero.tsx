@@ -14,7 +14,7 @@ function AboutUsHero() {
         <h1 className="landing-heading leading-none mb-10">ABOUT US</h1>
 
         <div className="flex flex-col md:flex-row md:items-center gap-8">
-          <p className="text-[#C4C4C4] text-[14px] max-w-[520px]">
+          <p className="text-[#C4C4C4] text-[14px] max-w-[520px] font-switzer">
            Learn who we are, what we do, and why we do it.
           </p>
 

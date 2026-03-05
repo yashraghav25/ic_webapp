@@ -42,7 +42,7 @@ export default function OtherEvents() {
       </h2>
 
       {/* Events */}
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-6xl mx-auto font-switzer">
         {OTHER_EVENTS.map((event) => (
           <div
             key={event.id}

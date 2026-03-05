@@ -42,6 +42,7 @@ function AboutUsMission() {
                 lg:-left-24
                 z-20
                 max-w-xl
+                font-switzer
               "
             >
               <h3 className="text-xl md:text-2xl font-bold mb-6 text-white uppercase">
