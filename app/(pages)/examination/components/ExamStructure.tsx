@@ -8,7 +8,7 @@ function ExamStructure() {
         <h2 className="landing-subheading mb-10">
           Structure
         </h2>
-        <h3 className="text-[#F0F0F0]  text-[1rem] font-manrope mb-2">
+        <h3 className="text-[#F0F0F0]  text-[1rem] font-manrope mb-2 font-switzer">
           The Integral Cup 2026 unfolds across two seasons, each featuring three escalating rounds of elimination. From 10,000+ participants in offline preliminaries to 400 in online olympiads to 40 grand finalists - every stage intensifies in rigor and stakes. Round 1 tests speed and breadth across chosen tracks with Gaussian-weighted scoring. Round 2 demands proof-based depth in a 4-hour open-book format. Round 3 culminates in multi-day championship events blending speed, creativity, and communication
         </h3>
 
@@ -25,7 +25,7 @@ function ExamStructure() {
         </div>
 
         {/* CARDS — START EXACTLY AT PER SEASON BASELINE */}
-        <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-12 items-start mt-0">
+        <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-12 items-start mt-0 font-switzer">
           {/* cards go here */}
           {/* SEASON 1 */}
           <div className="col-span-1 md:col-span-4 bg-[#1D1D21] p-6">

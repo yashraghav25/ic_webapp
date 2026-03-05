@@ -12,7 +12,7 @@ export default function ExamEligibility() {
         </h2>
 
         {/* CONTENT */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 font-switzer">
           {/* LEFT — WHO CAN PARTICIPATE */}
           <div className="bg-[#1D1D21] p-8">
             {/* HEADER */}

@@ -22,12 +22,12 @@ export default function ExamCentres() {
           <br />
           Entire India
         </h2>
-        <div className="font-manrope text-[#F0F0F0] text-[0.875rem]">From IITs to IISc, from premier NITs to leading research institutes—The Integral Cup 2026 brings rigorous mathematical competition directly to India's top academic institutions. Compete locally. Think nationally. Round 1 preliminary examinations conducted simultaneously across 25 centers spanning North, South, East, West, and Central India in March 2026.</div>
+        <div className="font-manrope text-[#F0F0F0] text-[0.875rem] font-switzer">From IITs to IISc, from premier NITs to leading research institutes—The Integral Cup 2026 brings rigorous mathematical competition directly to India's top academic institutions. Compete locally. Think nationally. Round 1 preliminary examinations conducted simultaneously across 25 centers spanning North, South, East, West, and Central India in March 2026.</div>
 
         {/* ZONES */}
         <div className="space-y-12 md:space-y-20">
           {EXAM_CENTRES.map((zone) => (
-            <div key={zone.zone} className="flex flex-col md:flex-row items-start gap-10">
+            <div key={zone.zone} className="flex flex-col md:flex-row items-start gap-10 font-switzer">
               {/* LEFT — BIG RED RECTANGLE */}
               <div className="shrink-0 flex items-start pt-1">
   <Image
@@ -92,7 +92,7 @@ export default function ExamCentres() {
         </div>
 
         {/* CENTRE SELECTION BOX */}
-        <div className="bg-[#1D1D21] p-8 grid grid-cols-[24px_1fr] gap-6">
+        <div className="bg-[#1D1D21] p-8 grid grid-cols-[24px_1fr] gap-6 font-switzer">
           <Image src="/notification-icon.svg" alt="" width={24} height={24} />
 
           <div>

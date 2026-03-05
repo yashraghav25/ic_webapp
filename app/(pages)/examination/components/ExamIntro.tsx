@@ -27,6 +27,7 @@ function ExamIntro() {
                     text-[14px] font-semibold uppercase
                     tracking-[0.04em]
                     pointer-events-none
+                    font-switzer
                 "
               >
                 Registration Open
@@ -56,7 +57,7 @@ function ExamIntro() {
 
         {/* RIGHT — DESCRIPTION */}
         <div className="col-span-1 md:col-span-4 flex flex-col justify-end h-full">
-          <p className="text-[#C4C4C4] text-[14px] leading-relaxed mb-6">
+          <p className="text-[#C4C4C4] text-[14px] leading-relaxed mb-6 font-switzer">
             India's premier undergraduate mathematics championship where brilliance meets rigor. Across two seasons and eight specialized tracks, 10,000+ students compete through multi-stage elimination - offline preliminaries, online olympiads, and grand finales - for mathematical supremacy and elite career pathways in quantitative fields, research, and technology.
           </p>
 

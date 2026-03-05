@@ -16,7 +16,7 @@ function ExamHero() {
         <h1 className="landing-heading leading-[2.5rem] tracking-[-0.04rem] mb-10 text-[2rem] md:text-[8.75rem] md:leading-none">EXAMINATION</h1>
 
         <div className="flex flex-col md:flex-row md:items-center gap-8">
-          <p className="text-[#C4C4C4] text-[14px] max-w-[520px]">
+          <p className="text-[#C4C4C4] text-[14px] max-w-[520px] font-switzer">
             Everything you need to know about the competition including
             timeline, structure, syllabus, etc.
           </p>

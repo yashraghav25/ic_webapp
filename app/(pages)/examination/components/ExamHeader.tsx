@@ -41,6 +41,7 @@ export default function ExamHeader({ season, setSeason }: ExamHeaderProps) {
           bg-[#1D1D21]
           w-auto md:w-fit
           min-w-full md:min-w-0
+          font-switzer
         "
       >
         {/* SEASON SELECT */}

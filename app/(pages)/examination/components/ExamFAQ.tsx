@@ -9,7 +9,7 @@ export default function ExamFAQ() {
 
   return (
     <section className="bg-[#0F0F0F] px-6 md:px-16 py-16 md:py-32">
-      <div className="max-w-[1200px] mx-auto">
+      <div className="max-w-[1200px] mx-auto font-switzer">
         {/* TITLE */}
         <h2 className="text-[#F33F3F] landing-subheading mb-12">FAQ</h2>
 

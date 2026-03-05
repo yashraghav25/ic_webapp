@@ -19,7 +19,7 @@ export default function ExamTimeline({ season }: Props) {
             <span className="text-[#F33F3F]">Rounds </span>
             {data.title}
           </h2>
-          <p className="text-[#C4C4C4] text-[0.875rem] max-w-[360px]">
+          <p className="text-[#C4C4C4] text-[0.875rem] max-w-[360px] font-switzer">
             {data.description}
           </p>
         </div>
@@ -41,7 +41,7 @@ export default function ExamTimeline({ season }: Props) {
             <div className="pt-12 md:pt-32">
               {data.rounds.map((round, index) => {
                 return (
-                  <div key={round.id} className="relative flex pb-16 md:pb-24 last:pb-0">
+                  <div key={round.id} className="relative flex pb-16 md:pb-24 last:pb-0 font-switzer">
                     {/* LEFT — ROUND LABEL */}
                     <div className="w-[36px] md:w-[72px] flex justify-end pr-1 md:pr-2 pt-[29px]">
                       <span className="text-[#F33F3F] uppercase text-[0.875rem] font-semibold">
