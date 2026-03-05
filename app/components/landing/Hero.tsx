@@ -22,7 +22,7 @@ function Hero() {
       <div className="flex flex-col gap-4">
         <h1 className="landing-heading text-white outline-text text-center">Integral Cup</h1>
         <div className="flex items-center gap-2 justify-center w-full">
-             <span className="text-white text-xs md:text-sm tracking-widest font-medium">POWERED BY</span>
+             <span className="text-white text-xs md:text-sm tracking-widest font-medium font-switzer">POWERED BY</span>
              <div className="relative h-6 w-24 md:h-8 md:w-32">
                  <Image 
                    src="/optiver-logo.png" 

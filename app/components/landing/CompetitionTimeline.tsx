@@ -96,7 +96,7 @@ export default function CompetitionTimeline() {
                         <div className={`w-4 h-4 rounded-full ${active === i ? "bg-[#F33F3F]" : "bg-[#7D7D7D]"}`} />
                         {i !== steps.length - 1 && <div className="w-0.5 flex-1 bg-[#333] my-1" />}
                     </div>
-                    <div className="pb-8">
+                    <div className="pb-8 font-switzer">
                          <p className={`text-sm uppercase font-semibold mb-1 ${active === i ? "text-[#DEDEDE]" : "text-[#7D7D7D]"}`}
                          onClick={() => setActive(i)}>
                             {step.label}
@@ -179,7 +179,7 @@ export default function CompetitionTimeline() {
                     stiffness: 300,
                     damping: 25,
                   }}
-                  className="mt-4 text-sm tracking-wide text-[#DEDEDE] uppercase"
+                  className="mt-4 text-sm tracking-wide text-[#DEDEDE] uppercase font-switzer"
                 >
                   {step.label}
                 </motion.p>
@@ -194,10 +194,10 @@ export default function CompetitionTimeline() {
                       transition={{ duration: 0.25 }}
                       className="absolute bottom-[130px] bg-[#1D1D21] px-6 py-4 w-[280px] z-40"
                     >
-                      <p className="text-[#F33F3F] text-xs uppercase mb-1">
+                      <p className="text-[#F33F3F] text-xs uppercase mb-1 font-switzer">
                         {step.title}
                       </p>
-                      <p className="text-sm text-[#C4C4C4]">
+                      <p className="text-sm text-[#C4C4C4] font-switzer">
                         {step.description}
                       </p>
                     </motion.div>

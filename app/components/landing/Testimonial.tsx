@@ -91,9 +91,9 @@ export default function TestimonialsSection() {
                 height={44}
                 className="rounded-full object-cover"
               />
-              <div className="whitespace-nowrap">
-                <p className="text-sm font-semibold text-[#DEDEDE]">{t.name}</p>
-                <p className="text-xs text-[#9A9A9A]">{t.role}</p>
+              <div className="whitespace-nowrap font-switzer">
+                <p className="text-sm font-semibold font-switzer text-[#DEDEDE]">{t.name}</p>
+                <p className="text-xs text-[#9A9A9A] font-switzer">{t.role}</p>
               </div>
             </div>
           ))}
@@ -105,7 +105,7 @@ export default function TestimonialsSection() {
         {/* Left ghost */}
         {prev && (
           <div className="absolute left-[-100px] md:left-[-200px] w-[300px] md:w-[420px] h-[160px] overflow-hidden border border-[#2A2A2A] opacity-30 hidden xl:block">
-            <p className="p-6 text-sm text-[#B0B0B0] line-clamp-3">
+            <p className="p-6 text-sm text-[#B0B0B0] line-clamp-3 font-switzer">
               {prev.text}
             </p>
           </div>
@@ -114,7 +114,7 @@ export default function TestimonialsSection() {
         {/* Right ghost */}
         {next && (
           <div className="absolute right-[-100px] md:right-[-200px] w-[300px] md:w-[420px] h-[160px] overflow-hidden border border-[#2A2A2A] opacity-30 hidden xl:block">
-            <p className="p-6 text-sm text-[#B0B0B0] line-clamp-3">
+            <p className="p-6 text-sm text-[#B0B0B0] line-clamp-3 font-switzer">
               {next.text}
             </p>
           </div>
@@ -128,7 +128,7 @@ export default function TestimonialsSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="relative z-10 w-full max-w-4xl bg-[#1D1D21] px-6 md:px-16 py-10 rounded-2xl border border-[#333] min-h-[220px] flex flex-col justify-center"
+            className="relative z-10 w-full max-w-4xl bg-[#1D1D21] px-6 md:px-16 py-10  border border-[#333] min-h-[220px] flex flex-col justify-center"
           >
             <Image
               src="/quote.svg"
@@ -137,7 +137,7 @@ export default function TestimonialsSection() {
               height={36}
               className="mb-6"
             />
-            <p className="text-base md:text-xl leading-relaxed text-[#E5E5E5]">
+            <p className="text-base md:text-xl leading-relaxed text-[#E5E5E5] font-switzer">
               {active.text}
             </p>
           </motion.div>

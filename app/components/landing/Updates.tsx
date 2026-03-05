@@ -13,13 +13,13 @@ function Updates() {
       <div className="updates-grid-container w-full grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
         {/* Videos (Left Column) */}
         <div className="col-span-1">
-          <div className="updates-category-label">
+          <div className="updates-category-label font-switzer">
             <span>Videos</span>
             <div className="updates-category-underline" />
           </div>
           {videos.map((update) => (
             <div className="updates-card" key={update.id}>
-              <div className="updates-meta-row">
+              <div className="updates-meta-row font-switzer">
                 <span className="updates-dot" />
                 <span className="updates-date">{update.date}</span>
               </div>
@@ -43,11 +43,11 @@ function Updates() {
         </div>
         {/* Blogs (Right Columns, up to 4 cards in 2x2 grid) */}
         <div className="col-span-2">
-          <div className="updates-category-label updates-category-label--blogs">
+          <div className="updates-category-label updates-category-label--blogs font-switzer">
             <span>Blogs</span>
             <div className="updates-category-underline" />
           </div>
-          <div className="updates-blog-grid grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="updates-blog-grid grid grid-cols-1 lg:grid-cols-2 gap-6 font-switzer">
             {blogs.slice(0, 4).map((update) => (
               <div className="updates-card" key={update.id}>
                 <div className="updates-meta-row">
