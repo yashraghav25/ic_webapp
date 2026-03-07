@@ -9,7 +9,7 @@ import twitterIcon from "@/public/twitter.svg";
 import instagramIcon from "@/public/instagram.svg";
 import arrowUpIcon from "@/public/arrow-up.svg";
 import dividerIcon from "@/public/footer-divider.png";
-import { Linkedin } from "lucide-react";
+import { Linkedin, Mail } from "lucide-react";
 import { FaDiscord } from "react-icons/fa";
 import { useState } from "react";
 import MarkdownModal from "../ui/MarkdownModal";
@@ -66,6 +66,15 @@ export default function Footer() {
             </a>
             <a href="https://discord.gg/Vnvm4QAsHD" aria-label="Discord" target="_blank">
               <FaDiscord className="w-6 h-6 text-red-500" />
+            </a>
+          </div>
+
+          {/* PARTNER CTA */}
+          <div className="ic-footer-partner">
+            <p className="ic-footer-partner-text">Want to partner with us? Reach out at</p>
+            <a href="mailto:partnerships@stemvibe.org" className="ic-footer-partner-link" aria-label="Partner with us">
+              <Mail className="ic-footer-partner-icon" aria-hidden="true" />
+              <span>partnerships@stemvibe.org</span>
             </a>
           </div>
         </section>
