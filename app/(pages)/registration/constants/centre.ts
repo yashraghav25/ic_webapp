@@ -44,6 +44,7 @@ export const CENTRES: ExamCentreZone[] = [
       "IIT Tirupati – Andhra Pradesh",
       "IISc Bangalore – Karnataka ★",
       "ISI Bangalore – Karnataka ★",
+      "IIIT Bangalore - Karnataka"
     ],
   },
   {
