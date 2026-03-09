@@ -1,12 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const EXAM_SECTIONS = [
   { label: "About", href: "#about" },
   { label: "Structure", href: "#structure" },
   { label: "Centres", href: "#centres" },
-  // { label: "Prizes", href: "#prizes" },
   { label: "FAQs", href: "#faqs" },
 ];
 
@@ -18,101 +17,135 @@ type ExamHeaderProps = {
 };
 
 export default function ExamHeader({ season, setSeason }: ExamHeaderProps) {
-  const [open, setOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("About");
+  const [indicatorWidth, setIndicatorWidth] = useState<number | string>(0);
+  const navItemsRef = useRef<(HTMLLIElement | null)[]>([]);
+
+  useEffect(() => {
+    const scroller = document.getElementById("site-scroll") || window;
+    
+    const onScroll = () => {
+      // Offset up slightly past vertical center
+      const triggerY = window.innerHeight * 0.4;
+      let newActive = EXAM_SECTIONS[0].label;
+      
+      for (const section of EXAM_SECTIONS) {
+        const id = section.href.replace("#", "");
+        const el = document.getElementById(id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= triggerY) {
+            newActive = section.label;
+          }
+        }
+      }
+      setActiveSection(newActive);
+    };
+
+    scroller.addEventListener("scroll", onScroll, { passive: true });
+    // Run once on mount
+    setTimeout(onScroll, 100);
+
+    return () => scroller.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const updateIndicator = () => {
+      const activeIndex = EXAM_SECTIONS.findIndex(s => s.label === activeSection);
+      if (activeIndex !== -1 && navItemsRef.current[activeIndex]) {
+        const el = navItemsRef.current[activeIndex];
+        if (el) {
+          // If it's the very last tab, we want the bar to extend to the very end of the navbar
+          // Otherwise, it just extends exactly up to the right edge of the text item.
+          if (activeIndex === EXAM_SECTIONS.length - 1) {
+            setIndicatorWidth("100%");
+          } else {
+            // Progress bar starts and anchors at the left edge (0) 
+            // and its total length is the left offset of the active element + its own width
+            setIndicatorWidth(`${el.offsetLeft + el.offsetWidth}px`);
+          }
+        }
+      }
+    };
+
+    updateIndicator();
+    // Handle resizes incase widths shift dynamically
+    window.addEventListener("resize", updateIndicator);
+    return () => window.removeEventListener("resize", updateIndicator);
+  }, [activeSection]);
 
   return (
     <nav
       className="
-        sticky top-0 z-40
-        h-[48px]
+        sticky top-6 md:top-8 z-50
         flex justify-center
         pointer-events-none
         overflow-x-auto
         no-scrollbar
+        px-4
       "
     >
       {/* CENTERED BAR */}
       <div
         className="
           pointer-events-auto
-          h-[48px]
-          border border-[#111]
-          flex items-center
-          bg-[#1D1D21]
+          flex items-stretch
+          bg-[#151618]
           w-auto md:w-fit
           min-w-full md:min-w-0
           font-switzer
+          shadow-lg
         "
       >
-        {/* SEASON SELECT */}
-        <div className="relative shrink-0 sticky left-0 z-10 border-r border-[#111]">
-          <button
-            onClick={() => setOpen((v) => !v)}
+        {/* SEASON LABEL (STATIC) */}
+        <div className="shrink-0 sticky left-0 z-10">
+          <div
             className="
-              h-[48px]
+              h-full
               bg-[#E5E5E5]
               px-6
+              py-3
               text-[#151618]
               text-[14px]
               font-semibold
               uppercase
               flex
               items-center
-              gap-2
               whitespace-nowrap
             "
           >
-            {season === "season1" ? "Season 1" : "Season 2"}
-            <span
-              className={`text-[10px] transition-transform ${
-                open ? "rotate-180" : ""
-              }`}
-            >
-              {/* ▼ */}
-            </span>
-          </button>
-
-          {open && (
-            <div className="absolute top-full left-0 bg-[#1D1D21] border border-[#2A2A2A] w-full min-w-[140px]">
-              <button
-                onClick={() => {
-                  setSeason("season1");
-                  setOpen(false);
-                }}
-                className="block w-full px-4 py-2 text-left text-[#DEDEDE] text-[14px] hover:bg-[#25252A]"
-              >
-                Season 1
-              </button>
-              <button
-                onClick={() => {
-                  setSeason("season2");
-                  setOpen(false);
-                }}
-                className="block w-full px-4 py-2 text-left text-[#DEDEDE] text-[14px] hover:bg-[#25252A]"
-              >
-                Season 2
-              </button>
-            </div>
-          )}
+            SEASON 1
+          </div>
         </div>
 
         {/* SECTION NAV */}
         <ul
           className="
-            h-[48px]
-            bg-[#1D1D21]
+            relative
             px-8
+            py-3
             flex
             items-center
             gap-8
-            overflow-x-auto
           "
         >
-          {EXAM_SECTIONS.map((item) => (
-            <li key={item.label} className="shrink-0">
+          {/* Animated Progress Line anchored to left edge (left: 0) */}
+          <div
+            className="absolute top-0 left-0 h-[2px] bg-white transition-all duration-300 ease-[cubic-bezier(0.25,1,0.5,1)]"
+            style={{ width: indicatorWidth }}
+          />
+
+          {EXAM_SECTIONS.map((item, i) => (
+            <li 
+              key={item.label} 
+              className="shrink-0 flex items-center"
+              ref={(el) => {
+                 navItemsRef.current[i] = el;
+              }}
+            >
               <a
                 href={item.href}
-                className="text-[#DEDEDE] text-[14px] font-semibold uppercase hover:opacity-80 whitespace-nowrap"
+                className="text-[#DEDEDE] text-[13px] font-medium uppercase hover:text-white transition-colors whitespace-nowrap block tracking-wide"
               >
                 {item.label}
               </a>
