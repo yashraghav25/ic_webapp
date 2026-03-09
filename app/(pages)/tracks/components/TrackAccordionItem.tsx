@@ -19,15 +19,13 @@ export default function TrackAccordionItem({
       <button
         onClick={onToggle}
         className="w-full flex justify-between items-center text-left"
+        style={{
+          backgroundImage: `url(${track.bgImage})`,
+          backgroundSize: "cover",
+          backgroundPosition: "right",
+        }}
       >
-        <div
-          className="flex-1 px-8 py-6"
-          style={{
-            backgroundImage: `url(${track.bgImage})`,
-            backgroundSize: "cover",
-            backgroundPosition: "right",
-          }}
-        >
+        <div className="flex-1 px-8 py-6">
           <div className="text-[#C4C4C4] text-[0.875rem] uppercase mb-1">
             {track.trackNumber}
           </div>
