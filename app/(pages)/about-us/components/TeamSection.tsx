@@ -20,7 +20,7 @@ export default function TeamSection() {
     const handleScroll = () => {
       frameId = requestAnimationFrame(() => {
         const windowHeight = window.innerHeight;
-        const triggerPoint = windowHeight * 0.75;
+        const triggerPoint = windowHeight * 0.95;
         
         let newTitle = "Team"; // default
         // Loop backwards to find the last (bottom-most) active section that passed the line
@@ -53,8 +53,9 @@ export default function TeamSection() {
     <section className="bg-black text-white relative w-full">
       {/* STICKY BACKGROUND TEXT */}
       <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center z-0 pointer-events-none px-4">
-        <h2 className="text-center landing-heading uppercase font-parabolica select-none">
-          Meet the <span className="text-[#FF3B30] transition-colors duration-500">{activeTitle}</span>
+        <h2 className="text-center landing-heading uppercase font-parabolica select-none leading-[0.9]">
+          Meet the <br /> 
+          <span className="text-[#FF3B30] transition-colors duration-500">{activeTitle}</span>
         </h2>
       </div>
 
