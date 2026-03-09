@@ -59,7 +59,7 @@ function ExamStructure() {
 
   const renderTextLine = (text: string, startIndex: number) => {
     return (
-      <div className="exam-display-heading flex justify-center xl:justify-end gap-[1px] md:gap-[2px]">
+      <div className="exam-display-heading flex justify-center xl:justify-end gap-px md:gap-[2px]">
         {text.split("").map((char, i) => {
           const globalIdx = startIndex + i;
           const isHighlighted = globalIdx < highlightCount;

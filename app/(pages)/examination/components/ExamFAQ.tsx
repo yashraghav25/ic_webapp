@@ -68,7 +68,7 @@ export default function ExamFAQ() {
                 </div>
 
                 {/* DIVIDER (center-out animation) */}
-                <div className={`relative h-[1px] bg-[#2A2A2A] overflow-hidden ${isOpen ? 'mt-0' : 'mt-4'}`}>
+                <div className={`relative h-px bg-[#2A2A2A] overflow-hidden ${isOpen ? 'mt-0' : 'mt-4'}`}>
                   <span
                     className="
                       absolute left-1/2 top-0 h-full w-0

@@ -126,7 +126,7 @@ export default function ExamTimeline({ season }: Props) {
                    Marker center is at: 128px (top pos) + 34px (pt) + 6px (half icon) = 168px.
                    So a top-0 container with h-[168px] makes the line drop and terminate correctly.
                */}
-               <div ref={lineRef} className="absolute left-[36px] md:left-[80px] top-[40px] bottom-[40px] md:top-0 md:bottom-auto md:h-[100vh] w-[24px] flex justify-center pointer-events-none max-md:!h-auto">
+               <div ref={lineRef} className="absolute left-[36px] md:left-[80px] top-[40px] bottom-[40px] md:top-0 md:bottom-auto md:h-screen w-[24px] flex justify-center pointer-events-none max-md:h-auto!">
                  <div className="w-[2px] h-full bg-[#F33F3F]" />
                </div>
 
@@ -136,7 +136,7 @@ export default function ExamTimeline({ season }: Props) {
                    <div 
                      key={round.id}
                      id={`timeline-round-${season}-${i}`}
-                     className="relative md:absolute md:inset-x-0 md:top-[128px] w-full md:transition-opacity md:duration-75 max-md:!opacity-100 max-md:!transform-none max-md:!pointer-events-auto"
+                     className="relative md:absolute md:inset-x-0 md:top-[128px] w-full md:transition-opacity md:duration-75 max-md:opacity-100! max-md:transform-none! max-md:pointer-events-auto!"
                      // Starting hidden except first item (handles pre-hydration correctly on desktop)
                      style={{ opacity: i === 0 ? 1 : 0, transform: `translateY(${i === 0 ? 0 : 100}vh)` }}
                    >
