@@ -17,7 +17,7 @@ export default function Step4Track() {
   };
 
   return (
-    <section className="max-w-3xl space-y-8 animate-in fade-in slide-in-from-right-4 duration-500">
+    <section className="w-full max-w-3xl space-y-8 animate-in fade-in slide-in-from-right-4 duration-500">
       <h2 className="text-xl font-bold mb-6">TRACK SELECTION</h2>
 
       {/* INFO MESSAGE */}

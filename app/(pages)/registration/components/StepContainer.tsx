@@ -138,8 +138,8 @@ export default function StepContainer({
   return (
     <>
       <Toaster position="top-center" />
-      <div className="min-h-screen flex bg-[#f5f5f5]">
-        <aside className="w-80 p-12 border-r border-gray-200 hidden md:block">
+      <div className="min-h-screen flex bg-[#f5f5f5] overflow-x-hidden">
+        <aside className="w-80 p-12 border-r border-gray-200 hidden md:block shrink-0">
           <div className="mb-12">
             <h2 className="text-3xl font-black uppercase tracking-tighter">
               REGISTER FOR
@@ -151,15 +151,15 @@ export default function StepContainer({
           <Stepper />
         </aside>
 
-        <main className="flex-1 p-8 md:p-12 flex flex-col">
+        <main className="flex-1 p-4 sm:p-8 md:p-12 flex flex-col min-w-0">
           <div className="max-w-3xl w-full mx-auto flex-1 flex flex-col">
             <div className="flex-1">{children}</div>
 
-            <div className="flex justify-end gap-4 mt-12 pt-8 border-t border-gray-200">
+            <div className="flex flex-wrap justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
               {currentStep > 1 && (
                 <button
                   onClick={handlePrevious}
-                  className="px-8 py-3 border border-black text-xs font-bold uppercase tracking-widest hover:bg-gray-100 transition-colors"
+                  className="px-4 sm:px-8 py-3 border border-black text-xs font-bold uppercase tracking-widest hover:bg-gray-100 transition-colors"
                   disabled={submitting}
                 >
                   Previous Step
@@ -171,7 +171,7 @@ export default function StepContainer({
                 <button
                   onClick={handleNext}
                   disabled={submitting || !isCurrentStepValid}
-                  className={`px-8 py-3 text-xs font-bold uppercase tracking-widest transition-colors flex items-center gap-2 ${
+                  className={`px-4 sm:px-8 py-3 text-xs font-bold uppercase tracking-widest transition-colors flex items-center gap-2 ${
                     submitting || !isCurrentStepValid
                       ? "bg-gray-400 text-gray-600 cursor-not-allowed"
                       : "bg-black text-white hover:bg-gray-800"

@@ -89,7 +89,7 @@ export default function Step6Extra() {
   const { formData, updateFormData } = useRegistration();
 
   return (
-    <section className="max-w-4xl space-y-10 animate-in fade-in slide-in-from-right-4 duration-500">
+    <section className="w-full max-w-4xl space-y-10 animate-in fade-in slide-in-from-right-4 duration-500">
 
       {/* Mathematical Background */}
       <div className="space-y-6">

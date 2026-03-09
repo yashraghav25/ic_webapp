@@ -14,7 +14,7 @@ export default function Step7Consent() {
   const { formData, updateConsent } = useRegistration();
 
   return (
-    <section className="max-w-4xl space-y-10 animate-in fade-in slide-in-from-right-4 duration-500">
+    <section className="w-full max-w-4xl space-y-10 animate-in fade-in slide-in-from-right-4 duration-500">
       {/* Consent checkboxes */}
       <div className="space-y-6">
         {CONSENT_ITEMS.map((text, idx) => (
