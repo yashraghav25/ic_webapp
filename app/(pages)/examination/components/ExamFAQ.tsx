@@ -38,19 +38,6 @@ export default function ExamFAQ() {
                   />
                 </button>
 
-                {/* DIVIDER (center-out animation) */}
-                <div className="relative h-[1px] bg-[#2A2A2A] mt-4 overflow-hidden">
-                  <span
-                    className="
-                      absolute left-1/2 top-0 h-full w-0
-                      bg-[#DEDEDE]
-                      transition-all duration-300 ease-out
-                      group-hover:left-0
-                      group-hover:w-full
-                    "
-                  />
-                </div>
-
                 {/* ANSWER */}
                 <div
                   className={`
@@ -58,7 +45,7 @@ export default function ExamFAQ() {
                     ${isOpen ? "max-h-[200px] mt-4" : "max-h-0"}
                   `}
                 >
-                  <p className="text-[#C4C4C4] text-[0.875rem] max-w-[720px]">
+                  <p className="text-[#C4C4C4] text-[0.875rem] max-w-[720px] pb-4">
                     {item.answer.split(/(\[[^\]]+\]\(https?:\/\/[^\)]+\))/g).map((part, i) => {
                       const match = part.match(/^\[([^\]]+)\]\((https?:\/\/[^\)]+)\)$/);
                       if (match) {
@@ -78,6 +65,19 @@ export default function ExamFAQ() {
                       return part;
                     })}
                   </p>
+                </div>
+
+                {/* DIVIDER (center-out animation) */}
+                <div className={`relative h-[1px] bg-[#2A2A2A] overflow-hidden ${isOpen ? 'mt-0' : 'mt-4'}`}>
+                  <span
+                    className="
+                      absolute left-1/2 top-0 h-full w-0
+                      bg-[#DEDEDE]
+                      transition-all duration-300 ease-out
+                      group-hover:left-0
+                      group-hover:w-full
+                    "
+                  />
                 </div>
               </div>
             );
