@@ -533,13 +533,94 @@ body {
   }
   .landing-aboutus-text {
     @apply font-switzer
-      text-[#DEDEDE]
       text-[1.25rem] md:text-[2rem]
       font-semibold
       leading-tight md:leading-12
       tracking-[-0.04rem] md:tracking-[-0.08rem]
       uppercase
       text-center;
+    /* color is driven imperatively by JS scroll animation */
+  }
+
+  /* ── AboutUs scroll-animation layout ────────────────────────────────────── */
+
+  /*
+   * Tall wrapper that gives the scroller the scroll room it needs:
+   *   0 → 1×vh   Hero natural height
+   *   1 → 2×vh   Slide-up transition zone
+   *   2 → 4×vh   Sticky text-fill zone
+   */
+  .about-scroll-zone {
+    position: relative;
+    /*
+     * 5× the scroll container's visible height.
+     * Zones: 0–1×vh = Hero, 1–2×vh = slide-up, 2–4×vh = text fill.
+     * Sticky pin on the panel (height=1×vh) releases when the zone's bottom
+     * enters view: scrollTop = zoneHeight − panelHeight = 5×vh − 1×vh = 4×vh,
+     * which exactly matches textFillEnd in the JS — all words lit before release.
+     */
+    height: calc(5 * (100vh - 1.25vw - 60px));
+  }
+
+  @media (min-width: 768px) {
+    .about-scroll-zone {
+      height: calc(5 * (100vh - 1.25vw - 48px));
+    }
+  }
+
+  /*
+   * Hero stays completely stationary (pinned at top) while the AboutUs
+   * panel slides up over it. z-index 1 keeps it below the AboutUs layer.
+   */
+  .hero-sticky-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: calc(100vh - 1.25vw - 60px);
+    overflow: hidden;
+  }
+
+  @media (min-width: 768px) {
+    .hero-sticky-wrapper {
+      height: calc(100vh - 1.25vw - 48px);
+    }
+  }
+
+  /*
+   * The sticky panel that represents the AboutUs section.
+   * It sticks to the top of the scroll container viewport and fills it exactly.
+   * Its transform (set by JS) handles the initial off-screen & slide-up.
+   *
+   * height / max-height are expressed relative to the scroll container (100%)
+   * which equals the scroll container's clientHeight – matching the frame.
+   * overflow:hidden ensures nothing spills outside the white border frame.
+   */
+  .about-sticky-panel {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    /*
+     * The scroll container (#site-scroll) is:
+     *   top: 1.25vw, bottom: 60px (48px on md+)
+     * So its visible height = 100vh - 1.25vw - 60px
+     * We match this exactly so the panel fills the frame and nothing overflows.
+     */
+    height: calc(100vh - 1.25vw - 60px);
+    width: 100%;
+    overflow: hidden;
+    background-color: #0F0F0F;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem;
+    box-sizing: border-box;
+    will-change: transform;
+  }
+
+  @media (min-width: 768px) {
+    .about-sticky-panel {
+      height: calc(100vh - 1.25vw - 48px);
+    }
   }
   .landing-stats-number {
     @apply font-parabolica

@@ -64,6 +64,19 @@ export default function CompetitionTimeline() {
   };
   return (
     <section className="relative bg-[#151618] px-16 py-24">
+      {/* Full-height invisible hover columns (desktop only) — each column
+           spans the entire section height so hovering anywhere in a column
+           activates that node. z-0 keeps them below all content. */}
+      <div className="hidden md:grid absolute inset-0 grid-cols-4 z-0 pointer-events-none">
+        {steps.map((_, i) => (
+          <div
+            key={i}
+            className="h-full cursor-pointer pointer-events-auto"
+            onMouseEnter={() => setActive(i)}
+          />
+        ))}
+      </div>
+
       {/* Heading */}
       <h2 className="landing-subheading mb-24">
         COMPETITION {" "}
@@ -153,7 +166,6 @@ export default function CompetitionTimeline() {
               <div
                 key={step.id}
                 className="relative flex flex-col items-center cursor-pointer"
-                onMouseEnter={() => setActive(i)}
               >
                 {/* Node */}
                 <motion.div
