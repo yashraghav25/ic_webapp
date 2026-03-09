@@ -28,8 +28,9 @@ export default function OtherEvents() {
           <Image
             src={cursorLogo}
             alt="cursor logo"
-            width={48}
-            height={48}
+            width={143}
+            height={56}
+            className="w-[143px] h-14 object-contain"
           />
         </div>
       )}
