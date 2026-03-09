@@ -33,6 +33,7 @@ body {
   background-color: #000000;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 /* ========== SITE FRAME ========== */
@@ -45,6 +46,9 @@ body {
   background: #000000;
   z-index: 60;
   pointer-events: none;
+  /* White bottom border — the visible white line inside the black top frame */
+  border-bottom: 1px solid #ffffff;
+  box-sizing: border-box;
 }
 
 .site-frame-left {
@@ -89,9 +93,17 @@ body {
   overflow-x: hidden;
   background: #151618;
   z-index: 1;
+  /* White top border — always visible on all pages */
+  border-top: 1px solid #ffffff;
   /* Hide scrollbar across all browsers */
   scrollbar-width: none !important; /* Firefox */
   -ms-overflow-style: none !important; /* IE/Edge */
+}
+
+/* Content wrapper — white side borders run only alongside page content, not footer */
+.site-content-frame {
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #ffffff;
 }
 
 .site-scroll-container::-webkit-scrollbar {
@@ -137,6 +149,7 @@ body {
     font-family: "Switzer Variable", "switzer", sans-serif;
     padding-top: 50px;
     padding-bottom: 16px;
+    border-top: 1px solid #ffffff;
   }
   .ic-footer-main {
     display: flex;

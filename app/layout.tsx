@@ -31,7 +31,10 @@ export default function RootLayout({
 
         {/* Scrollable content area */}
         <div className="site-scroll-container" id="site-scroll">
-          {children}
+          {/* Content wrapper — white side borders stop here, footer is outside */}
+          <div className="site-content-frame">
+            {children}
+          </div>
           <Footer />
         </div>
 
