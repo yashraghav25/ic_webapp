@@ -22,15 +22,21 @@ export const SPONSOR_TIERS: SponsorTier[] = [
       },
     ],
   },
-  // {
-  //   title: "Platinum Sponsor",
-  //   sponsors: [
-  //     {
-  //       name: "Jane Street",
-  //       logo: "/sponsors/jane-street.png",
-  //       description: `Jane Street is a global proprietary trading firm with offices in New York, London, Hong Kong, Amsterdam, and Chicago. We trade a wide range of asset classes on more than 200 venues in 45 countries. Our mission is to be the best liquidity provider in the world, using cutting-edge technology, deep quantitative research, and a collaborative culture to solve complex problems.`,
-  //       website: "https://www.janestreet.com",
-  //     },
-  //   ],
-  // },
+  {
+    title: "Gold Sponsor",
+    sponsors: [
+      {
+        name: "Da Vinci",
+        logo: "/sponsors/da-vinci.png",
+        description: `Da Vinci is a proprietary trading house founded in 2015, specialised in solving market
+inefficiencies, identifying opportunities based on volatility arbitrage and delta1 strategies
+and providing liquidity to the markets. We are headquartered in the home of the world’s
+first stock market, Amsterdam, and we have offices in Miami, Mumbai and Hong Kong.
+Today, we trade on the most prominent exchanges across Asia, the US, and Digital
+Assets. Our vision is set on sustainable growth and collaboration across teams and
+offices.`,
+        website: "https://davincitrading.com/",
+      },
+    ],
+  },
 ];
