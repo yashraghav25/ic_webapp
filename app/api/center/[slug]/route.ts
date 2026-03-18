@@ -50,7 +50,11 @@ export async function GET(
     }
     
     // Create UI-friendly name out of the slug (iit-delhi -> IIT Delhi)
-    const formattedName = slug.split('-').map(word => word.toUpperCase() === 'IIT' || word.toUpperCase() === 'IIIT' ? word.toUpperCase() : word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+    const formattedName = slug.split('-').map(word => {
+      const upper = word.toUpperCase();
+      if (['IIT', 'IIIT', 'ISI', 'BITS'].includes(upper)) return upper;
+      return word.charAt(0).toUpperCase() + word.slice(1);
+    }).join(' ');
 
     return NextResponse.json({
       centre: {

@@ -65,17 +65,8 @@ export default function CentreDashboard() {
   const handleExport = () => {
     if (registrations.length === 0) return;
 
-    const exportData = registrations.map((reg: any) => ({
-      Name: reg.fullName || reg.Name || reg['Full Name'],
-      Email: reg.email || reg.Email,
-      Phone: reg.phone || reg.Phone,
-      Institute: reg.institute || reg.Institute,
-      Branch: reg.branch || reg.Branch,
-      "Year of Study": reg.yearOfStudy || reg['Year of Study'] || reg.year,
-      "Registration Time": reg.createdAt ? new Date(reg.createdAt).toLocaleString() : '',
-    }));
-
-    const worksheet = xlsx.utils.json_to_sheet(exportData);
+    // Export the raw data directly to preserve original excel fields
+    const worksheet = xlsx.utils.json_to_sheet(registrations);
     const workbook = xlsx.utils.book_new();
     xlsx.utils.book_append_sheet(workbook, worksheet, "Registrations");
     
@@ -150,6 +141,9 @@ export default function CentreDashboard() {
                   <th className="p-5 text-[#C4C4C4] font-semibold text-sm uppercase tracking-[0.0175rem]">Email</th>
                   <th className="p-5 text-[#C4C4C4] font-semibold text-sm uppercase tracking-[0.0175rem]">Phone</th>
                   <th className="p-5 text-[#C4C4C4] font-semibold text-sm uppercase tracking-[0.0175rem]">Institute</th>
+                  <th className="p-5 text-[#C4C4C4] font-semibold text-sm uppercase tracking-[0.0175rem]">Track 1</th>
+                  <th className="p-5 text-[#C4C4C4] font-semibold text-sm uppercase tracking-[0.0175rem]">Track 2</th>
+                  <th className="p-5 text-[#C4C4C4] font-semibold text-sm uppercase tracking-[0.0175rem]">Track 3</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#333]">
@@ -160,11 +154,14 @@ export default function CentreDashboard() {
                       <td className="p-5 text-[#A0A0A0] tracking-[0.0175rem]">{reg.email || reg.Email}</td>
                       <td className="p-5 text-[#A0A0A0] tracking-[0.0175rem]">{reg.phone || reg.Phone}</td>
                       <td className="p-5 text-[#A0A0A0] tracking-[0.0175rem]">{reg.institute || reg.Institute || reg.instituteName}</td>
+                      <td className="p-5 text-[#A0A0A0] tracking-[0.0175rem]">{reg.track1 || reg['Track 1'] || '-'}</td>
+                      <td className="p-5 text-[#A0A0A0] tracking-[0.0175rem]">{reg.track2 || reg['Track 2'] || '-'}</td>
+                      <td className="p-5 text-[#A0A0A0] tracking-[0.0175rem]">{reg.track3 || reg['Track 3'] || '-'}</td>
                     </tr>
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={4} className="p-10 text-center text-[#A0A0A0] text-lg tracking-[0.0175rem]">
+                    <td colSpan={7} className="p-10 text-center text-[#A0A0A0] text-lg tracking-[0.0175rem]">
                       No registrations found for this centre yet.
                     </td>
                   </tr>
