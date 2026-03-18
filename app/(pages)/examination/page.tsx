@@ -9,12 +9,14 @@ import ExamCentres from "./components/ExamCentres";
 import ExamEligibility from "./components/ExamEligibility";
 import ExamJury from "./components/ExamJury";
 import ExamFAQ from "./components/ExamFAQ";
+import ExamCTA from "./components/ExamCTA";
 export default function ExaminationPage() {
     const [season, setSeason] = useState<Season>("season1");
   return (
     <>
       <ExamHeader season={season} setSeason={setSeason} />
       <ExamHero />
+      <ExamCTA />
       <div id="about">
         <ExamIntro />
       </div>
