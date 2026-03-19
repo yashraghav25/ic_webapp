@@ -1,23 +1,9 @@
 import { NextResponse } from 'next/server';
-import * as xlsx from 'xlsx';
+import { PrismaClient } from '@prisma/client';
+import { getCentreNameFromSlug } from '@/lib/centre-mapping';
+import ExcelJS from 'exceljs';
 
-async function fetchExcelBuffer(url: string) {
-  try {
-    const res = await fetch(url, { cache: 'no-store' }); // Ensure fresh fetch or static
-    if (!res.ok) {
-      return null;
-    }
-    const arrayBuffer = await res.arrayBuffer();
-    const buffer = Buffer.from(arrayBuffer);
-    const workbook = xlsx.read(buffer, { type: 'buffer' });
-    const sheetName = workbook.SheetNames[0];
-    const data = xlsx.utils.sheet_to_json(workbook.Sheets[sheetName]);
-    return data;
-  } catch (err) {
-    console.error(`Error fetching ${url}:`, err);
-    return null;
-  }
-}
+const prisma = new PrismaClient();
 
 export async function GET(
   request: Request,
@@ -27,43 +13,108 @@ export async function GET(
     const resolvedParams = await params;
     const slug = resolvedParams.slug;
     
-    // Get the base URL of the deployment from the incoming request
-    const origin = new URL(request.url).origin;
+    const centreName = getCentreNameFromSlug(slug);
     
-    // Construct HTTP URLs for the files inside the public directory
-    const baseUrl = `${origin}/center-coords/${slug}.xlsx`;
-    const extraUrl = `${origin}/center-coords/${slug}-extra.xlsx`;
-    
-    let allRegistrations: any[] = [];
-    
-    // Fetch base file over HTTP
-    const baseData = await fetchExcelBuffer(baseUrl);
-    if (!baseData) {
-      return NextResponse.json({ error: 'Invalid centre link (File not found)' }, { status: 404 });
+    if (!centreName) {
+      return NextResponse.json({ error: 'Invalid centre link' }, { status: 404 });
     }
-    allRegistrations = [...baseData];
-    
-    // Fetch extra file over HTTP if it exists
-    const extraData = await fetchExcelBuffer(extraUrl);
-    if (extraData && Array.isArray(extraData)) {
-      allRegistrations = [...allRegistrations, ...extraData];
+
+    const { searchParams } = new URL(request.url);
+    const isExport = searchParams.get('export') === 'true';
+
+    if (isExport) {
+      // Fetch all registrations for this centre
+      const registrations = await prisma.registration.findMany({
+        where: {
+          centre1: centreName,
+        },
+        orderBy: {
+          createdAt: 'asc',
+        },
+      });
+
+      // Create workbook and worksheet
+      const workbook = new ExcelJS.Workbook();
+      const worksheet = workbook.addWorksheet('Registrations');
+
+      // Define columns
+      worksheet.columns = [
+        { header: 'Full Name', key: 'fullName', width: 30 },
+        { header: 'Email', key: 'email', width: 30 },
+        { header: 'Phone', key: 'phone', width: 20 },
+        { header: 'Institute', key: 'institute', width: 40 },
+        { header: 'Track 1', key: 'track1', width: 20 },
+        { header: 'Track 2', key: 'track2', width: 20 },
+        { header: 'Track 3', key: 'track3', width: 20 },
+      ];
+
+      // Add rows
+      registrations.forEach((reg) => {
+        worksheet.addRow({
+          fullName: reg.fullName,
+          email: reg.email,
+          phone: reg.phone,
+          institute: reg.institute,
+          track1: reg.track1,
+          track2: reg.track2,
+          track3: reg.track3,
+        });
+      });
+
+      // Style the header
+      worksheet.getRow(1).font = { bold: true };
+
+      // Generate buffer
+      const buffer = await workbook.xlsx.writeBuffer();
+
+      // Return as downloadable file
+      const filename = `${slug}-registrations.xlsx`;
+      return new NextResponse(buffer, {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+          'Content-Disposition': `attachment; filename="${filename}"`,
+        },
+      });
     }
-    
-    // Create UI-friendly name out of the slug (iit-delhi -> IIT Delhi)
-    const formattedName = slug.split('-').map(word => {
-      const upper = word.toUpperCase();
-      if (['IIT', 'IIIT', 'ISI', 'BITS'].includes(upper)) return upper;
-      return word.charAt(0).toUpperCase() + word.slice(1);
-    }).join(' ');
+
+    // Normal data fetching for Dashboard
+    const page = parseInt(searchParams.get('page') || '1');
+    const limit = parseInt(searchParams.get('limit') || '100');
+    const skip = (page - 1) * limit;
+
+    const [registrations, totalCount] = await Promise.all([
+      prisma.registration.findMany({
+        where: {
+          centre1: centreName,
+        },
+        orderBy: {
+          createdAt: 'asc',
+        },
+        skip,
+        take: limit,
+      }),
+      prisma.registration.count({
+        where: {
+          centre1: centreName,
+        },
+      }),
+    ]);
 
     return NextResponse.json({
       centre: {
-        instituteName: formattedName,
+        instituteName: centreName.replace(/ ★$/, ''), // Remove star for display if present
         slug,
         coordinatorName: '',
         coordinatorEmail: ''
       },
-      registrations: allRegistrations
+      registrations,
+      pagination: {
+        total: totalCount,
+        page,
+        limit,
+        totalPages: Math.ceil(totalCount / limit),
+      }
     });
   } catch (error) {
     console.error('Error in center API route:', error);

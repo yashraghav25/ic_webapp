@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
-import * as xlsx from "xlsx";
-import { Loader2, Download } from "lucide-react";
+import { useEffect, useState, useCallback } from "react";
+import { useParams } from "next/navigation";
+import { Loader2, Download, ChevronLeft, ChevronRight } from "lucide-react";
 
 interface CentreData {
   instituteName: string;
@@ -21,59 +20,71 @@ interface Registration {
   institute: string;
   branch: string;
   yearOfStudy: string;
+  track1: string;
+  track2: string;
+  track3: string;
+}
+
+interface PaginationData {
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
 }
 
 export default function CentreDashboard() {
   const params = useParams();
   const [centre, setCentre] = useState<CentreData | null>(null);
   const [registrations, setRegistrations] = useState<Registration[]>([]);
+  const [pagination, setPagination] = useState<PaginationData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
 
   const slug = params?.slug as string;
 
-  useEffect(() => {
-    if (!slug) return;
-
-    async function fetchDashboardData() {
-      try {
-        const res = await fetch(`/api/center/${slug}`);
-        if (!res.ok) {
-          if (res.status === 404) {
-            setError("Invalid centre link");
-          } else {
-            setError("Failed to fetch dashboard data");
-          }
-          setLoading(false);
-          return;
+  const fetchDashboardData = useCallback(async (page: number) => {
+    setLoading(true);
+    try {
+      const res = await fetch(`/api/center/${slug}?page=${page}&limit=100`);
+      if (!res.ok) {
+        if (res.status === 404) {
+          setError("Invalid centre link");
+        } else {
+          setError("Failed to fetch dashboard data");
         }
-
-        const data = await res.json();
-        setCentre(data.centre);
-        setRegistrations(data.registrations);
         setLoading(false);
-      } catch (err) {
-        console.error(err);
-        setError("An error occurred while fetching data.");
-        setLoading(false);
+        return;
       }
-    }
 
-    fetchDashboardData();
+      const data = await res.json();
+      setCentre(data.centre);
+      setRegistrations(data.registrations);
+      setPagination(data.pagination);
+      setLoading(false);
+    } catch (err) {
+      console.error(err);
+      setError("An error occurred while fetching data.");
+      setLoading(false);
+    }
   }, [slug]);
 
-  const handleExport = () => {
-    if (registrations.length === 0) return;
+  useEffect(() => {
+    if (!slug) return;
+    fetchDashboardData(currentPage);
+  }, [slug, currentPage, fetchDashboardData]);
 
-    // Export the raw data directly to preserve original excel fields
-    const worksheet = xlsx.utils.json_to_sheet(registrations);
-    const workbook = xlsx.utils.book_new();
-    xlsx.utils.book_append_sheet(workbook, worksheet, "Registrations");
-    
-    xlsx.writeFile(workbook, `${centre?.instituteName}_Registrations.xlsx`);
+  const handleExport = () => {
+    window.location.href = `/api/center/${slug}?export=true`;
   };
 
-  if (loading) {
+  const handlePageChange = (newPage: number) => {
+    if (pagination && newPage >= 1 && newPage <= pagination.totalPages) {
+      setCurrentPage(newPage);
+    }
+  };
+
+  if (loading && registrations.length === 0) {
     return (
       <div className="w-full min-h-screen bg-[#0F0F0F] flex items-center justify-center">
         <Loader2 className="animate-spin text-[#F33F3F] w-12 h-12" />
@@ -108,7 +119,7 @@ export default function CentreDashboard() {
              {/* Stats Card */}
             <div className="bg-[#1D1D21] border border-[#333] p-8 flex flex-col items-center w-full justify-center">
               <span className="font-parabolica text-[#DEDEDE] text-5xl md:text-7xl font-normal leading-none tracking-[-0.06rem]">
-                {registrations.length}
+                {pagination?.total || 0}
               </span>
               <span className="font-switzer text-[#F33F3F] text-sm font-semibold uppercase mt-4 tracking-wider">
                 Total Registrations
@@ -125,7 +136,7 @@ export default function CentreDashboard() {
             </h3>
             <button 
               onClick={handleExport}
-              disabled={registrations.length === 0}
+              disabled={pagination?.total === 0}
               className="px-8 py-3 bg-[#F33F3F] text-white font-switzer font-semibold uppercase text-sm flex items-center gap-2 hover:bg-[#D32F2F] transition-colors disabled:opacity-50 disabled:cursor-not-allowed border-none cursor-pointer tracking-wider"
             >
               <Download className="w-4 h-4" />
@@ -147,16 +158,22 @@ export default function CentreDashboard() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#333]">
-                {registrations.length > 0 ? (
+                {loading ? (
+                   <tr>
+                     <td colSpan={7} className="p-10 text-center">
+                       <Loader2 className="animate-spin text-[#F33F3F] w-8 h-8 mx-auto" />
+                     </td>
+                   </tr>
+                ) : registrations.length > 0 ? (
                   registrations.map((reg: any, idx: number) => (
                     <tr key={reg.id || idx} className="hover:bg-[#1D1D21] transition-colors">
-                      <td className="p-5 text-[#DEDEDE] tracking-[0.0175rem]">{reg.fullName || reg.Name || reg['Full Name']}</td>
-                      <td className="p-5 text-[#A0A0A0] tracking-[0.0175rem]">{reg.email || reg.Email}</td>
-                      <td className="p-5 text-[#A0A0A0] tracking-[0.0175rem]">{reg.phone || reg.Phone}</td>
-                      <td className="p-5 text-[#A0A0A0] tracking-[0.0175rem]">{reg.institute || reg.Institute || reg.instituteName}</td>
-                      <td className="p-5 text-[#A0A0A0] tracking-[0.0175rem]">{reg.track1 || reg['Track 1'] || '-'}</td>
-                      <td className="p-5 text-[#A0A0A0] tracking-[0.0175rem]">{reg.track2 || reg['Track 2'] || '-'}</td>
-                      <td className="p-5 text-[#A0A0A0] tracking-[0.0175rem]">{reg.track3 || reg['Track 3'] || '-'}</td>
+                      <td className="p-5 text-[#DEDEDE] tracking-[0.0175rem]">{reg.fullName}</td>
+                      <td className="p-5 text-[#A0A0A0] tracking-[0.0175rem]">{reg.email}</td>
+                      <td className="p-5 text-[#A0A0A0] tracking-[0.0175rem]">{reg.phone}</td>
+                      <td className="p-5 text-[#A0A0A0] tracking-[0.0175rem]">{reg.institute}</td>
+                      <td className="p-5 text-[#A0A0A0] tracking-[0.0175rem]">{reg.track1 || '-'}</td>
+                      <td className="p-5 text-[#A0A0A0] tracking-[0.0175rem]">{reg.track2 || '-'}</td>
+                      <td className="p-5 text-[#A0A0A0] tracking-[0.0175rem]">{reg.track3 || '-'}</td>
                     </tr>
                   ))
                 ) : (
@@ -169,6 +186,29 @@ export default function CentreDashboard() {
               </tbody>
             </table>
           </div>
+
+          {/* Pagination Controls */}
+          {pagination && pagination.totalPages > 1 && (
+            <div className="flex justify-center items-center gap-4 mt-8">
+              <button
+                onClick={() => handlePageChange(currentPage - 1)}
+                disabled={currentPage === 1}
+                className="p-2 border border-[#333] bg-[#1D1D21] text-[#DEDEDE] disabled:opacity-50 hover:bg-[#333] transition-colors"
+              >
+                <ChevronLeft className="w-6 h-6" />
+              </button>
+              <span className="font-switzer text-[#DEDEDE]">
+                Page {currentPage} of {pagination.totalPages}
+              </span>
+              <button
+                onClick={() => handlePageChange(currentPage + 1)}
+                disabled={currentPage === pagination.totalPages}
+                className="p-2 border border-[#333] bg-[#1D1D21] text-[#DEDEDE] disabled:opacity-50 hover:bg-[#333] transition-colors"
+              >
+                <ChevronRight className="w-6 h-6" />
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>
