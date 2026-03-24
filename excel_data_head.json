@@ -1,0 +1,34 @@
+{
+  "headers": [
+    "Timestamp",
+    "Email Address",
+    "Full Name   ",
+    "Registered Email Address  ",
+    "Phone Number  ",
+    "College / Institution Name  ",
+    "Registration ID  ",
+    "New Track Priority 1",
+    "New Track Priority 2",
+    "New Track Priority 3",
+    "New center Priority 1",
+    "New center Priority 2",
+    "New center Priority 3",
+    "I confirm that all details provided above are accurate and match my original registration.  "
+  ],
+  "firstRow": {
+    "Timestamp": 46089.63778396991,
+    "Email Address": "aaditya.02254@gmail.com",
+    "Full Name   ": "Aaditya",
+    "Registered Email Address  ": "aaditya.02254@gmail.com",
+    "Phone Number  ": 9109485617,
+    "College / Institution Name  ": "Indian Statistical Institute, Kolkata",
+    "Registration ID  ": 31240662,
+    "New Track Priority 1": "Probability & Statistics",
+    "New Track Priority 2": "Game Theory",
+    "New Track Priority 3": "Integration & Analysis",
+    "New center Priority 1": "ISI Kolkata",
+    "New center Priority 2": "IIT KGP",
+    "New center Priority 3": "IIT Dhanbad",
+    "I confirm that all details provided above are accurate and match my original registration.  ": "I Confirm It"
+  }
+}
