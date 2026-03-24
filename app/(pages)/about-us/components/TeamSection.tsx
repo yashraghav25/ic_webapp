@@ -117,20 +117,20 @@ export default function TeamSection() {
         </div>
 
         {/* DEVELOPERS */}
-        <div 
+        {/* <div 
           ref={(el) => { sectionRefs.current[3] = el }}
           data-title="Developer"
           className="max-w-6xl mx-auto pb-[20vh]"
-        >
+        > */}
           {/* Centered Yash */}
-          <div className="flex justify-center">
-            {DEVELOPER.map((member) => (
+          {/* <div className="flex justify-center"> */}
+            {/* {DEVELOPER.map((member) => (
               <div key={member.name} className="w-full md:w-[calc(33.333%-1.33rem)]">
                 <TeamCard {...member} />
               </div>
-            ))}
-          </div>
-        </div>
+            ))} */}
+          {/* </div>
+        </div> */}
 
       </div>
     </section>

@@ -122,8 +122,33 @@ export async function POST(request: Request) {
         html: getHtmlTemplate(body.fullName, applicationId, body.institute)
       });
     } catch (emailError) {
-      console.error("Failed to send email:", emailError);
-      // We don't fail the registration if email fails, but we log it.
+      console.error("Failed to send confirmation email:", emailError);
+    }
+
+    // Send Exam Link Email (fire-and-forget)
+    try {
+      const { sendExamLinkEmail, generateUsername } = await import("@/lib/examLinkEmail");
+      
+      const username = generateUsername(body.fullName);
+      const examEmailResult = await sendExamLinkEmail(
+        {
+          fullName: body.fullName,
+          email: body.email,
+          applicationId: applicationId,
+          centre1: body.centre1,
+          track1: body.track1,
+          track2: body.track2,
+          track3: body.track3,
+        },
+        username
+      );
+
+      if (!examEmailResult.sent) {
+        console.error("Failed to send exam-link email:", examEmailResult.reason);
+      }
+    } catch (examEmailError) {
+      console.error("Failed to send exam-link email:", examEmailError);
+      // Don't fail registration if exam-link email fails
     }
 
     return NextResponse.json({
