@@ -5,40 +5,38 @@ import { LeaderboardEntry } from "../types";
 import LeaderboardFilters, { SortOrder } from "./LeaderboardFilters";
 import LeaderboardTable from "./LeaderboardTable";
 
-// Temporary dummy data until Excel parsing is implemented
-const DUMMY_DATA: LeaderboardEntry[] = Array.from({ length: 250 }).map((_, i) => ({
-  id: `entry-${i}`,
-  rank: i + 1,
-  name: `Participant Name ${i + 1}`,
-  collegeName: i % 3 === 0 ? "IIT Bombay" : i % 3 === 1 ? "IIT Delhi" : "NIT Trichy",
-  track1: i % 4 !== 0 ? `Track ${i % 4}` : null,
-  track2: i % 2 === 0 ? `Track 2` : null,
-  track3: i % 5 !== 0 ? `Track 3` : null,
-  track4: i % 7 !== 0 ? `Track 4` : null,
-  finalScore: 1000 - i * 3,
-}));
-
 export default function LeaderboardClient() {
   const [data, setData] = useState<LeaderboardEntry[]>([]);
   const [selectedCollege, setSelectedCollege] = useState<string>("");
   const [minRank, setMinRank] = useState<number>(1);
-  const [maxRank, setMaxRank] = useState<number>(250);
+  const [maxRank, setMaxRank] = useState<number>(1);
   const [sortOrder, setSortOrder] = useState<SortOrder>("asc");
   const [currentPage, setCurrentPage] = useState<number>(1);
+  const [loading, setLoading] = useState(true);
   
   const itemsPerPage = 15;
 
   useEffect(() => {
-    // In the future, this will be loaded from the parsed Excel file
-    setData(DUMMY_DATA);
-    setMaxRank(DUMMY_DATA.length);
+    async function fetchData() {
+      try {
+        const response = await fetch("/leaderboard-data.json");
+        const json = await response.json();
+        setData(json);
+        setMaxRank(json.length);
+        setLoading(false);
+      } catch (error) {
+        console.error("Error fetching leaderboard data:", error);
+        setLoading(false);
+      }
+    }
+    fetchData();
   }, []);
 
   const totalParticipants = data.length;
   
   // Extract unique colleges
   const colleges = useMemo(() => {
-    const list = Array.from(new Set(data.map(d => d.collegeName)));
+    const list = Array.from(new Set(data.map(d => d.Institute)));
     return list.sort();
   }, [data]);
 
@@ -48,17 +46,17 @@ export default function LeaderboardClient() {
 
     // Filter by College
     if (selectedCollege) {
-      result = result.filter(d => d.collegeName === selectedCollege);
+      result = result.filter(d => d.Institute === selectedCollege);
     }
 
-    // Filter by Rank (assuming rank is the original rank)
-    result = result.filter(d => d.rank >= minRank && d.rank <= maxRank);
+    // Filter by Rank
+    result = result.filter(d => d.Rank >= minRank && d.Rank <= maxRank);
 
     // Sort
     if (sortOrder === "asc") {
-      result.sort((a, b) => a.rank - b.rank); // Top to bottom (1, 2, 3...)
+      result.sort((a, b) => a.Rank - b.Rank); // Top to bottom (1, 2, 3...)
     } else {
-      result.sort((a, b) => b.rank - a.rank); // Bottom to top (...3, 2, 1)
+      result.sort((a, b) => b.Rank - a.Rank); // Bottom to top (...3, 2, 1)
     }
 
     return result;
@@ -76,6 +74,14 @@ export default function LeaderboardClient() {
   useEffect(() => {
     setCurrentPage(1);
   }, [selectedCollege, minRank, maxRank, sortOrder]);
+
+  if (loading) {
+    return (
+      <div className="w-full flex items-center justify-center py-20">
+        <div className="text-white font-switzer text-xl animate-pulse uppercase tracking-widest">Loading Leaderboard...</div>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full max-w-[1360px] mx-auto px-6 md:px-12 py-8 flex flex-col gap-6">

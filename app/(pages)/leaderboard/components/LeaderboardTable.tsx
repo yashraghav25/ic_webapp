@@ -42,36 +42,26 @@ export default function LeaderboardTable({
             <tr className="bg-[#EAEAEA] text-[#151618] text-xs font-bold uppercase tracking-wider">
               <th className="p-4 w-20 border-r border-[#ccc]">RANK</th>
               <th className="p-4 w-48 border-r border-[#ccc]">NAME</th>
-              <th className="p-4 border-r border-[#ccc]">COLLEGE NAME</th>
-              <th className="p-4 w-24 text-center border-r border-[#ccc]">TRACK 1</th>
-              <th className="p-4 w-24 text-center border-r border-[#ccc]">TRACK 2</th>
-              <th className="p-4 w-24 text-center border-r border-[#ccc]">TRACK 3</th>
-              <th className="p-4 w-24 text-center border-r border-[#ccc]">TRACK 4</th>
-              <th className="p-4 w-32 text-center">FINAL SCORE</th>
+              <th className="p-4 border-r border-[#ccc]">INSTITUTE</th>
             </tr>
           </thead>
           <tbody>
             {data.length > 0 ? (
               data.map((row, idx) => (
                 <tr 
-                  key={row.id} 
+                  key={`${row.Rank}-${row.fullName}`} 
                   className={`text-[#DEDEDE] text-sm uppercase tracking-wide border-b border-[#222] ${
                     idx % 2 === 0 ? "bg-[#1A1A1D]" : "bg-[#151618]"
                   } hover:bg-[#222] transition-colors`}
                 >
-                  <td className="p-4 font-semibold">{row.rank}</td>
-                  <td className="p-4 font-semibold text-white">{row.name}</td>
-                  <td className="p-4 text-[#c4c4c4]">{row.collegeName}</td>
-                  <td className="p-4 text-center">{row.track1 || "-"}</td>
-                  <td className="p-4 text-center">{row.track2 || "-"}</td>
-                  <td className="p-4 text-center">{row.track3 || "-"}</td>
-                  <td className="p-4 text-center">{row.track4 || "-"}</td>
-                  <td className="p-4 text-center font-bold text-white">{row.finalScore}</td>
+                  <td className="p-4 font-semibold">{row.Rank}</td>
+                  <td className="p-4 font-semibold text-white">{row.fullName}</td>
+                  <td className="p-4 text-[#c4c4c4]">{row.Institute}</td>
                 </tr>
               ))
             ) : (
               <tr>
-                <td colSpan={8} className="p-8 text-center text-[#c4c4c4]">
+                <td colSpan={3} className="p-8 text-center text-[#c4c4c4]">
                   No results found matching your criteria.
                 </td>
               </tr>
