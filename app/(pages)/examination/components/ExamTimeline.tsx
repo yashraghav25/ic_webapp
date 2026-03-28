@@ -200,6 +200,23 @@ export default function ExamTimeline({ season }: Props) {
                                <strong className="text-[#DEDEDE]">Medium — </strong>
                                {round.medium}
                              </p>
+                             
+                             
+                             {round.rulesLink && (
+                               <div className="mt-6">
+                                 <a 
+                                   href={round.rulesLink} 
+                                   target="_blank" 
+                                   rel="noopener noreferrer"
+                                   className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#F33F3F]/10 text-[#F33F3F] border border-[#F33F3F]/30 hover:bg-[#F33F3F] hover:text-white transition-all duration-300 font-semibold text-[0.875rem] uppercase tracking-wider group"
+                                 >
+                                   <svg className="w-4 h-4 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                   </svg>
+                                   Download Rules
+                                 </a>
+                               </div>
+                             )}
                           </div>
                       </div>
                    </div>
