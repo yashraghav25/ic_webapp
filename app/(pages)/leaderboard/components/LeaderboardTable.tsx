@@ -40,28 +40,26 @@ export default function LeaderboardTable({
         <table className="w-full min-w-[900px] text-left border-collapse">
           <thead>
             <tr className="bg-[#EAEAEA] text-[#151618] text-xs font-bold uppercase tracking-wider">
-              <th className="p-4 w-20 border-r border-[#ccc]">RANK</th>
-              <th className="p-4 w-48 border-r border-[#ccc]">NAME</th>
-              <th className="p-4 border-r border-[#ccc]">INSTITUTE</th>
+              <th className="p-4 w-1/2 border-r border-[#ccc]">NAME</th>
+              <th className="p-4 w-1/2 border-r border-[#ccc]">INSTITUTE</th>
             </tr>
           </thead>
           <tbody>
             {data.length > 0 ? (
               data.map((row, idx) => (
                 <tr 
-                  key={`${row.Rank}-${row.fullName}`} 
+                  key={`${idx}-${row.fullName}`} 
                   className={`text-[#DEDEDE] text-sm uppercase tracking-wide border-b border-[#222] ${
                     idx % 2 === 0 ? "bg-[#1A1A1D]" : "bg-[#151618]"
                   } hover:bg-[#222] transition-colors`}
                 >
-                  <td className="p-4 font-semibold">{row.Rank}</td>
                   <td className="p-4 font-semibold text-white">{row.fullName}</td>
                   <td className="p-4 text-[#c4c4c4]">{row.Institute}</td>
                 </tr>
               ))
             ) : (
               <tr>
-                <td colSpan={3} className="p-8 text-center text-[#c4c4c4]">
+                <td colSpan={2} className="p-8 text-center text-[#c4c4c4]">
                   No results found matching your criteria.
                 </td>
               </tr>
