@@ -22,7 +22,7 @@ export const EXAM_TIMELINE = {
         id: "round2",
         label: "Round 2",
         title: "Online Open-Book Olympiad",
-        date: "28th March 2026",
+        date: "29th March 2026",
         points: [
           "4 hour exam",
           "6 comprehensive problems across tracks",
