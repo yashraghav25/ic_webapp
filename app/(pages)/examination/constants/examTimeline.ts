@@ -30,7 +30,7 @@ export const EXAM_TIMELINE = {
           "Top 400 candidates from Round 1",
         ],
         whatToExpect:
-          "Four continuous hours. Six comprehensive proof-based problems spanning every track. Open-book format rewards depth over memorization—textbooks, notes, references, AI tools permitted. Only human collaboration forbidden. Secure proctored platform with identity verification ensures integrity. Problems demand rigorous reasoning, elegant proof construction, and deep mathematical maturity. Top 40 by raw score advance to the finale.",
+          "Four continuous hours. Six comprehensive proof-based problems spanning every track. Open-book format rewards depth over memorization—textbooks, notes, references, AI tools permitted. Only human collaboration forbidden. Problems demand rigorous reasoning, elegant proof construction, and deep mathematical maturity. Top 40 by raw score advance to the finale.",
         medium: "Online",
         rulesLink: "/rules.pdf",
       },
