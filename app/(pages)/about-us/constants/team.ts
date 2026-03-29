@@ -61,7 +61,7 @@ export const DEVELOPER: TeamMember[] = [
   {
     name: "Yash Raghav",
     role: "Website Developer",
-    description: "Code, craft, logo & interface.",
+    description: "",
     image: "/team/yash.png",
   },
 ];
@@ -81,4 +81,37 @@ export const STUDENTS: TeamMember[] = [
   { name: "Kshitij", role: "Student", image: "/team/kshitij.png" },
   { name: "Naman", role: "Student", image: "/team/naman.png" },
   { name: "Vishesh", role: "Student", image: "/team/vishesh.png" },
+];
+
+export const DESIGNERS: TeamMember[] = [
+  {
+    name: "Ayush Bahuguna",
+    role: "User Experience Designer",
+    description: "Learning from mistakes.",
+    image: "/team/ayush.png",
+  },
+  {
+    name: "Apratul Vasu",
+    role: "User Experience Designer",
+    description: "Mai Bhi.",
+    image: "/team/vasu.png",
+  },
+  {
+    name: "Kshitij Das",
+    role: "Visual Designer",
+    description: "What a good day to live.",
+    image: "/team/kshitij.png",
+  },
+  {
+    name: "Naman Tiwari",
+    role: "Visual Designer",
+    description: "Happy Designing.",
+    image: "/team/naman.png",
+  },
+  {
+    name: "Vishesh Katiyar",
+    role: "User Experience Designer",
+    description: "Empathy matters.",
+    image: "/team/vishesh.png",
+  },
 ];

@@ -7,6 +7,7 @@ import {
   HEADS,
   CONTRIBUTORS,
   DEVELOPER,
+  DESIGNERS,
 } from "../constants/team";
 
 export default function TeamSection() {
@@ -116,21 +117,42 @@ export default function TeamSection() {
           </div>
         </div>
 
-        {/* DEVELOPERS */}
-        {/* <div 
+        {/* DESIGNERS */}
+        <div 
           ref={(el) => { sectionRefs.current[3] = el }}
-          data-title="Developer"
-          className="max-w-6xl mx-auto pb-[20vh]"
-        > */}
-          {/* Centered Yash */}
-          {/* <div className="flex justify-center"> */}
-            {/* {DEVELOPER.map((member) => (
+          data-title="Designers"
+          className="max-w-6xl mx-auto pb-[40vh]"
+        >
+          {/* Top 3 Designers */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {DESIGNERS.slice(0, 3).map((member) => (
+              <TeamCard key={member.name} {...member} />
+            ))}
+          </div>
+          {/* Bottom 2 Centered */}
+          <div className="flex flex-col md:flex-row justify-center gap-8 mt-8">
+            {DESIGNERS.slice(3).map((member) => (
               <div key={member.name} className="w-full md:w-[calc(33.333%-1.33rem)]">
                 <TeamCard {...member} />
               </div>
-            ))} */}
-          {/* </div>
-        </div> */}
+            ))}
+          </div>
+        </div>
+
+        {/* DEVELOPERS */}
+        <div 
+          ref={(el) => { sectionRefs.current[4] = el }}
+          data-title="Developer"
+          className="max-w-6xl mx-auto pb-[20vh]"
+        >
+          <div className="flex justify-center">
+            {DEVELOPER.map((member) => (
+              <div key={member.name} className="w-full md:w-[calc(33.333%-1.33rem)]">
+                <TeamCard {...member} />
+              </div>
+            ))}
+          </div>
+        </div>
 
       </div>
     </section>
