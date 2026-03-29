@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { NAV_LINKS } from "@/constants/nav";
+import { trackEvent } from "@/lib/analytics";
 
 export default function MobileActionMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -17,6 +18,13 @@ export default function MobileActionMenu() {
         {/* REGISTER BUTTON (Gray) */}
         <Link
           href="/registration"
+          onClick={() =>
+            trackEvent("navbar_click", {
+              label: "Register",
+              href: "/registration",
+              position: "mobile_action_bar",
+            })
+          }
           className="flex-1 bg-[#DEDEDE] text-black flex items-center justify-center text-[16px] font-bold uppercase tracking-wide"
         >
           REGISTER
@@ -58,7 +66,14 @@ export default function MobileActionMenu() {
                 key={item.label}
                 href={item.href}
                 className="text-[#DEDEDE] text-[24px] font-bold uppercase tracking-wide hover:text-[#F33F3F] transition-colors"
-                onClick={toggleMenu}
+                onClick={() => {
+                  trackEvent("navbar_click", {
+                    label: item.label,
+                    href: item.href,
+                    position: "mobile_drawer",
+                  });
+                  toggleMenu();
+                }}
               >
                 {item.label}
               </Link>

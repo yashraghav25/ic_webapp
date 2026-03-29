@@ -1,6 +1,7 @@
 import NavBar from "./components/layout/NavBar";
 import Footer from "./components/layout/Footer";
 import MobileActionMenu from "./components/layout/MobileActionMenu";
+import GoogleAnalytics from "./components/GoogleAnalytics";
 import "./globals.css";
 
 import type { Metadata, Viewport } from "next";
@@ -23,6 +24,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <GoogleAnalytics />
       <body className="overflow-hidden">
         {/* Site frame overlays */}
         <div className="site-frame-top" aria-hidden="true" />

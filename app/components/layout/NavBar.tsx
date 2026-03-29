@@ -1,6 +1,7 @@
 "use client";
 
 import { NAV_LINKS } from "@/constants/nav";
+import { trackEvent } from "@/lib/analytics";
 
 type NavBarProps = {
   visible: boolean;
@@ -38,6 +39,13 @@ export default function NavBar({ visible }: NavBarProps) {
             <li key={item.label}>
               <a
                 href={item.href}
+                onClick={() =>
+                  trackEvent("navbar_click", {
+                    label: item.label,
+                    href: item.href,
+                    position: "left",
+                  })
+                }
                 className="text-[#DEDEDE] text-[14px] font-semibold uppercase hover:opacity-80"
               >
                 {item.label}
@@ -50,6 +58,13 @@ export default function NavBar({ visible }: NavBarProps) {
         <div className="flex-none">
           <a
             href={NAV_LINKS[3].href}
+            onClick={() =>
+              trackEvent("navbar_click", {
+                label: NAV_LINKS[3].label,
+                href: NAV_LINKS[3].href,
+                position: "center",
+              })
+            }
             className="bg-[#DEDEDE] px-8 py-2 text-[#151618] text-[14px] font-semibold uppercase"
           >
             {NAV_LINKS[3].label}
@@ -62,6 +77,13 @@ export default function NavBar({ visible }: NavBarProps) {
             <li key={item.label}>
               <a
                 href={item.href}
+                onClick={() =>
+                  trackEvent("navbar_click", {
+                    label: item.label,
+                    href: item.href,
+                    position: "right",
+                  })
+                }
                 className="text-[#DEDEDE] text-[14px] font-semibold uppercase hover:opacity-80"
               >
                 {item.label}

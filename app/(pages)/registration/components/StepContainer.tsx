@@ -7,6 +7,7 @@ import Stepper from "./Stepper";
 import { useRegistration } from "../context/RegistrationContext";
 import { TOTAL_STEPS } from "../constants/steps";
 import { isStepValid } from "../utils/validators";
+import { trackEvent } from "@/lib/analytics";
 
 export default function StepContainer({
   children,
@@ -77,6 +78,9 @@ export default function StepContainer({
         return;
       }
 
+      // Track the submit event before the async request
+      trackEvent("registration_submit", { step: currentStep });
+
       setSubmitting(true);
       try {
         const res = await fetch("/api/register", {
@@ -114,12 +118,23 @@ export default function StepContainer({
           }
         }
       }
+
+      // Track step advancement
+      trackEvent("registration_next", {
+        from_step: currentStep,
+        to_step: nextStep,
+      });
+
       goToStep(nextStep);
     }
   }
 
   function handlePrevious() {
     if (currentStep > 1) {
+      trackEvent("registration_previous", {
+        from_step: currentStep,
+        to_step: currentStep - 1,
+      });
       goToStep(currentStep - 1);
     }
   }
