@@ -18,7 +18,7 @@ const XLSX = require("xlsx");
 const Handlebars = require("handlebars");
 const { sendInBatches } = require("./utils/batchSender");
 
-const FILE_PATH = "Final_top400.xlsx";
+const FILE_PATH = "Wildcard_complete.xlsx";
 const TEMPLATE_PATH = "integral_cup_round2_merch_v3.html";
 
 const EMAIL_FROM = "Integral Cup <admin@stemvibe.org>";
@@ -52,8 +52,8 @@ async function main() {
   console.log(`🗄️  Found ${rawRows.length} rows in Excel\n`);
 
   for (const row of rawRows) {
-    const rawName = String(row["fullName"] || "").trim();
-    const rawEmail = String(row["email"] || "").trim().toLowerCase();
+    const rawName = String(row["Name"] || "").trim();
+    const rawEmail = String(row["Email ID"] || "").trim().toLowerCase();
 
     // Strict email validation regex
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
