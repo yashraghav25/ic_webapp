@@ -9,6 +9,18 @@ import type { Metadata, Viewport } from "next";
 export const metadata: Metadata = {
   title: "Integral Cup 2026",
   description: "India's Premier Mathematics Competition",
+  openGraph: {
+    title: "Integral Cup 2026",
+    description: "India's Premier Mathematics Competition",
+    images: [
+      {
+        url: "/favicon.png",
+        width: 1200,
+        height: 630,
+        alt: "Integral Cup 2026",
+      },
+    ],
+  },
 };
 
 export const viewport: Viewport = {
