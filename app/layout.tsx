@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     description: "India's Premier Mathematics Competition",
     images: [
       {
-        url: "/favicon.png",
+        url: "/og-image.png",
         alt: "Integral Cup 2026",
       },
     ],
@@ -44,9 +44,7 @@ export default function RootLayout({
         {/* Scrollable content area */}
         <div className="site-scroll-container" id="site-scroll">
           {/* Content wrapper — white side borders stop here, footer is outside */}
-          <div className="site-content-frame">
-            {children}
-          </div>
+          <div className="site-content-frame">{children}</div>
           <Footer />
         </div>
 
