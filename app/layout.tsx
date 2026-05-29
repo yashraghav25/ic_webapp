@@ -7,6 +7,7 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.theintegralcup.in"),
   title: "Integral Cup 2026",
   description: "India's Premier Mathematics Competition",
   openGraph: {
