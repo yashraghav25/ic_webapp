@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     description: "Integral Cup 2026 is India's premier mathematics competition designed to challenge and inspire the brightest young minds across the nation. Join us for an unparalleled mathematical journey.",
     images: [
       {
-        url: "/og-image.png",
+        url: "https://www.theintegralcup.in/og-image.png",
         width: 1200,
         height: 630,
         alt: "Integral Cup 2026",
