@@ -2,6 +2,7 @@ import NavBar from "./components/layout/NavBar";
 import Footer from "./components/layout/Footer";
 import MobileActionMenu from "./components/layout/MobileActionMenu";
 import GoogleAnalytics from "./components/GoogleAnalytics";
+// @ts-expect-error: side-effect import of global CSS
 import "./globals.css";
 
 import type { Metadata, Viewport } from "next";
