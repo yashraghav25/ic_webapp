@@ -1,19 +1,18 @@
 /**
- * sendQuickNotice.js — Send a quick notice email to all registered users
+ * sendTrack2Postponed.js — Send a Track 2 postponement notice to all registered users
  *
  * Usage:
- *   node sendQuickNotice.js --test
- *   node sendQuickNotice.js --dry-run
- *   node sendQuickNotice.js --send
+ *   node sendTrack2Postponed.js --test
+ *   node sendTrack2Postponed.js --send
  */
 
 require("dotenv").config();
 
 const { PrismaClient } = require("@prisma/client");
-const { sendInBatches } = require("./utils/batchSender");
+const { sendInBatches } = require("../utils/batchSender");
 
 const EMAIL_FROM = "Integral Cup <admin@stemvibe.org>";
-const EMAIL_SUBJECT = "Integral Cup 2026 – Updated Login Credentials & Access Links";
+const EMAIL_SUBJECT = "Integral Cup 2026 – Track 2 Postponed";
 const TEST_RECIPIENT = "raghavyash25@gmail.com";
 
 const EMAIL_HTML = `
@@ -40,40 +39,12 @@ const EMAIL_HTML = `
 <td style="padding:30px 24px;">
 
 <p style="margin:0; font-size:16px; line-height:26px; color:#FFFFFF;">
-Dear applicant,
+Hello,
 </p>
 
 <p style="margin:18px 0 0 0; font-size:15px; line-height:24px; color:#FFFFFF;">
-The <b>username</b> and <b>password</b> are both your respective <b style="color:#F33F3F;">Application IDs</b>.
+Apologies for the inconvenience, but Track 2 is postponed until further notice. Thank you for your understanding and support.
 </p>
-
-<p style="margin:18px 0 0 0; font-size:15px; line-height:24px; color:#FFFFFF;">
-Here are the access links:
-</p>
-
-<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:12px;">
-<tr>
-<td style="padding:8px 14px; background-color:#1A1A1A; border-left:3px solid #F33F3F;">
-<a href="http://13.50.27.134/" style="color:#F33F3F; text-decoration:none; font-size:15px; font-weight:700;">
-http://13.50.27.134/
-</a>
-</td>
-</tr>
-<tr>
-<td style="padding:8px 14px; background-color:#141414; border-left:3px solid #F33F3F;">
-<a href="http://13.51.129.148/" style="color:#F33F3F; text-decoration:none; font-size:15px; font-weight:700;">
-http://13.51.129.148/
-</a>
-</td>
-</tr>
-<tr>
-<td style="padding:8px 14px; background-color:#1A1A1A; border-left:3px solid #F33F3F;">
-<a href="http://16.170.18.78/" style="color:#F33F3F; text-decoration:none; font-size:15px; font-weight:700;">
-http://16.170.18.78/
-</a>
-</td>
-</tr>
-</table>
 
 <p style="margin:24px 0 0 0; font-size:14px; line-height:20px; color:#FFFFFF;">
 Thanks,<br>
@@ -104,24 +75,30 @@ This email was sent because you are a registered participant of The Integral Cup
 
 async function main() {
   const mode = process.argv[2];
-  if (!["--test", "--dry-run", "--send"].includes(mode)) {
-    console.log("Usage: node sendQuickNotice.js [--test|--dry-run|--send]");
+  if (!["--test", "--send"].includes(mode)) {
+    console.log("Usage: node sendTrack2Postponed.js [--test|--send]");
     process.exit(1);
   }
 
-  console.log(`\\n🚀 Mode: ${mode}\\n`);
+  console.log(`\n🚀 Mode: ${mode}\n`);
 
   const prisma = new PrismaClient();
   let registrations;
-  try {
-    registrations = await prisma.registration.findMany({
-      select: { email: true },
-    });
-  } finally {
-    await prisma.$disconnect();
+  let retries = 3;
+  while (retries > 0) {
+    try {
+      registrations = await prisma.registration.findMany({ select: { email: true } });
+      break;
+    } catch (e) {
+      if (retries === 1) throw e;
+      console.log("DB connection failed, retrying in 2s...");
+      await new Promise(r => setTimeout(r, 2000));
+      retries--;
+    }
   }
+  await prisma.$disconnect();
 
-  console.log(`🗄️  Found ${registrations.length} registrations\\n`);
+  console.log(`🗄️  Found ${registrations.length} registrations\n`);
 
   const emails = registrations
     .map(r => (r.email || "").trim())
@@ -134,22 +111,17 @@ async function main() {
     html: EMAIL_HTML,
   }));
 
-  if (mode === "--dry-run") {
-    console.log(`🏁 Dry run — would send ${emailQueue.length} emails.`);
-    return;
-  }
-
   if (mode === "--test") {
     console.log(`🧪 Sending test to ${TEST_RECIPIENT}`);
     const results = await sendInBatches([{ from: EMAIL_FROM, to: TEST_RECIPIENT, subject: EMAIL_SUBJECT, html: EMAIL_HTML }]);
-    console.log(`\\n✅ Sent: ${results.sent} | ❌ Failed: ${results.failed}`);
+    console.log(`\n✅ Sent: ${results.sent} | ❌ Failed: ${results.failed}`);
     return;
   }
 
   if (mode === "--send") {
-    console.log(`⚡ Sending ${emailQueue.length} emails\\n`);
+    console.log(`⚡ Sending ${emailQueue.length} emails\n`);
     const results = await sendInBatches(emailQueue);
-    console.log(`\\n── SUMMARY ──`);
+    console.log(`\n── SUMMARY ──`);
     console.log(`  Sent:   ${results.sent}`);
     console.log(`  Failed: ${results.failed}`);
   }

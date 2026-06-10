@@ -17,7 +17,7 @@ const fs = require("fs");
 const path = require("path");
 const { PrismaClient } = require("@prisma/client");
 const Handlebars = require("handlebars");
-const { sendInBatches } = require("./utils/batchSender");
+const { sendInBatches } = require("../utils/batchSender");
 
 const CERT_FOLDER = "C:\\Users\\ragha\\OneDrive\\Desktop\\Top 400 Certificates\\Top 400 Certificate";
 const EMAIL_FROM = "Integral Cup <admin@stemvibe.org>";

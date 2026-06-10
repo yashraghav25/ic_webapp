@@ -1,94 +1,87 @@
 /**
- * sendResultEmail.js — Send the result announcement email to all participants.
+ * sendMerchEmail.js — Send the Merch Claim email to Top 400 participants
+ *
+ * Reads:
+ *   Final_top400.xlsx
  *
  * Usage:
- *   node sendResultEmail.js --test
- *   node sendResultEmail.js --dry-run
- *   node sendResultEmail.js --send
+ *   node sendMerchEmail.js --test
+ *   node sendMerchEmail.js --dry-run
+ *   node sendMerchEmail.js --send
  */
 
 require("dotenv").config();
 
 const fs = require("fs");
 const path = require("path");
+const XLSX = require("xlsx");
 const Handlebars = require("handlebars");
-const { PrismaClient } = require("@prisma/client");
-const { sendInBatches } = require("./utils/batchSender");
+const { sendInBatches } = require("../utils/batchSender");
 
-const TEMPLATE_PATH = "result-email.html";
+const FILE_PATH = "../data/Wildcard_complete.xlsx";
+const TEMPLATE_PATH = "../templates/integral_cup_round2_merch_v3.html";
 
 const EMAIL_FROM = "Integral Cup <admin@stemvibe.org>";
-const EMAIL_SUBJECT = "Integral Cup 2026 – Results Released";
+const EMAIL_SUBJECT = "Claim Your Integral Cup Merch | Round 1 Qualifier";
 const TEST_RECIPIENT = "raghavyash25@gmail.com";
 
 function loadTemplate(filePath) {
-  const html = fs.readFileSync(path.resolve(filePath), "utf-8");
+  const html = fs.readFileSync(path.resolve(__dirname, filePath), "utf-8");
   return Handlebars.compile(html);
 }
 
 async function main() {
   const mode = process.argv[2];
   if (!["--test", "--dry-run", "--send"].includes(mode)) {
-    console.log("Usage: node sendResultEmail.js [--test|--dry-run|--send]");
+    console.log("Usage: node sendMerchEmail.js [--test|--dry-run|--send]");
     process.exit(1);
   }
 
   console.log(`\n🚀 Mode: ${mode}\n`);
 
   const compiledTemplate = loadTemplate(TEMPLATE_PATH);
-  console.log("📄 Template compiled\n");
+  console.log("📄 Template compiled");
 
-  const prisma = new PrismaClient();
-  let registrations;
-  let retries = 3;
-  while (retries > 0) {
-    try {
-      registrations = await prisma.registration.findMany({
-        select: { fullName: true, email: true },
-      });
-      break;
-    } catch (e) {
-      if (retries === 1) throw e;
-      console.log("DB connection failed, retrying in 2s...");
-      await new Promise(r => setTimeout(r, 2000));
-      retries--;
-    }
-  }
-  await prisma.$disconnect();
-
-  console.log(`🗄️  Found ${registrations.length} registrations\n`);
-
+  const wb = XLSX.readFile(path.resolve(__dirname, FILE_PATH));
+  const ws = wb.Sheets[wb.SheetNames[0]];
+  const rawRows = XLSX.utils.sheet_to_json(ws);
+  
   const emailQueue = [];
   let skipped = 0;
 
-  for (const reg of registrations) {
-    const rawName = (reg.fullName || "").trim();
-    // Use first name as the name placeholder
-    let firstName = rawName.split(/\s+/)[0] || "";
-    if (firstName) {
-      // capitalizes first letter
-      firstName = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
-    }
-    const email = (reg.email || "").trim();
+  console.log(`🗄️  Found ${rawRows.length} rows in Excel\n`);
 
-    if (!email || !firstName) {
+  for (const row of rawRows) {
+    const rawName = String(row["Name"] || "").trim();
+    const rawEmail = String(row["Email ID"] || "").trim().toLowerCase();
+
+    // Strict email validation regex
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+    if (!rawEmail || !emailRegex.test(rawEmail)) {
+      console.log(`   ❌ Skipped invalid email: "${rawEmail}"`);
       skipped++;
       continue;
     }
 
+    let firstName = rawName.split(/\s+/)[0] || "";
+    if (firstName) {
+      firstName = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
+    }
+
     const html = compiledTemplate({
-      name: firstName,
+      name: firstName || "Participant",
     });
 
     if (html.includes("{{") || html.includes("undefined")) {
-        console.log(`   ❌ Skipped ${email}: unresolved placeholders`);
-        skipped++;
-        continue;
-      }
+      console.log(`   ❌ Skipped ${rawEmail}: unresolved placeholders`);
+      skipped++;
+      continue;
+    }
 
     emailQueue.push({
       from: EMAIL_FROM,
-      to: email,
+      to: rawEmail,
       subject: EMAIL_SUBJECT,
       html: html,
     });

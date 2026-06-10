@@ -1,42 +1,42 @@
 /**
- * sendDay2Update.js — Send the Day 2 schedule update email to all participants.
+ * sendDaVinciEmail.js — Send the Da Vinci Derivatives email to all registrants.
  *
  * Usage:
- *   node sendDay2Update.js --test
- *   node sendDay2Update.js --dry-run
- *   node sendDay2Update.js --send
+ *   node sendDaVinciEmail.js --test
+ *   node sendDaVinciEmail.js --dry-run
+ *   node sendDaVinciEmail.js --send
  */
 
 require("dotenv").config();
 
-const fs = require("fs");
-const path = require("path");
-const Handlebars = require("handlebars");
 const { PrismaClient } = require("@prisma/client");
-const { sendInBatches } = require("./utils/batchSender");
-
-const TEMPLATE_PATH = "integral-cup-day2-update.html";
+const { sendInBatches } = require("../utils/batchSender");
 
 const EMAIL_FROM = "Integral Cup <admin@stemvibe.org>";
-const EMAIL_SUBJECT = "Integral Cup 2026 – Important Schedule Update for Day 2";
+const EMAIL_SUBJECT = "Career Opportunity from Da Vinci Derivatives — Speed Dating: Career Edition";
 const TEST_RECIPIENT = "raghavyash25@gmail.com";
 
-function loadTemplate(filePath) {
-  const html = fs.readFileSync(path.resolve(filePath), "utf-8");
-  return Handlebars.compile(html);
-}
+const EMAIL_TEXT = `Hi everyone,
+
+Da Vinci Derivatives, a Gold Sponsor of The Integral Cup, is hosting Speed Dating: Career Edition — an event for IIT students to speak directly with their colleagues in India and Amsterdam, ask career questions, and learn about life at a top quant trading firm.
+
+Selected students will also be invited to an in-person dinner, along with goodies.
+
+Register here: https://davincitrading.com/career-match/
+
+Spots are limited. If this interests you, apply soon.
+
+Best regards,
+Team Integral Cup`;
 
 async function main() {
   const mode = process.argv[2];
   if (!["--test", "--dry-run", "--send"].includes(mode)) {
-    console.log("Usage: node sendDay2Update.js [--test|--dry-run|--send]");
+    console.log("Usage: node sendDaVinciEmail.js [--test|--dry-run|--send]");
     process.exit(1);
   }
 
   console.log(`\n🚀 Mode: ${mode}\n`);
-
-  const compiledTemplate = loadTemplate(TEMPLATE_PATH);
-  console.log("📄 Template compiled\n");
 
   const prisma = new PrismaClient();
   let registrations;
@@ -44,7 +44,7 @@ async function main() {
   while (retries > 0) {
     try {
       registrations = await prisma.registration.findMany({
-        select: { fullName: true, email: true },
+        select: { email: true },
       });
       break;
     } catch (e) {
@@ -56,36 +56,26 @@ async function main() {
   }
   await prisma.$disconnect();
 
-  console.log(`🗄️  Found ${registrations.length} registrations\n`);
+  const allEmails = [...new Set(registrations.map(r => r.email.trim().toLowerCase()).filter(Boolean))];
 
+  console.log(`🗄️  Found ${allEmails.length} unique emails from DB\n`);
+
+  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
   const emailQueue = [];
   let skipped = 0;
 
-  for (const reg of registrations) {
-    const rawName = (reg.fullName || "").trim();
-    // Use first name as the name placeholder
-    let firstName = rawName.split(/\s+/)[0] || "";
-    if (firstName) {
-      // capitalizes first letter
-      firstName = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
-    }
-    const email = (reg.email || "").trim();
-
-    if (!email) {
+  for (const email of allEmails) {
+    if (!emailRegex.test(email)) {
+      console.log(`   ❌ Skipped invalid email: "${email}"`);
       skipped++;
       continue;
     }
-
-    const html = compiledTemplate({
-      name: firstName || "Applicant",
-      email: email,
-    });
 
     emailQueue.push({
       from: EMAIL_FROM,
       to: email,
       subject: EMAIL_SUBJECT,
-      html: html,
+      text: EMAIL_TEXT,
     });
   }
 
@@ -104,6 +94,11 @@ async function main() {
   if (mode === "--test") {
     console.log(`🧪 Sending test to ${TEST_RECIPIENT}`);
     const testEmail = { ...emailQueue[0], to: TEST_RECIPIENT };
+    console.log("\nPreview of email text:");
+    console.log("------------------------");
+    console.log(testEmail.text);
+    console.log("------------------------\n");
+
     const results = await sendInBatches([testEmail]);
     console.log(`\n✅ Sent: ${results.sent} | ❌ Failed: ${results.failed}`);
     return;

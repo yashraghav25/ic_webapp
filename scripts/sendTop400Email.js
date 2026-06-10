@@ -1,10 +1,10 @@
 /**
- * sendRulebookEmail.js — Send the Round 2 Rulebook release email
+ * sendTop400Email.js — Send the Top 400 qualification email
  *
  * Usage:
- *   node sendRulebookEmail.js --test
- *   node sendRulebookEmail.js --dry-run
- *   node sendRulebookEmail.js --send
+ *   node sendTop400Email.js --test
+ *   node sendTop400Email.js --dry-run
+ *   node sendTop400Email.js --send
  */
 
 require("dotenv").config();
@@ -12,12 +12,12 @@ require("dotenv").config();
 const path = require("path");
 const XLSX = require("xlsx");
 const Handlebars = require("handlebars");
-const { sendInBatches } = require("./utils/batchSender");
+const { sendInBatches } = require("../utils/batchSender");
 
-const FILE_PATH = "Wildcard_complete.xlsx";
+const FILE_PATH = "../data/Final_top400.xlsx";
 
 const EMAIL_FROM = "Integral Cup <admin@stemvibe.org>";
-const EMAIL_SUBJECT = "Integral Cup 2026 – Round 2 Official Rulebook Available";
+const EMAIL_SUBJECT = "Integral Cup 2026 – Round 2 Qualification";
 const TEST_RECIPIENT = "raghavyash25@gmail.com";
 
 const EMAIL_HTML = `
@@ -44,46 +44,67 @@ const EMAIL_HTML = `
 <td style="padding:30px 24px;">
 
 <!-- GREETING -->
-<p style="margin:0; font-size:16px; font-weight:700; color:#FFFFFF;">
-Dear {{name}},
+<p style="margin:0; font-size:20px; font-weight:700; text-transform:uppercase; color:#F33F3F;">
+HELLO {{NAME}},
+</p>
+
+<!-- HEADLINE -->
+<p style="margin:18px 0 0 0; font-size:24px; font-weight:700; text-transform:uppercase; color:#DEDEDE;">
+YOU HAVE QUALIFIED FOR ROUND 2.
 </p>
 
 <!-- MESSAGE -->
 <p style="margin:16px 0 0 0; font-size:14px; line-height:22px; color:#FFFFFF;">
-Congratulations on qualifying for Round 2 of The Integral Cup 2026.
+Congratulations. Based on your performance in Round 1, you have been selected to compete in Round 2 of The Integral Cup 2026.
+</p>
+
+<hr style="margin:24px 0; border:0; border-top:1px solid #404040;">
+
+<!-- ROUND 2 DETAILS -->
+<p style="margin:0; font-size:14px; font-weight:700; text-transform:uppercase; color:#DEDEDE;">
+ROUND 2 - ONLINE OPEN-BOOK OLYMPIAD
+</p>
+
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:12px; background-color:#141414; border:1px solid #2A2A2A;">
+<tr>
+<td style="padding:16px; border-left:3px solid #F33F3F;">
+<p style="margin:0; font-size:14px; line-height:22px; color:#FFFFFF;">
+Round 2 will be held on <b style="color:#DEDEDE;">Sunday, 29th March 2026</b>, from <b style="color:#DEDEDE;">8:00 PM to 12:00 midnight IST</b>.
+</p>
+</td>
+</tr>
+</table>
+
+<p style="margin:18px 0 0 0; font-size:14px; line-height:22px; color:#FFFFFF;">
+The exam is open-book. You may refer to your notes, textbooks, and online resources during the exam. However, collaboration with any other person - in any form - is strictly not permitted. All work submitted must be your own.
 </p>
 
 <p style="margin:16px 0 0 0; font-size:14px; line-height:22px; color:#FFFFFF;">
-The official rulebook is now available. Read it in full before the competition.
+Further instructions regarding the platform and access link will be shared closer to the date. Keep an eye on your registered email.
 </p>
 
-<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:16px;">
+<p style="margin:16px 0 0 0; font-size:14px; line-height:22px; color:#FFFFFF; font-weight:700;">
+We look forward to seeing your work.
+</p>
+
+<hr style="margin:24px 0; border:0; border-top:1px solid #404040;">
+
+<!-- CTA -->
+<table width="100%" cellpadding="0" cellspacing="0" border="0">
 <tr>
 <td align="left">
-<a href="https://www.theintegralcup.in/rules.pdf"
+<a href="https://www.theintegralcup.in/leaderboard"
 style="display:inline-block; padding:12px 28px; background-color:#DEDEDE; color:#0F0F0F; text-decoration:none; font-size:13px; font-weight:700; text-transform:uppercase;">
-Visit Rulebook
+VIEW LEADERBOARD
 </a>
 </td>
 </tr>
 </table>
-<p style="margin:10px 0 0 0; font-size:13px; color:#BDBDBD;">
-🔗 <a href="https://www.theintegralcup.in/rules.pdf" style="color:#BDBDBD;">https://www.theintegralcup.in/rules.pdf</a>
-</p>
-
-<p style="margin:20px 0 0 0; font-size:14px; line-height:22px; color:#FFFFFF;">
-The exact start time, problem set, and submission portal will be shared shortly in a follow-up email.
-</p>
-
-<p style="margin:16px 0 0 0; font-size:14px; line-height:22px; color:#FFFFFF;">
-For any queries, reach us at <a href="mailto:contact@stemvibe.org" style="color:#888888;">contact@stemvibe.org</a>.
-</p>
 
 <!-- CLOSING -->
 <p style="margin:24px 0 0 0; font-size:14px; line-height:20px; color:#FFFFFF;">
-Best,<br>
-<b>The Integral Cup Team</b><br>
-<a href="https://www.theintegralcup.in" style="color:#FFFFFF; text-decoration:none;">theintegralcup.in</a>
+The Integral Cup Team<br>
+STEMvibe
 </p>
 
 <img src="https://res.cloudinary.com/datqkmmiu/image/upload/v1770434893/STEMvibe_eendcj.png"
@@ -110,13 +131,13 @@ This email was sent to {{email}} because you have qualified for Round 2 of The I
 async function main() {
   const mode = process.argv[2];
   if (!["--test", "--dry-run", "--send"].includes(mode)) {
-    console.log("Usage: node sendRulebookEmail.js [--test|--dry-run|--send]");
+    console.log("Usage: node sendTop400Email.js [--test|--dry-run|--send]");
     process.exit(1);
   }
 
   console.log(`\n🚀 Mode: ${mode}\n`);
 
-  const wb = XLSX.readFile(path.resolve(FILE_PATH));
+  const wb = XLSX.readFile(path.resolve(__dirname, FILE_PATH));
   const ws = wb.Sheets[wb.SheetNames[0]];
   const rawRows = XLSX.utils.sheet_to_json(ws);
 
@@ -129,8 +150,8 @@ async function main() {
   console.log(`🗄️  Found ${rawRows.length} rows in Excel\n`);
 
   for (const row of rawRows) {
-    const rawName = String(row["Name"] || "").trim();
-    const rawEmail = String(row["Email ID"] || "").trim().toLowerCase();
+    const rawName = String(row["fullName"] || "").trim();
+    const rawEmail = String(row["email"] || "").trim().toLowerCase();
 
     // Strict email validation regex
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
@@ -147,7 +168,7 @@ async function main() {
     }
 
     const html = compiledTemplate({
-      name: firstName || "Participant",
+      NAME: firstName || "Applicant",
       email: rawEmail,
     });
 

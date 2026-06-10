@@ -15,7 +15,7 @@ require("dotenv").config();
 const path = require("path");
 const XLSX = require("xlsx");
 const Handlebars = require("handlebars");
-const { sendInBatches } = require("./utils/batchSender");
+const { sendInBatches } = require("../utils/batchSender");
 
 const EMAIL_FROM = "Integral Cup <admin@stemvibe.org>";
 const EMAIL_SUBJECT = "Round 2 – Mandatory Recording Instructions | The Integral Cup 2026";
@@ -46,7 +46,7 @@ theintegralcup.in`;
 
 function extractUsers(filePath, nameCol, emailCol) {
   try {
-    const wb = XLSX.readFile(path.resolve(filePath));
+    const wb = XLSX.readFile(path.resolve(__dirname, filePath));
     const ws = wb.Sheets[wb.SheetNames[0]];
     const rawRows = XLSX.utils.sheet_to_json(ws);
     
@@ -78,8 +78,8 @@ async function main() {
 
   console.log(`\n🚀 Mode: ${mode}\n`);
 
-  const top400Users = extractUsers("TOP400-FINALLY.xlsx", "fullName", "email");
-  const wildcardUsers = extractUsers("Wildcard_complete.xlsx", "Name", "Email ID");
+  const top400Users = extractUsers("../data/TOP400-FINALLY.xlsx", "fullName", "email");
+  const wildcardUsers = extractUsers("../data/Wildcard_complete.xlsx", "Name", "Email ID");
 
   console.log(`🗄️  Extracted ${top400Users.length} from TOP400`);
   console.log(`🗄️  Extracted ${wildcardUsers.length} from Wildcard`);

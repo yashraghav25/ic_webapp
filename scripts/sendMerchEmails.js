@@ -22,7 +22,7 @@ const path = require("path");
 const XLSX = require("xlsx");
 const Handlebars = require("handlebars");
 
-const MERCH_DIR = path.join(__dirname, "merch");
+const MERCH_DIR = path.join(__dirname, "../merch");
 const EMAIL_FROM = { email: "admin@stemvibe.org", name: "Integral Cup" };
 const EMAIL_SUBJECT = "Claim your Official Integral Cup Merchandise";
 const TEST_RECIPIENT = "raghavyash25@gmail.com";

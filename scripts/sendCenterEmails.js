@@ -22,15 +22,15 @@ const path = require("path");
 const XLSX = require("xlsx");
 const Handlebars = require("handlebars");
 
-const { loadCenterMap, lookupCenter, normalizeCenterName } = require("./utils/excelLoader");
-const { renderAndValidate, loadTemplate } = require("./utils/templateValidator");
-const { sendInBatches } = require("./utils/batchSender");
+const { loadCenterMap, lookupCenter, normalizeCenterName } = require("../utils/excelLoader");
+const { renderAndValidate, loadTemplate } = require("../utils/templateValidator");
+const { sendInBatches } = require("../utils/batchSender");
 
 // ─── Config ──────────────────────────────────────────────────────────────────
 
-const CENTERS_XLSX = "public/centers.xlsx";
-const TEMPLATE_PATH = "email-template.html";
-const BOMBAY_TEMPLATE_PATH = "email-template-bombay.html";
+const CENTERS_XLSX = path.resolve(__dirname, "../public/centers.xlsx");
+const TEMPLATE_PATH = path.resolve(__dirname, "../templates/email-template.html");
+const BOMBAY_TEMPLATE_PATH = path.resolve(__dirname, "../templates/email-template-bombay.html");
 
 const WHATSAPP_GROUP_LINK = "https://chat.whatsapp.com/FRWrvO4303G4YGFKY3jh52";
 
@@ -38,8 +38,8 @@ const EMAIL_FROM = "Integral Cup <admin@stemvibe.org>";
 const EMAIL_SUBJECT = "Integral Cup 2026 – Exam Day Brief";
 const TEST_RECIPIENT = "raghavyash25@gmail.com";
 
-const SENT_LOG = path.resolve(__dirname, "center_sent_emails.log");
-const SKIPPED_LOG = path.resolve(__dirname, "center_skipped_emails.log");
+const SENT_LOG = path.resolve(__dirname, "../logs/center_sent_emails.log");
+const SKIPPED_LOG = path.resolve(__dirname, "../logs/center_skipped_emails.log");
 
 // Fixed center mappings for the per-file excels
 const FILE_CENTER_MAP = {
@@ -139,7 +139,7 @@ async function main() {
   let totalSkipped = 0;
 
   for (const { file, fixedCenter, template } of files) {
-    const filePath = `public/centers/${file}.xlsx`;
+    const filePath = path.resolve(__dirname, `../public/centers/${file}.xlsx`);
     console.log(`━━━ Processing ${file}.xlsx ━━━`);
 
     const users = loadCenterFile(filePath);

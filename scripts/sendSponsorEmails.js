@@ -16,9 +16,9 @@ const fs = require("fs");
 const path = require("path");
 const XLSX = require("xlsx");
 const Handlebars = require("handlebars");
-const { sendInBatches } = require("./utils/batchSender");
+const { sendInBatches } = require("../utils/batchSender");
 
-const EXCEL_PATH = path.join(__dirname, "Master_Contact_List_IntegralCup.xlsx");
+const EXCEL_PATH = path.join(__dirname, "../data/Master_Contact_List_IntegralCup.xlsx");
 const EMAIL_FROM = "Piyush Kumar <contact@stemvibe.org>";
 const EMAIL_SUBJECT = "Partnering with The Integral Cup - India's National Math Championship";
 const TEST_RECIPIENT = "raghavyash25@gmail.com";

@@ -21,21 +21,21 @@ const XLSX = require("xlsx");
 const Handlebars = require("handlebars");
 const { PrismaClient } = require("@prisma/client");
 
-const { loadCenterMap, lookupCenter } = require("./utils/excelLoader");
-const { sendInBatches } = require("./utils/batchSender");
+const { loadCenterMap, lookupCenter } = require("../utils/excelLoader");
+const { sendInBatches } = require("../utils/batchSender");
 
 // ─── Config ──────────────────────────────────────────────────────────────────
 
-const CENTERS_XLSX = "public/centers.xlsx";
-const LOGIN_CREDS_XLSX = "public/login-creds-tic.xlsx";
-const TEMPLATE_PATH = "test-link-mail.html";
+const CENTERS_XLSX = path.resolve(__dirname, "../public/centers.xlsx");
+const LOGIN_CREDS_XLSX = path.resolve(__dirname, "../public/login-creds-tic.xlsx");
+const TEMPLATE_PATH = path.resolve(__dirname, "../templates/test-link-mail.html");
 
 const EMAIL_FROM = "Integral Cup <admin@stemvibe.org>";
 const EMAIL_SUBJECT = "Integral Cup 2026 – Your Exam Link & Login Credentials";
 const TEST_RECIPIENT = "raghavyash25@gmail.com";
 
-const SENT_LOG = path.resolve(__dirname, "examlink_sent_emails.log");
-const SKIPPED_LOG = path.resolve(__dirname, "examlink_skipped_emails.log");
+const SENT_LOG = path.resolve(__dirname, "../logs/examlink_sent_emails.log");
+const SKIPPED_LOG = path.resolve(__dirname, "../logs/examlink_skipped_emails.log");
 
 // Required Handlebars fields for this template
 const REQUIRED_FIELDS = [

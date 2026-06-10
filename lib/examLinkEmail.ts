@@ -114,7 +114,7 @@ let _compiledTemplate: HandlebarsTemplateDelegate | null = null;
 function getCompiledTemplate(): HandlebarsTemplateDelegate {
   if (_compiledTemplate) return _compiledTemplate;
 
-  const filePath = path.resolve(process.cwd(), "test-link-mail.html");
+  const filePath = path.resolve(process.cwd(), "templates/test-link-mail.html");
   const htmlSource = fs.readFileSync(filePath, "utf-8");
   _compiledTemplate = Handlebars.compile(htmlSource);
   return _compiledTemplate;

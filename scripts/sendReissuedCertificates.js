@@ -19,7 +19,7 @@ const XLSX = require("xlsx");
 const Handlebars = require("handlebars");
 const { Resend } = require("resend");
 
-const EXCEL_PATH = "C:\\Users\\ragha\\Downloads\\Reissue Request (Responses).xlsx";
+const EXCEL_PATH = path.resolve(__dirname, "../data/Reissue Request (Responses).xlsx");
 const CERT_FOLDER = "C:\\Users\\ragha\\Downloads\\Re-issue Round 2-20260513T060338Z-3-001\\Re-issue Round 2";
 const EMAIL_FROM = "Integral Cup <admin@stemvibe.org>";
 const EMAIL_SUBJECT = "Certificate Correction and Reissue - The Integral Cup Season 1";

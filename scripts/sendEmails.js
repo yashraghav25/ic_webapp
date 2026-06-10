@@ -17,15 +17,15 @@ require("dotenv").config();
 const fs = require("fs");
 const path = require("path");
 
-const { loadRegistrations, loadCenterMap, lookupCenter } = require("./utils/excelLoader");
-const { loadTemplate, renderAndValidate } = require("./utils/templateValidator");
-const { sendInBatches } = require("./utils/batchSender");
+const { loadRegistrations, loadCenterMap, lookupCenter } = require("../utils/excelLoader");
+const { loadTemplate, renderAndValidate } = require("../utils/templateValidator");
+const { sendInBatches } = require("../utils/batchSender");
 
 // ─── Config ──────────────────────────────────────────────────────────────────
 
-const REGISTRATIONS_PATH = "public/registrations.xlsx";
-const CENTERS_PATH = "public/centers.xlsx";
-const TEMPLATE_PATH = "email-template.html";
+const REGISTRATIONS_PATH = path.resolve(__dirname, "../public/registrations.xlsx");
+const CENTERS_PATH = path.resolve(__dirname, "../public/centers.xlsx");
+const TEMPLATE_PATH = path.resolve(__dirname, "../templates/email-template.html");
 
 const WHATSAPP_GROUP_LINK = "https://chat.whatsapp.com/FRWrvO4303G4YGFKY3jh52";
 
@@ -35,8 +35,8 @@ const EMAIL_SUBJECT = "Integral Cup 2026 – Exam Day Brief";
 // For --test mode: first email goes here instead of the real user
 const TEST_RECIPIENT = "raghavyash25@gmail.com";
 
-const SENT_LOG = path.resolve(__dirname, "sent_emails.log");
-const SKIPPED_LOG = path.resolve(__dirname, "skipped_emails.log");
+const SENT_LOG = path.resolve(__dirname, "../logs/sent_emails.log");
+const SKIPPED_LOG = path.resolve(__dirname, "../logs/skipped_emails.log");
 
 // ─── Logger ──────────────────────────────────────────────────────────────────
 
@@ -189,7 +189,7 @@ async function main() {
     // Clean metadata before sending
     const { _meta, ...cleanEmail } = testEmail;
 
-    const { sendInBatches } = require("./utils/batchSender");
+    const { sendInBatches } = require("../utils/batchSender");
     const results = await sendInBatches([cleanEmail]);
 
     if (results.sent > 0) {

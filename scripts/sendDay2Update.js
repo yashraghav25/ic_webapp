@@ -1,28 +1,24 @@
 /**
- * sendMerchEmail.js — Send the Merch Claim email to Top 400 participants
- *
- * Reads:
- *   Final_top400.xlsx
+ * sendDay2Update.js — Send the Day 2 schedule update email to all participants.
  *
  * Usage:
- *   node sendMerchEmail.js --test
- *   node sendMerchEmail.js --dry-run
- *   node sendMerchEmail.js --send
+ *   node sendDay2Update.js --test
+ *   node sendDay2Update.js --dry-run
+ *   node sendDay2Update.js --send
  */
 
 require("dotenv").config();
 
 const fs = require("fs");
 const path = require("path");
-const XLSX = require("xlsx");
 const Handlebars = require("handlebars");
-const { sendInBatches } = require("./utils/batchSender");
+const { PrismaClient } = require("@prisma/client");
+const { sendInBatches } = require("../utils/batchSender");
 
-const FILE_PATH = "Wildcard_complete.xlsx";
-const TEMPLATE_PATH = "integral_cup_round2_merch_v3.html";
+const TEMPLATE_PATH = path.resolve(__dirname, "../templates/integral-cup-day2-update.html");
 
 const EMAIL_FROM = "Integral Cup <admin@stemvibe.org>";
-const EMAIL_SUBJECT = "Claim Your Integral Cup Merch | Round 1 Qualifier";
+const EMAIL_SUBJECT = "Integral Cup 2026 – Important Schedule Update for Day 2";
 const TEST_RECIPIENT = "raghavyash25@gmail.com";
 
 function loadTemplate(filePath) {
@@ -33,55 +29,61 @@ function loadTemplate(filePath) {
 async function main() {
   const mode = process.argv[2];
   if (!["--test", "--dry-run", "--send"].includes(mode)) {
-    console.log("Usage: node sendMerchEmail.js [--test|--dry-run|--send]");
+    console.log("Usage: node sendDay2Update.js [--test|--dry-run|--send]");
     process.exit(1);
   }
 
   console.log(`\n🚀 Mode: ${mode}\n`);
 
   const compiledTemplate = loadTemplate(TEMPLATE_PATH);
-  console.log("📄 Template compiled");
+  console.log("📄 Template compiled\n");
 
-  const wb = XLSX.readFile(path.resolve(FILE_PATH));
-  const ws = wb.Sheets[wb.SheetNames[0]];
-  const rawRows = XLSX.utils.sheet_to_json(ws);
-  
+  const prisma = new PrismaClient();
+  let registrations;
+  let retries = 3;
+  while (retries > 0) {
+    try {
+      registrations = await prisma.registration.findMany({
+        select: { fullName: true, email: true },
+      });
+      break;
+    } catch (e) {
+      if (retries === 1) throw e;
+      console.log("DB connection failed, retrying in 2s...");
+      await new Promise(r => setTimeout(r, 2000));
+      retries--;
+    }
+  }
+  await prisma.$disconnect();
+
+  console.log(`🗄️  Found ${registrations.length} registrations\n`);
+
   const emailQueue = [];
   let skipped = 0;
 
-  console.log(`🗄️  Found ${rawRows.length} rows in Excel\n`);
-
-  for (const row of rawRows) {
-    const rawName = String(row["Name"] || "").trim();
-    const rawEmail = String(row["Email ID"] || "").trim().toLowerCase();
-
-    // Strict email validation regex
-    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-
-    if (!rawEmail || !emailRegex.test(rawEmail)) {
-      console.log(`   ❌ Skipped invalid email: "${rawEmail}"`);
-      skipped++;
-      continue;
-    }
-
+  for (const reg of registrations) {
+    const rawName = (reg.fullName || "").trim();
+    // Use first name as the name placeholder
     let firstName = rawName.split(/\s+/)[0] || "";
     if (firstName) {
+      // capitalizes first letter
       firstName = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
+    }
+    const email = (reg.email || "").trim();
+
+    if (!email) {
+      skipped++;
+      continue;
     }
 
     const html = compiledTemplate({
-      name: firstName || "Participant",
+      name: firstName || "Applicant",
+      email: email,
     });
-
-    if (html.includes("{{") || html.includes("undefined")) {
-      console.log(`   ❌ Skipped ${rawEmail}: unresolved placeholders`);
-      skipped++;
-      continue;
-    }
 
     emailQueue.push({
       from: EMAIL_FROM,
-      to: rawEmail,
+      to: email,
       subject: EMAIL_SUBJECT,
       html: html,
     });

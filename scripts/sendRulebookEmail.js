@@ -1,13 +1,10 @@
 /**
- * sendIntegrationMissing.js — Send the Day 1 Integration & Analysis missing notice.
- *
- * Reads:
- *   day1integationmissing.xlsx
+ * sendRulebookEmail.js — Send the Round 2 Rulebook release email
  *
  * Usage:
- *   node sendIntegrationMissing.js --test
- *   node sendIntegrationMissing.js --dry-run
- *   node sendIntegrationMissing.js --send
+ *   node sendRulebookEmail.js --test
+ *   node sendRulebookEmail.js --dry-run
+ *   node sendRulebookEmail.js --send
  */
 
 require("dotenv").config();
@@ -15,12 +12,12 @@ require("dotenv").config();
 const path = require("path");
 const XLSX = require("xlsx");
 const Handlebars = require("handlebars");
-const { sendInBatches } = require("./utils/batchSender");
+const { sendInBatches } = require("../utils/batchSender");
 
-const FILE_PATH = "day1integationmissing.xlsx";
+const FILE_PATH = "../data/Wildcard_complete.xlsx";
 
 const EMAIL_FROM = "Integral Cup <admin@stemvibe.org>";
-const EMAIL_SUBJECT = "Important: Integration Track Response Issue – Action Required";
+const EMAIL_SUBJECT = "Integral Cup 2026 – Round 2 Official Rulebook Available";
 const TEST_RECIPIENT = "raghavyash25@gmail.com";
 
 const EMAIL_HTML = `
@@ -46,71 +43,47 @@ const EMAIL_HTML = `
 <tr>
 <td style="padding:30px 24px;">
 
-<p style="margin:0; font-size:16px; line-height:26px; color:#FFFFFF;">
-Hi {{name}},
+<!-- GREETING -->
+<p style="margin:0; font-size:16px; font-weight:700; color:#FFFFFF;">
+Dear {{name}},
 </p>
 
-<p style="margin:16px 0 0 0; font-size:15px; line-height:24px; color:#FFFFFF;">
-We owe you a straight answer: due to a technical failure on our end, we did not receive your responses for the Integration & Analysis track on Day 1.
+<!-- MESSAGE -->
+<p style="margin:16px 0 0 0; font-size:14px; line-height:22px; color:#FFFFFF;">
+Congratulations on qualifying for Round 2 of The Integral Cup 2026.
 </p>
 
-<p style="margin:16px 0 0 0; font-size:15px; line-height:24px; color:#FFFFFF;">
-This is entirely our fault, and we're sorry.
-</p>
-
-<p style="margin:16px 0 0 0; font-size:15px; line-height:24px; color:#FFFFFF;">
-Here's what happens next - your final score will be computed based on your other two tracks using a rescaled formula:
-</p>
-
-<p style="margin:16px 0 0 0; font-size:16px; font-weight:700; color:#F33F3F; text-align:center;">
-Final Score = (3Z₁ + 2Z₂) / 5
-</p>
-
-<p style="margin:16px 0 0 0; font-size:15px; line-height:24px; color:#FFFFFF;">
-This preserves the original priority weighting (3:2) and ensures no penalty for the missing track.
-</p>
-
-<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:16px; background-color:#141414; border:1px solid #2A2A2A;">
-<tr>
-<td style="padding:16px; border-left:3px solid #F33F3F;">
-<p style="margin:0; font-size:15px; line-height:24px; color:#FFFFFF;">
-⚠️ If Integration & Analysis was your <b style="color:#DEDEDE;">Priority 1 track</b>, please flag it in the form below. Your case will be reviewed individually by our academic committee to ensure the fairest possible outcome.
-</p>
-</td>
-</tr>
-</table>
-
-<p style="margin:20px 0 0 0; font-size:15px; font-weight:700; color:#DEDEDE;">
-One quick action needed from you:
-</p>
-<p style="margin:8px 0 0 0; font-size:15px; line-height:24px; color:#FFFFFF;">
-If you were present and attempted the Integration track on Day 1, please fill this form:
+<p style="margin:16px 0 0 0; font-size:14px; line-height:22px; color:#FFFFFF;">
+The official rulebook is now available. Read it in full before the competition.
 </p>
 
 <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:16px;">
 <tr>
 <td align="left">
-<a href="https://forms.gle/93KrgjHSyDQG5kQo6"
+<a href="https://www.theintegralcup.in/rules.pdf"
 style="display:inline-block; padding:12px 28px; background-color:#DEDEDE; color:#0F0F0F; text-decoration:none; font-size:13px; font-weight:700; text-transform:uppercase;">
-Fill Response Form
+Visit Rulebook
 </a>
 </td>
 </tr>
 </table>
 <p style="margin:10px 0 0 0; font-size:13px; color:#BDBDBD;">
-👉 <a href="https://forms.gle/93KrgjHSyDQG5kQo6" style="color:#BDBDBD;">https://forms.gle/93KrgjHSyDQG5kQo6</a>
+🔗 <a href="https://www.theintegralcup.in/rules.pdf" style="color:#BDBDBD;">https://www.theintegralcup.in/rules.pdf</a>
 </p>
 
-<p style="margin:20px 0 0 0; font-size:15px; line-height:24px; color:#FFFFFF;">
-Again - we're sorry for the disruption. The competition continues.
+<p style="margin:20px 0 0 0; font-size:14px; line-height:22px; color:#FFFFFF;">
+The exact start time, problem set, and submission portal will be shared shortly in a follow-up email.
 </p>
 
+<p style="margin:16px 0 0 0; font-size:14px; line-height:22px; color:#FFFFFF;">
+For any queries, reach us at <a href="mailto:contact@stemvibe.org" style="color:#888888;">contact@stemvibe.org</a>.
+</p>
 
+<!-- CLOSING -->
 <p style="margin:24px 0 0 0; font-size:14px; line-height:20px; color:#FFFFFF;">
-Warm regards,<br>
+Best,<br>
 <b>The Integral Cup Team</b><br>
-STEMvibe<br>
-<a href="mailto:contact@stemvibe.org" style="color:#888888;">contact@stemvibe.org</a>
+<a href="https://www.theintegralcup.in" style="color:#FFFFFF; text-decoration:none;">theintegralcup.in</a>
 </p>
 
 <img src="https://res.cloudinary.com/datqkmmiu/image/upload/v1770434893/STEMvibe_eendcj.png"
@@ -123,7 +96,7 @@ STEMvibe<br>
 <tr>
 <td style="background-color:#0A0A0A; padding:20px 24px; border-top:1px solid #2A2A2A;">
 <p style="margin:0; font-size:11px; color:#666666; line-height:18px;">
-This email was sent to {{email}} because you are a registered participant of The Integral Cup 2026.
+This email was sent to {{email}} because you have qualified for Round 2 of The Integral Cup 2026.
 </p>
 </td>
 </tr>
@@ -137,16 +110,15 @@ This email was sent to {{email}} because you are a registered participant of The
 async function main() {
   const mode = process.argv[2];
   if (!["--test", "--dry-run", "--send"].includes(mode)) {
-    console.log("Usage: node sendIntegrationMissing.js [--test|--dry-run|--send]");
+    console.log("Usage: node sendRulebookEmail.js [--test|--dry-run|--send]");
     process.exit(1);
   }
 
   console.log(`\n🚀 Mode: ${mode}\n`);
 
-  // Load workbook, using header: 1 to parse as an array of arrays.
-  const wb = XLSX.readFile(path.resolve(FILE_PATH));
+  const wb = XLSX.readFile(path.resolve(__dirname, FILE_PATH));
   const ws = wb.Sheets[wb.SheetNames[0]];
-  const rawRows = XLSX.utils.sheet_to_json(ws, { header: 1 });
+  const rawRows = XLSX.utils.sheet_to_json(ws);
 
   const compiledTemplate = Handlebars.compile(EMAIL_HTML);
   console.log("📄 Template compiled");
@@ -154,15 +126,11 @@ async function main() {
   const emailQueue = [];
   let skipped = 0;
 
-  const first100Rows = rawRows.slice(0, 100);
-  console.log(`🗄️  Processing ${first100Rows.length} rows (first 100) from Excel\n`);
+  console.log(`🗄️  Found ${rawRows.length} rows in Excel\n`);
 
-  for (const row of first100Rows) {
-    if (!row || row.length < 2) continue;
-    
-    // row[0] is Name, row[1] is Email
-    const rawName = String(row[0]).trim();
-    const rawEmail = String(row[1]).trim().toLowerCase();
+  for (const row of rawRows) {
+    const rawName = String(row["Name"] || "").trim();
+    const rawEmail = String(row["Email ID"] || "").trim().toLowerCase();
 
     // Strict email validation regex
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
@@ -173,13 +141,13 @@ async function main() {
       continue;
     }
 
-    let firstName = rawName.split(/\\s+/)[0] || "";
+    let firstName = rawName.split(/\s+/)[0] || "";
     if (firstName) {
       firstName = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
     }
 
     const html = compiledTemplate({
-      name: firstName || "Applicant",
+      name: firstName || "Participant",
       email: rawEmail,
     });
 

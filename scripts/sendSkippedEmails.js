@@ -18,12 +18,12 @@ const path = require("path");
 const XLSX = require("xlsx");
 const Handlebars = require("handlebars");
 const { PrismaClient } = require("@prisma/client");
-const { sendInBatches } = require("./utils/batchSender");
+const { sendInBatches } = require("../utils/batchSender");
 
 // ─── Config ──────────────────────────────────────────────────────────────────
 
-const LOGIN_CREDS_XLSX = "public/login-creds-tic.xlsx";
-const TEMPLATE_PATH = "test-link-mail.html";
+const LOGIN_CREDS_XLSX = path.resolve(__dirname, "../public/login-creds-tic.xlsx");
+const TEMPLATE_PATH = path.resolve(__dirname, "../templates/test-link-mail.html");
 
 const EMAIL_FROM = "Integral Cup <admin@stemvibe.org>";
 const EMAIL_SUBJECT = "Integral Cup 2026 – Your Exam Link & Login Credentials";

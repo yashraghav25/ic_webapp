@@ -1,11 +1,11 @@
 import { PrismaClient } from '@prisma/client';
 import * as xlsx from 'xlsx';
+import * as path from 'path';
 
 const prisma = new PrismaClient();
 
 async function main() {
-  const filePath =
-    'c:\\Users\\ragha\\Projects\\ic_webapp\\Integral Cup 2026 — Track & Center Preference Change Request (Responses).xlsx';
+  const filePath = path.resolve(__dirname, '../data/Integral Cup 2026 — Track & Center Preference Change Request (Responses).xlsx');
   const workbook = xlsx.readFile(filePath);
   const sheetName = workbook.SheetNames[0];
   const sheet = workbook.Sheets[sheetName];

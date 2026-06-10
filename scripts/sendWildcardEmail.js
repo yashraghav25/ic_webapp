@@ -12,9 +12,9 @@ require("dotenv").config();
 const path = require("path");
 const XLSX = require("xlsx");
 const Handlebars = require("handlebars");
-const { sendInBatches } = require("./utils/batchSender");
+const { sendInBatches } = require("../utils/batchSender");
 
-const FILE_PATH = "Wildcard_complete.xlsx";
+const FILE_PATH = "../data/Wildcard_complete.xlsx";
 
 const EMAIL_FROM = "Integral Cup <admin@stemvibe.org>";
 const EMAIL_SUBJECT = "Integral Cup 2026 – Wildcard Entry Accepted";
@@ -136,7 +136,7 @@ async function main() {
 
   console.log(`\n🚀 Mode: ${mode}\n`);
 
-  const wb = XLSX.readFile(path.resolve(FILE_PATH));
+  const wb = XLSX.readFile(path.resolve(__dirname, FILE_PATH));
   const ws = wb.Sheets[wb.SheetNames[0]];
   const rawRows = XLSX.utils.sheet_to_json(ws);
 

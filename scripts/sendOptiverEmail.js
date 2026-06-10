@@ -10,7 +10,7 @@
 require("dotenv").config();
 
 const { PrismaClient } = require("@prisma/client");
-const { sendInBatches } = require("./utils/batchSender");
+const { sendInBatches } = require("../utils/batchSender");
 
 const EMAIL_FROM = "Integral Cup <admin@stemvibe.org>";
 const EMAIL_SUBJECT = "Optiver FutureFocus Program | The Integral Cup";
